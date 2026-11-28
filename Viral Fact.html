@@ -1,1003 +1,803 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>World & US Viral Trivia Quiz Studio HD</title>
-    <!-- GOOGLE FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@600;700;800;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            background: #090e1a;
-            color: #f8fafc;
-            font-family: 'Poppins', sans-serif;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viral Facts Studio Pro - 4:5 Card & 9:16 Reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@600;700&family=Kalam:wght@700&family=Poppins:wght@700;800;900&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b1329;color:#f8fafc;font-family:'Hind',sans-serif;padding:10px;display:flex;flex-direction:column;align-items:center}
+.wrap{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px}
+.hdr{text-align:center;font-size:18px;font-weight:900;color:#facc15;border-bottom:2px solid #1e293b;padding-bottom:6px;font-family:'Poppins',sans-serif;letter-spacing:.3px}
+.box{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:7px;align-items:center}.row>div{flex:1}
+label{font-size:11px;color:#94a3b8;font-weight:700;display:block;margin-bottom:2px}
+input,select,textarea{width:100%;padding:7px 9px;background:#0f172a;border:1px solid #475569;border-radius:7px;color:#fff;font-size:12.5px;font-weight:600;outline:none;font-family:inherit}
+input[type=color]{padding:2px;height:36px;cursor:pointer}
+input[type=range]{padding:0;accent-color:#facc15;cursor:pointer}
+textarea{resize:vertical;min-height:110px;font-family:'Hind',sans-serif;font-size:13px;line-height:1.4}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;border:none;padding:10px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+.btn-b{background:linear-gradient(135deg,#0284c7,#0369a1)}
+.btn-g{background:#10b981}
+.btn-reel{background:linear-gradient(135deg,#f43f5e,#f59e0b);color:#fff;border:none;padding:12px;border-radius:9px;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(244,63,94,.4)}
+.btn-shuf{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:none;padding:7px 10px;border-radius:7px;font-size:12px;font-weight:800;cursor:pointer;height:36px;white-space:nowrap}
+.tog{background:#0f172a;border:1.5px solid #facc15;border-radius:8px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.tog span{font-size:12px;font-weight:800;color:#fde047}
+.chk{width:18px;height:18px;cursor:pointer;accent-color:#facc15}
 
-        .main-wrap {
-            width: 100%;
-            max-width: 500px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+/* COMPACT LIVE PREVIEW */
+.preview-wrap{width:100%;display:flex;flex-direction:column;align-items:center;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:8px}
+.c-card{width:100%;max-width:330px;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.65);border:1px solid #334155}
+canvas{width:100%;height:auto;display:block}
 
-        .studio-header {
-            text-align: center;
-            font-size: 19px;
-            font-weight: 900;
-            color: #38bdf8;
-            border-bottom: 2px solid #1e293b;
-            padding-bottom: 6px;
-            letter-spacing: 0.5px;
-        }
+.img-box{background:#1e293b;border:1.5px dashed #facc15;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.img-btns{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:5px}
+.ibtn{background:#0f172a;color:#fde047;border:1px solid #facc15;padding:8px 4px;border-radius:7px;font-size:11.5px;font-weight:800;cursor:pointer}
+.ibtn-p{color:#38bdf8;border-color:#38bdf8;background:#0c243c}
+.ibtn-r{background:#450a0a;color:#fca5a5;border:1px solid #ef4444;padding:8px 10px;border-radius:7px;font-weight:800;cursor:pointer}
+.sub{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.sub-t{font-size:11px;font-weight:800;color:#7dd3fc;display:flex;justify-content:space-between;align-items:center}
+.m-rst{background:#334155;color:#e2e8f0;border:none;padding:2px 7px;border-radius:4px;font-size:10px;cursor:pointer}
 
-        .control-box {
-            background: #131d31;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .box-title {
-            font-size: 11.5px;
-            font-weight: 800;
-            color: #c084fc;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .row-flex {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-        .row-flex > div { flex: 1; }
-
-        label {
-            font-size: 11px;
-            color: #94a3b8;
-            font-weight: bold;
-            display: block;
-            margin-bottom: 3px;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 8px 10px;
-            background: #0a1120;
-            border: 1px solid #475569;
-            border-radius: 7px;
-            color: #ffffff;
-            font-size: 13px;
-            font-weight: 600;
-            outline: none;
-            font-family: inherit;
-        }
-        textarea {
-            resize: vertical;
-            min-height: 140px;
-            font-family: monospace;
-            font-size: 12px;
-            line-height: 1.45;
-        }
-
-        /* SMART PASTE BUTTONS */
-        .btn-action-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        .btn-action {
-            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
-            color: white;
-            border: none;
-            padding: 11px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-        .btn-clipboard {
-            background: linear-gradient(135deg, #0284c7, #0369a1);
-            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
-        }
-
-        /* ANSWER MODE TOGGLE */
-        .answer-toggle-card {
-            background: #0a1120;
-            border: 1.5px solid #10b981;
-            border-radius: 8px;
-            padding: 9px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-        }
-        .toggle-text {
-            font-size: 13px;
-            font-weight: 800;
-            color: #34d399;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .checkbox-custom {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-            accent-color: #10b981;
-        }
-
-        /* CANVAS PREVIEW */
-        .canvas-card {
-            width: 100%;
-            background: #000;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-            display: flex;
-            justify-content: center;
-        }
-        canvas {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        /* ACTIONS */
-        .action-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 8px;
-        }
-        .btn-act {
-            border: none;
-            padding: 11px;
-            border-radius: 8px;
-            font-size: 13.5px;
-            font-weight: 800;
-            cursor: pointer;
-            text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-        .btn-share {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: white;
-            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.4);
-        }
-        .btn-download {
-            background: #10b981;
-            color: white;
-        }
-        .btn-history-trigger {
-            background: #334155;
-            color: #f1f5f9;
-            grid-column: span 2;
-            border: 1px solid #475569;
-        }
-
-        /* DETAILS */
-        .detail-card {
-            background: #131d31;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 11px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .detail-text {
-            background: #0a1120;
-            border: 1px solid #334155;
-            border-radius: 6px;
-            padding: 9px;
-            font-size: 12.5px;
-            line-height: 1.5;
-            color: #e2e8f0;
-            white-space: pre-wrap;
-            user-select: text;
-        }
-
-        /* MODAL */
-        #history-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.85);
-            z-index: 999;
-            padding: 16px;
-            justify-content: center;
-            align-items: center;
-        }
-        .history-content {
-            background: #131d31;
-            border: 1px solid #475569;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 480px;
-            max-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        .history-header {
-            padding: 12px;
-            background: #0a1120;
-            border-bottom: 1px solid #334155;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .history-list {
-            padding: 12px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .history-item {
-            background: #0a1120;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 10px;
-            cursor: pointer;
-            transition: border-color 0.2s;
-        }
-        .history-item:hover { border-color: #38bdf8; }
-        .h-item-title { font-size: 13px; font-weight: 800; color: #38bdf8; }
-        .h-item-sub { font-size: 11.5px; color: #10b981; margin-top: 2px; }
-        .h-item-exp { font-size: 11px; color: #94a3b8; margin-top: 4px; line-height: 1.4; }
-    </style>
+/* FULL-SCREEN 9:16 VERTICAL VIDEO PLAYER OVERLAY (STRICT 9:16 STAGE ABOVE BOTTOM BAR) */
+#reel-overlay{
+ display:none;position:fixed;inset:0;background:#000;z-index:9999;
+ flex-direction:column;align-items:center;justify-content:space-between;
+}
+.reel-stage-wrap{
+ flex:1;width:100%;height:calc(100dvh - 54px);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;background:#000;
+}
+#reelCanvas{
+ aspect-ratio:9/16;
+ height:100%;
+ width:auto;
+ max-width:100%;
+ max-height:100%;
+ object-fit:contain;
+ display:block;
+}
+.reel-bar{
+ width:100%;height:54px;min-height:54px;background:#0f172a;
+ border-top:1px solid #334155;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:6px 10px;
+}
+.rbtn{
+ border:none;border-radius:8px;font-size:13.5px;font-weight:800;color:#fff;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;gap:5px;font-family:'Poppins',sans-serif;
+}
+.r-play{background:#16a34a}.r-pause{background:#d97706}.r-home{background:#dc2626}
+</style>
 </head>
 <body>
+<div class="wrap">
+<div class="hdr">⚡ Viral Facts Studio Pro (Card + 9:16 Reel)</div>
 
-<div class="main-wrap">
-    <div class="studio-header">🌍 World & US Viral Trivia Studio HD</div>
-
-    <!-- CONTROLS -->
-    <div class="control-box">
-        <div class="box-title">📝 Paste Raw Quiz Text</div>
-        <textarea id="raw-paste-box">🌍 WORLD GK QUIZ 🧠
-Q.31 Which European country is world-famous for its scenic canals, gondolas, and historic architecture? 🛶
-A) Greece 🇬🇷
-B) Spain 🇪🇸
-C) Italy 🇮🇹
-D) Portugal 🇵🇹
-Know your European travel? Drop your answer in the comments! 👇
-Caption: Test your world travel knowledge and challenge your friends below! 👇🏆
-#WorldTravel
-Answer: C) Italy 🇮🇹</textarea>
-
-        <div class="btn-action-grid">
-            <button class="btn-action btn-clipboard" onclick="pasteFromClipboardAndGenerate()">
-                <span>📋 1-Click Paste & Run</span>
-            </button>
-            <button class="btn-action" onclick="generateFromRawText()">
-                <span>✨ Generate HD Card</span>
-            </button>
-        </div>
-
-        <div class="row-flex">
-            <div>
-                <label>Question Counter (#):</label>
-                <input type="number" id="global-counter-val" value="31" min="1" onchange="saveAllSettings(); redrawCanvas();">
-            </div>
-            <div>
-                <label>Card Header Title:</label>
-                <input type="text" id="cfg-header-title" value="🌍 WORLD GK QUIZ 🧠" oninput="currentHeaderTitle=this.value; saveAllSettings(); redrawCanvas();">
-            </div>
-        </div>
-
-        <div class="row-flex">
-            <div>
-                <label>Font Family:</label>
-                <select id="cfg-font" onchange="saveAllSettings(); redrawCanvas();">
-                    <option value="'Montserrat', sans-serif" selected>Montserrat (Modern Bold)</option>
-                    <option value="'Poppins', sans-serif">Poppins (Clean)</option>
-                    <option value="'Inter', sans-serif">Inter (Sharp)</option>
-                </select>
-            </div>
-            <div>
-                <label>Background Theme:</label>
-                <select id="cfg-bg-color" onchange="saveAllSettings(); redrawCanvas();">
-                    <option value="#f8fafc" selected>Clean Slate (Off-White)</option>
-                    <option value="#fef9c3">Soft Warm Yellow</option>
-                    <option value="#eff6ff">Cool Blue</option>
-                    <option value="#ffffff">Pure Crisp White</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="row-flex">
-            <div>
-                <label>Question Size: <span id="q-size-lbl" style="color:#38bdf8;">44</span>px</label>
-                <input type="range" id="cfg-q-size" min="32" max="64" value="44" oninput="document.getElementById('q-size-lbl').innerText=this.value; saveAllSettings(); redrawCanvas();">
-            </div>
-            <div>
-                <label>Options Size: <span id="opt-size-lbl" style="color:#38bdf8;">32</span>px</label>
-                <input type="range" id="cfg-opt-size" min="24" max="42" value="32" oninput="document.getElementById('opt-size-lbl').innerText=this.value; saveAllSettings(); redrawCanvas();">
-            </div>
-        </div>
-
-        <!-- ANSWER & EXPLANATION TOGGLE -->
-        <div class="answer-toggle-card" onclick="toggleAnswerMode()">
-            <span class="toggle-text">✅ Reveal Answer on Image (Answer Mode)</span>
-            <input type="checkbox" id="chk-answer-mode" class="checkbox-custom" onclick="event.stopPropagation(); onToggleAnswerChange();">
-        </div>
-    </div>
-
-    <!-- CANVAS PREVIEW (1080 x 1350) -->
-    <div class="canvas-card">
-        <canvas id="quizCanvas" width="1080" height="1350"></canvas>
-    </div>
-
-    <!-- ACTIONS -->
-    <div class="action-grid">
-        <button class="btn-act btn-share" onclick="shareDirectly()">📲 Share to Facebook / Insta</button>
-        <button class="btn-act btn-download" onclick="downloadImage()">📥 Download HD Image</button>
-        <button class="btn-act btn-history-trigger" onclick="openHistoryModal()">📚 Saved Question Bank (<span id="history-total-count">0</span>)</button>
-    </div>
-
-    <!-- EXPLANATION -->
-    <div class="detail-card">
-        <div class="box-title" style="color: #34d399;">💡 Answer & Fun Fact (Internal Reference):</div>
-        <div class="detail-text" id="private-explanation">Trivia facts and background will load here.</div>
-    </div>
-
-    <!-- FB CAPTION -->
-    <div class="detail-card">
-        <div class="box-title" style="color: #38bdf8;">📝 Facebook Viral Caption:</div>
-        <div class="detail-text" id="fb-caption-box">Caption ready to copy will appear here...</div>
-        <button class="btn-action" style="background:#0284c7; padding:8px; margin-top:4px;" onclick="copyCaption()">📋 Copy FB Caption</button>
-    </div>
+<div class="box">
+<div>
+<label>📝 यहाँ अपना पूरा Fact / News टेक्स्ट लिखें या पेस्ट करें:</label>
+<textarea id="fact-box" oninput="onFactInput()">दुनिया का सबसे महंगा खाना, जिसकी सिर्फ एक किलो की कीमत 28 से 30 लाख रुपये है! 'अलमास कैवियार' को दुनिया का सबसे महंगा खाद्य पदार्थ माना जाता है। यह दुर्लभ स्टर्जन मछली के अंडों से बनता है, जो 60 से 100 साल पुरानी होती है। इसे 24-कैरेट सोने के डिब्बे में बेचा जाता है।</textarea>
+<div class="g2" style="margin-top:6px">
+<button class="btn btn-b" onclick="pasteFact()">📋 1-Click Paste</button>
+<button class="btn" onclick="copyCaption()">📑 Copy Caption</button>
+</div>
 </div>
 
-<!-- MODAL -->
-<div id="history-modal" onclick="closeHistoryModal()">
-    <div class="history-content" onclick="event.stopPropagation()">
-        <div class="history-header">
-            <span style="font-weight: 800; color: #38bdf8; font-size: 14px;">📚 Question Archive</span>
-            <button onclick="document.getElementById('history-modal').style.display='none'" style="background:transparent; border:none; color:white; font-size:18px; cursor:pointer;">✕</button>
-        </div>
-        <div class="history-list" id="history-items-container"></div>
-    </div>
+<!-- PHOTO UPLOAD / PASTE / POSITION PANEL -->
+<div class="img-box">
+<div class="sub-t"><span style="font-size:12px;color:#facc15">🖼️ Main Fact Photo (ऊपर का चित्र):</span><span id="img-st" style="color:#94a3b8">Default Sample</span></div>
+<div class="img-btns">
+<button class="ibtn" onclick="document.getElementById('img-in').click()">📁 Upload</button>
+<button class="ibtn" onclick="pasteMainImg()">📋 Paste Img</button>
+<button class="ibtn ibtn-p" onclick="googleSearchImg()">🔍 Google</button>
+<button class="ibtn-r" id="rm-img" style="display:none" onclick="clearMainImg()">❌</button>
+<input type="file" id="img-in" accept="image/*" style="display:none" onchange="loadMainFile(event)">
+</div>
+
+<div class="sub">
+<div class="sub-t"><span>🎛️ Photo Position, Fade & Frame Adjuster:</span><button class="m-rst" onclick="resetImgAdj()">↺ Reset</button></div>
+<div class="row">
+<div><label>Photo Height: <span id="ph-l">60</span>%</label><input type="range" id="cfg-ph" min="45" max="74" value="60" oninput="document.getElementById('ph-l').innerText=this.value;savePrefs();draw()"></div>
+<div><label>Black Fade: <span id="fd-l">32</span>%</label><input type="range" id="cfg-fd" min="10" max="60" value="32" oninput="document.getElementById('fd-l').innerText=this.value;savePrefs();draw()"></div>
+</div>
+<div class="row">
+<div><label>Zoom: <span id="sc-l">100</span>%</label><input type="range" id="sc" min="70" max="170" value="100" oninput="document.getElementById('sc-l').innerText=this.value;savePrefs();draw()"></div>
+<div><label>Move X: <span id="ox-l">0</span></label><input type="range" id="ox" min="-300" max="300" value="0" oninput="document.getElementById('ox-l').innerText=this.value;savePrefs();draw()"></div>
+<div><label>Move Y: <span id="oy-l">0</span></label><input type="range" id="oy" min="-300" max="300" value="0" oninput="document.getElementById('oy-l').innerText=this.value;savePrefs();draw()"></div>
+</div>
+</div>
+</div>
+
+<!-- TEXT & HIGHLIGHT CUSTOMIZATION -->
+<div class="row">
+<div>
+<label>फ़ॉन्ट स्टाइल:</label>
+<select id="cfg-font" onchange="savePrefs();draw()">
+<option value="'Hind', sans-serif">Hind (साफ बोल्ड)</option>
+<option value="'Poppins', sans-serif">Poppins (मॉडर्न)</option>
+<option value="'Rozha One', serif">Rozha One (क्लासिक)</option>
+<option value="'Kalam', cursive">Kalam (लिखावट)</option>
+</select>
+</div>
+<div>
+<label>Highlight रंग:</label>
+<select id="cfg-hcol" onchange="savePrefs();draw()">
+<option value="#facc15">🟡 Golden Yellow (सैंपल जैसा)</option>
+<option value="#fb923c">🟠 Vibrant Orange</option>
+<option value="#38bdf8">🔵 Sky Cyan</option>
+<option value="#4ade80">🟢 Neon Green</option>
+</select>
+</div>
+<div>
+<label>रंग बदलें:</label>
+<button class="btn-shuf" onclick="wordSeed=(wordSeed+1)%15;draw()">🎲 Shuffle Words</button>
+</div>
+</div>
+
+<div class="row">
+<div><label>Text Size: <span id="fs-l">43</span>px</label><input type="range" id="cfg-fs" min="30" max="60" value="43" oninput="document.getElementById('fs-l').innerText=this.value;savePrefs();draw()"></div>
+<div><label>Line Gap: <span id="lh-l">1.38</span></label><input type="range" id="cfg-lh" min="1.15" max="1.75" step="0.03" value="1.38" oninput="document.getElementById('lh-l').innerText=parseFloat(this.value).toFixed(2);savePrefs();draw()"></div>
+<div><label>Text Y Offset: <span id="ty-l">0</span></label><input type="range" id="cfg-ty" min="-120" max="120" value="0" oninput="document.getElementById('ty-l').innerText=this.value;savePrefs();draw()"></div>
+</div>
+
+<!-- BRANDING & BADGE TOGGLES -->
+<div class="g2">
+<div class="tog" onclick="toggleBadge()">
+<span>💡 DO YOU KNOW Badge</span>
+<input type="checkbox" id="chk-badge" checked class="chk" onclick="event.stopPropagation();showBadge=this.checked;savePrefs();draw()">
+</div>
+<div class="tog" style="border-color:#38bdf8" onclick="toggleBrand()">
+<span style="color:#7dd3fc">🏷️ Viral Facts Tag</span>
+<input type="checkbox" id="chk-brand" checked class="chk" style="accent-color:#38bdf8" onclick="event.stopPropagation();showBrand=this.checked;savePrefs();draw()">
+</div>
+</div>
+
+<!-- 9:16 REEL VIDEO PLAYER CONTROLS -->
+<div class="sub" style="border-color:#f43f5e">
+<div class="sub-t" style="color:#fda4af"><span>🎬 9:16 Reel Video & Voice Settings (Screen Recording Ready):</span></div>
+<div class="row">
+<div>
+<label>🎙️ Voice Tone:</label>
+<select id="cfg-vtone" onchange="savePrefs()">
+<option value="warm" selected>🧑 Warm Narrator</option>
+<option value="energetic">🔥 Energetic Anchor</option>
+<option value="soft">👩 Soft Storyteller</option>
+</select>
+</div>
+<div>
+<label>⚡ बोलने की स्पीड: <span id="vspd-lbl">0.95</span>x</label>
+<input type="range" id="cfg-vspeed" min="0.70" max="1.30" step="0.05" value="0.95" oninput="document.getElementById('vspd-lbl').innerText=parseFloat(this.value).toFixed(2);savePrefs();">
+</div>
+</div>
+<button class="btn-reel" onclick="openReelPlayer()">🎬 Open 9:16 Video Player</button>
+</div>
+</div>
+
+<!-- COMPACT LIVE PREVIEW (4:5 IMAGE CARD) -->
+<div class="preview-wrap">
+<div class="c-card"><canvas id="fCanvas" width="1080" height="1350"></canvas></div>
+</div>
+
+<!-- SHARE & DOWNLOAD -->
+<div class="g2">
+<button class="btn btn-b" onclick="shareImg()">📲 Direct Share Card</button>
+<button class="btn btn-g" onclick="dlImg()">📥 Download HD Card</button>
+</div>
+</div>
+
+<!-- FULL-SCREEN 9:16 VERTICAL VIDEO PLAYER (STRICT 9:16 STAGE ABOVE BOTTOM BUTTONS) -->
+<div id="reel-overlay">
+ <div class="reel-stage-wrap">
+  <canvas id="reelCanvas" width="1080" height="1920"></canvas>
+ </div>
+ <div class="reel-bar">
+  <button class="rbtn r-play" id="btn-r-play" onclick="startOrResumeReel()">▶️ Play</button>
+  <button class="rbtn r-pause" id="btn-r-pause" onclick="pauseReel()">⏸️ Pause</button>
+  <button class="rbtn r-home" id="btn-r-home" onclick="closeReelToHome()">🏠 Home</button>
+ </div>
 </div>
 
 <script>
-    const canvas = document.getElementById('quizCanvas');
-    const ctx = canvas.getContext('2d');
+const cvs=document.getElementById('fCanvas'),ctx=cvs.getContext('2d');
+const rCvs=document.getElementById('reelCanvas'),rCtx=rCvs.getContext('2d');
+const P_KEY="VIRAL_FACTS_PRO_V1";
 
-    const STORAGE_PREFS = "WORLD_QUIZ_STUDIO_PREFS_V4";
-    const STORAGE_HISTORY = "WORLD_QUIZ_STUDIO_ARCHIVE_V4";
+let mainImg=null,wordSeed=0,showBadge=true,showBrand=true;
+const cln=s=>(s||"").replace(/[\u200B-\u200F\uFEFF\u00A0\u202A-\u202E]/g,'').trim();
+function stripEmojis(t){
+ return (t||"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}▲✔]/gu,'').replace(/\s+/g,' ').trim();
+}
+function prepareSpokenHindi(t){
+ let s = stripEmojis(t);
+ s = s.replace(/(^|[\s0-9०-९])ई[\.\।०]\s*पू[\.\।०]?/g, '$1ईसा पूर्व');
+ s = s.replace(/(^|[\s0-9०-९])ई[\.\।०](?=\s|$|[,\?!])/g, '$1ईसवी');
+ return s.replace(/\s+/g, ' ').trim();
+}
 
-    let currentHeaderTitle = "🌍 WORLD GK QUIZ 🧠";
-    let isAnswerRevealed = false;
+function getFactText(){
+ return cln(document.getElementById('fact-box').value) || "दुनिया का सबसे महंगा खाना 'अलमास कैवियार' है, जिसे 24-कैरेट सोने के डिब्बे में बेचा जाता है।";
+}
+function getCaption(){
+ return `${getFactText()}\n\nऐसे ही रोचक तथ्यों के लिए Viral Facts को Follow करें! 🔥💡\n#ViralFacts #DoYouKnow #HindiFacts #AmazingFacts #GK`;
+}
+function copyCaption(){
+ navigator.clipboard.writeText(getCaption()).then(()=>alert("✅ कैप्शन और हैशटैग कॉपी हो गए!")).catch(()=>alert("कॉपी नहीं हो सका।"));
+}
+async function pasteFact(){
+ try{
+  let t=await navigator.clipboard.readText();
+  if(t && t.trim()){
+   // Clean extra caption/hashtag lines if user copied full post
+   let lines = t.split(/\r?\n/).map(cln).filter(l => l && !/^#/.test(l) && !/^Caption\s*:/i.test(l));
+   document.getElementById('fact-box').value = lines.join(" ");
+   savePrefs(); draw();
+  }else alert("क्लिपबोर्ड खाली है!");
+ }catch(e){alert("कृपया बॉक्स में सीधे पेस्ट करें।");}
+}
+function onFactInput(){ savePrefs(); draw(); }
 
-    let quizData = {
-        questionNumber: 31,
-        questionText: "Which European country is world-famous for its scenic canals, gondolas, and historic architecture? 🛶",
-        options: {
-            A: "Greece 🇬🇷",
-            B: "Spain 🇪🇸",
-            C: "Italy 🇮🇹",
-            D: "Portugal 🇵🇹"
-        },
-        hook: "Know your European travel? Drop your answer in the comments! 👇",
-        correctOption: "C",
-        explanation: "Italy is home to Venice, world-renowned for its intricate network of canals, gondola rides, and breathtaking Renaissance architecture.",
-        caption: "Test your world travel knowledge and challenge your friends below! 👇🏆\n#WorldTravel"
-    };
+/* IMAGE UPLOAD / PASTE / GOOGLE SEARCH */
+function setMainImg(url){
+ if(!url) return clearMainImg();
+ let i=new Image();
+ i.onload=()=>{
+  mainImg=i;
+  document.getElementById('img-st').innerText="✅ Active";
+  document.getElementById('img-st').style.color="#4ade80";
+  document.getElementById('rm-img').style.display="inline-block";
+  draw();
+ };
+ i.src=url;
+}
+function loadMainFile(e){
+ let f=e.target.files[0]; if(!f) return;
+ let r=new FileReader(); r.onload=ev=>setMainImg(ev.target.result); r.readAsDataURL(f); e.target.value="";
+}
+async function pasteMainImg(){
+ try{
+  for(let it of await navigator.clipboard.read()){
+   let tp=it.types.find(t=>t.startsWith('image/'));
+   if(tp){let r=new FileReader();r.onload=e=>setMainImg(e.target.result);r.readAsDataURL(await it.getType(tp));return;}
+  }
+  alert("क्लिपबोर्ड में कोई इमेज नहीं मिली!");
+ }catch(e){alert("कृपया Upload बटन का उपयोग करें।");}
+}
+function clearMainImg(){
+ mainImg=null;
+ document.getElementById('img-st').innerText="Default Sample";
+ document.getElementById('img-st').style.color="#94a3b8";
+ document.getElementById('rm-img').style.display="none";
+ draw();
+}
+function googleSearchImg(){
+ let words = stripEmojis(getFactText()).replace(/['"?!।,]/g,'').split(' ').slice(0,5).join(' ');
+ window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(words)}`,'_blank');
+}
+function resetImgAdj(){
+ document.getElementById('cfg-ph').value=60; document.getElementById('ph-l').innerText="60";
+ document.getElementById('cfg-fd').value=32; document.getElementById('fd-l').innerText="32";
+ document.getElementById('sc').value=100; document.getElementById('sc-l').innerText="100";
+ document.getElementById('ox').value=0; document.getElementById('ox-l').innerText="0";
+ document.getElementById('oy').value=0; document.getElementById('oy-l').innerText="0";
+ savePrefs(); draw();
+}
 
-    function cleanString(str) {
-        if (!str) return "";
-        // NFKC converts fancy bold mathematical unicode letters (like 𝐖, 𝐀) to normal standard characters (W, A)
-        return str.normalize('NFKC').replace(/[\u200B-\u200F\uFEFF\u00A0\u202A-\u202E]/g, '').trim();
+function toggleBadge(){ let c=document.getElementById('chk-badge'); c.checked=!c.checked; showBadge=c.checked; savePrefs(); draw(); }
+function toggleBrand(){ let c=document.getElementById('chk-brand'); c.checked=!c.checked; showBrand=c.checked; savePrefs(); draw(); }
+
+function savePrefs(){
+ try{
+  localStorage.setItem(P_KEY, JSON.stringify({
+   txt:document.getElementById('fact-box').value,
+   ph:document.getElementById('cfg-ph').value,
+   fd:document.getElementById('cfg-fd').value,
+   sc:document.getElementById('sc').value,
+   ox:document.getElementById('ox').value,
+   oy:document.getElementById('oy').value,
+   font:document.getElementById('cfg-font').value,
+   hcol:document.getElementById('cfg-hcol').value,
+   fs:document.getElementById('cfg-fs').value,
+   lh:document.getElementById('cfg-lh').value,
+   ty:document.getElementById('cfg-ty').value,
+   vtn:document.getElementById('cfg-vtone').value,
+   vspd:document.getElementById('cfg-vspeed').value,
+   bdg:showBadge, brd:showBrand
+  }));
+ }catch(e){}
+}
+function loadPrefs(){
+ try{
+  let p=JSON.parse(localStorage.getItem(P_KEY)); if(!p) return;
+  if(p.txt) document.getElementById('fact-box').value=p.txt;
+  if(p.ph){document.getElementById('cfg-ph').value=p.ph;document.getElementById('ph-l').innerText=p.ph;}
+  if(p.fd){document.getElementById('cfg-fd').value=p.fd;document.getElementById('fd-l').innerText=p.fd;}
+  if(p.sc){document.getElementById('sc').value=p.sc;document.getElementById('sc-l').innerText=p.sc;}
+  if(p.ox!==undefined){document.getElementById('ox').value=p.ox;document.getElementById('ox-l').innerText=p.ox;}
+  if(p.oy!==undefined){document.getElementById('oy').value=p.oy;document.getElementById('oy-l').innerText=p.oy;}
+  if(p.font) document.getElementById('cfg-font').value=p.font;
+  if(p.hcol) document.getElementById('cfg-hcol').value=p.hcol;
+  if(p.fs){document.getElementById('cfg-fs').value=p.fs;document.getElementById('fs-l').innerText=p.fs;}
+  if(p.lh){document.getElementById('cfg-lh').value=p.lh;document.getElementById('lh-l').innerText=parseFloat(p.lh).toFixed(2);}
+  if(p.ty!==undefined){document.getElementById('cfg-ty').value=p.ty;document.getElementById('ty-l').innerText=p.ty;}
+  if(p.vtn) document.getElementById('cfg-vtone').value=p.vtn;
+  if(p.vspd){document.getElementById('cfg-vspeed').value=p.vspd;document.getElementById('vspd-lbl').innerText=parseFloat(p.vspd).toFixed(2);}
+  if(p.bdg!==undefined){showBadge=p.bdg;document.getElementById('chk-badge').checked=p.bdg;}
+  if(p.brd!==undefined){showBrand=p.brd;document.getElementById('chk-brand').checked=p.brd;}
+ }catch(e){}
+}
+
+/* ==================== DRAWING HELPERS (BADGE, SAMPLE ART, DUAL-COLOR TEXT) ==================== */
+function drawSamplePlaceholder(c, w, h){
+ // Rich dark-gold luxury studio backdrop if user hasn't uploaded a photo yet
+ let g=c.createRadialGradient(w*0.5, h*0.42, 40, w*0.5, h*0.5, w*0.75);
+ g.addColorStop(0, "#78350f");
+ g.addColorStop(0.55, "#291505");
+ g.addColorStop(1, "#09090b");
+ c.fillStyle=g; c.fillRect(0, 0, w, h);
+
+ // Subtle decorative golden rings
+ c.save();
+ c.strokeStyle="rgba(250, 204, 21, 0.25)";
+ c.lineWidth=3;
+ c.beginPath(); c.arc(w/2, h*0.44, 210, 0, Math.PI*2); c.stroke();
+ c.beginPath(); c.arc(w/2, h*0.44, 250, 0, Math.PI*2); c.stroke();
+ c.fillStyle="rgba(250, 204, 21, 0.85)";
+ c.font="800 30px 'Hind', sans-serif";
+ c.textAlign="center"; c.textBaseline="middle";
+ c.fillText("📸 ऊपर 'Upload' या 'Paste Img' से अपनी फ़ोटो लगाएं", w/2, h*0.44);
+ c.restore();
+}
+
+/* TOP-RIGHT 'DO YOU KNOW? ABOUT THIS FACT' CIRCULAR BADGE */
+function drawDoYouKnowBadge(c, cx, cy, r){
+ if(!showBadge) return;
+ c.save();
+ // Outer dark shadow & ring
+ c.shadowColor="rgba(0,0,0,0.65)"; c.shadowBlur=16; c.shadowOffsetY=5;
+ c.beginPath(); c.arc(cx, cy, r, 0, Math.PI*2);
+ c.fillStyle="#0b192c"; c.fill();
+ c.shadowColor="transparent";
+
+ c.lineWidth=5; c.strokeStyle="#facc15"; c.stroke();
+ c.beginPath(); c.arc(cx, cy, r - 7, 0, Math.PI*2);
+ c.lineWidth=2; c.strokeStyle="#38bdf8"; c.stroke();
+
+ // Left yellow bulb icon
+ c.save();
+ c.translate(cx - r*0.48, cy - r*0.24);
+ c.beginPath(); c.arc(0, 0, r*0.22, 0, Math.PI*2);
+ c.fillStyle="#facc15"; c.fill();
+ c.strokeStyle="#fff"; c.lineWidth=2;
+ c.beginPath(); c.moveTo(-r*0.28, -r*0.22); c.lineTo(-r*0.38, -r*0.32);
+ c.moveTo(0, -r*0.32); c.lineTo(0, -r*0.45);
+ c.moveTo(r*0.28, -r*0.22); c.lineTo(r*0.38, -r*0.32);
+ c.stroke();
+ c.fillStyle="#cbd5e1"; c.fillRect(-r*0.09, r*0.21, r*0.18, r*0.11);
+ c.restore();
+
+ // Right big yellow '?'
+ c.fillStyle="#facc15";
+ c.font=`900 ${Math.round(r*0.78)}px 'Poppins', sans-serif`;
+ c.textAlign="center"; c.textBaseline="middle";
+ c.fillText("?", cx + r*0.50, cy - r*0.18);
+
+ // Center stacked text: DO YOU / KNOW / ABOUT THIS / FACT
+ c.fillStyle="#ffffff";
+ c.font=`900 ${Math.round(r*0.25)}px 'Poppins', sans-serif`;
+ c.fillText("DO", cx - r*0.04, cy - r*0.34);
+ c.fillText("YOU", cx - r*0.04, cy - r*0.12);
+
+ c.fillStyle="#facc15";
+ c.font=`900 ${Math.round(r*0.26)}px 'Poppins', sans-serif`;
+ c.fillText("KNOW", cx - r*0.04, cy + r*0.11);
+
+ // Thin cyan divider with ABOUT THIS
+ c.fillStyle="#38bdf8";
+ c.font=`800 ${Math.round(r*0.13)}px 'Poppins', sans-serif`;
+ c.fillText("— ABOUT THIS —", cx, cy + r*0.31);
+
+ c.fillStyle="#facc15";
+ c.font=`900 ${Math.round(r*0.33)}px 'Poppins', sans-serif`;
+ c.fillText("FACT", cx, cy + r*0.56);
+
+ c.restore();
+}
+
+/* CENTER-ALIGNED DUAL-COLOR HIGHLIGHTED PARAGRAPH (WHITE + GOLDEN YELLOW) */
+function drawDualColorParagraph(c, text, centerX, startY, maxWidth, fontSize, lineMult, fontFamily, hiCol, activeWordIdx=-1){
+ const stopWords = new Set([
+  "का","की","के","को","में","से","पर","और","या","है","हैं","था","थे","थी","हूँ","हो",
+  "जाता","जाती","जाते","किया","करने","कर","रहे","रही","रहा","इस","उस","एक","कि","जो",
+  "अपने","अपना","अपनी","लिए","द्वारा","तथा","एवं","ही","भी","तो","तक","वाले","वाली"
+ ]);
+
+ c.font = `800 ${fontSize}px ${fontFamily}`;
+ c.textBaseline = "top";
+ c.textAlign = "left";
+
+ const rawWords = (text || "").split(/\s+/).filter(Boolean);
+ let inQuotes = false;
+ let tokens = [];
+
+ rawWords.forEach((w, i) => {
+  const cleanW = w.replace(/[?,.!"'‘’“”।\-:;()]/g, '').trim();
+  if(/^['"‘“]/.test(w)) inQuotes = true;
+
+  let isHighlight = false;
+  if(inQuotes){
+   isHighlight = true;
+  }else if(/\d/.test(cleanW)){
+   // Highlight numbers/years/percentages like "28", "30", "2026", "49"
+   isHighlight = true;
+  }else if(cleanW.length >= 2 && !stopWords.has(cleanW)){
+   // Deterministic keyword selection modulated by wordSeed
+   const hash = (cleanW.charCodeAt(0) + cleanW.length * 3 + i + wordSeed) % 5;
+   if(hash === 0 || hash === 2) isHighlight = true;
+  }
+
+  if(/['"’”][?,.!।]*$/.test(w)) inQuotes = false;
+
+  const isSpokenActive = (activeWordIdx >= 0 && i === activeWordIdx);
+  const col = isSpokenActive ? "#38bdf8" : (isHighlight ? hiCol : "#ffffff");
+  const wWidth = c.measureText(w + " ").width;
+  tokens.push({ word: w + " ", col, width: wWidth, active: isSpokenActive });
+ });
+
+ // Wrap into centered lines
+ let lines = [], curLine = [], curW = 0;
+ const spaceW = c.measureText(" ").width;
+
+ tokens.forEach(tk => {
+  if(curW + (tk.width - spaceW) > maxWidth && curLine.length > 0){
+   lines.push({ items: curLine, totalW: curW - spaceW });
+   curLine = [tk];
+   curW = tk.width;
+  }else{
+   curLine.push(tk);
+   curW += tk.width;
+  }
+ });
+ if(curLine.length > 0) lines.push({ items: curLine, totalW: curW - spaceW });
+
+ const lineH = Math.round(fontSize * lineMult);
+ let cy = startY;
+
+ lines.forEach(ln => {
+  let sx = centerX - (ln.totalW / 2);
+  ln.items.forEach(tk => {
+   if(tk.active){
+    c.save();
+    c.fillStyle = "rgba(56, 189, 248, 0.22)";
+    c.fillRect(sx - 4, cy - 2, tk.width - spaceW + 8, fontSize + 6);
+    c.restore();
+   }
+   c.fillStyle = tk.col;
+   c.fillText(tk.word, sx, cy);
+   sx += tk.width;
+  });
+  cy += lineH;
+ });
+
+ return cy;
+}
+
+/* ==================== RENDER BOTH 4:5 CARD & 9:16 REEL FRAME ==================== */
+function renderComposition(targetCtx, W, H, extraZoom=0, activeWordIdx=-1){
+ const phPct = (parseInt(document.getElementById('cfg-ph').value) || 60) / 100;
+ const fdPct = (parseInt(document.getElementById('cfg-fd').value) || 32) / 100;
+ const sc = ((parseInt(document.getElementById('sc').value) || 100) / 100) + extraZoom;
+ const ox = parseInt(document.getElementById('ox').value) || 0;
+ const oy = parseInt(document.getElementById('oy').value) || 0;
+ const ff = document.getElementById('cfg-font').value;
+ const hcol = document.getElementById('cfg-hcol').value || "#facc15";
+ const baseFs = parseInt(document.getElementById('cfg-fs').value) || 43;
+ const lh = parseFloat(document.getElementById('cfg-lh').value) || 1.38;
+ const tyOff = parseInt(document.getElementById('cfg-ty').value) || 0;
+
+ const isVerticalReel = (H > 1500);
+ const fs = isVerticalReel ? baseFs + 5 : baseFs;
+ const photoZoneH = Math.round(H * (isVerticalReel ? Math.min(0.58, phPct) : phPct));
+
+ // 1. Solid Pure Black Base
+ targetCtx.fillStyle = "#000000";
+ targetCtx.fillRect(0, 0, W, H);
+
+ // 2. Top Photo Zone
+ targetCtx.save();
+ targetCtx.beginPath();
+ targetCtx.rect(0, 0, W, photoZoneH + 10);
+ targetCtx.clip();
+
+ if(mainImg){
+  const ir = mainImg.width / mainImg.height;
+  const zr = W / photoZoneH;
+  let dw, dh;
+  if(ir > zr){ dh = photoZoneH * sc; dw = dh * ir; }
+  else{ dw = W * sc; dh = dw / ir; }
+  const dx = (W - dw) / 2 + ox;
+  const dy = (photoZoneH - dh) / 2 + oy;
+  targetCtx.drawImage(mainImg, dx, dy, dw, dh);
+ }else{
+  drawSamplePlaceholder(targetCtx, W, photoZoneH);
+ }
+ targetCtx.restore();
+
+ // 3. Smooth Black Gradient Fade Blending Photo into Bottom Black Zone
+ const fadeH = Math.round(photoZoneH * fdPct);
+ const gradStart = photoZoneH - fadeH;
+ const fadeGrad = targetCtx.createLinearGradient(0, gradStart, 0, photoZoneH + 18);
+ fadeGrad.addColorStop(0, "rgba(0,0,0,0)");
+ fadeGrad.addColorStop(0.55, "rgba(0,0,0,0.68)");
+ fadeGrad.addColorStop(0.88, "rgba(0,0,0,0.96)");
+ fadeGrad.addColorStop(1, "rgba(0,0,0,1)");
+ targetCtx.fillStyle = fadeGrad;
+ targetCtx.fillRect(0, gradStart, W, fadeH + 22);
+
+ // 4. Top-Right Circular 'DO YOU KNOW? ABOUT THIS FACT' Badge
+ const badgeR = isVerticalReel ? 82 : 76;
+ const badgeX = W - badgeR - 36;
+ const badgeY = (isVerticalReel ? 85 : 36) + badgeR;
+ drawDoYouKnowBadge(targetCtx, badgeX, badgeY, badgeR);
+
+ // 5. Bottom Dual-Color Highlighted Fact Paragraph
+ const textStartY = photoZoneH + (isVerticalReel ? 28 : 14) + tyOff;
+ const maxTextW = W - 108;
+ const endY = drawDualColorParagraph(targetCtx, getFactText(), W / 2, textStartY, maxTextW, fs, lh, ff, hcol, activeWordIdx);
+
+ // 6. Optional 'Viral Facts' Subtle Watermark Tag at Bottom
+ if(showBrand){
+  targetCtx.save();
+  targetCtx.textAlign = "center";
+  targetCtx.textBaseline = "middle";
+  const brandY = isVerticalReel ? H - 90 : Math.min(H - 36, Math.max(endY + 34, H - 44));
+  targetCtx.fillStyle = "rgba(250, 204, 21, 0.72)";
+  targetCtx.font = "800 26px 'Poppins', sans-serif";
+  targetCtx.fillText("⚡ VIRAL FACTS", W / 2, brandY);
+  targetCtx.restore();
+ }
+}
+
+function draw(){
+ renderComposition(ctx, 1080, 1350, 0, -1);
+}
+
+/* ==================== 9:16 VERTICAL VIDEO PLAYER & HUMAN TTS ENGINE ==================== */
+let reelState = "IDLE"; // IDLE, PLAYING, PAUSED, DONE
+let reelAnimRaf = null;
+let reelStartTime = 0;
+let reelPausedElapsed = 0;
+let reelZoomVal = 0;
+let reelActiveWord = -1;
+let reelWordTimer = null;
+
+function getBestHindiVoice(){
+ const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+ return voices.find(v => v.lang === 'hi-IN' && (v.name.includes('Natural') || v.name.includes('Neural') || v.name.includes('Google')))
+     || voices.find(v => v.lang === 'hi-IN')
+     || voices.find(v => v.lang.toLowerCase().includes('hi'))
+     || null;
+}
+
+function openReelPlayer(){
+ stopAllReelProcesses();
+ reelState = "IDLE";
+ reelZoomVal = 0;
+ reelActiveWord = -1;
+ reelPausedElapsed = 0;
+ document.getElementById('btn-r-play').innerText = "▶️ Play";
+ document.getElementById('reel-overlay').style.display = "flex";
+ renderComposition(rCtx, 1080, 1920, 0, -1);
+}
+
+function closeReelToHome(){
+ stopAllReelProcesses();
+ reelState = "IDLE";
+ document.getElementById('reel-overlay').style.display = "none";
+}
+
+function stopAllReelProcesses(){
+ if(window.speechSynthesis) window.speechSynthesis.cancel();
+ if(reelAnimRaf){ cancelAnimationFrame(reelAnimRaf); reelAnimRaf = null; }
+ if(reelWordTimer){ clearInterval(reelWordTimer); reelWordTimer = null; }
+}
+
+function pauseReel(){
+ if(reelState !== "PLAYING") return;
+ reelState = "PAUSED";
+ reelPausedElapsed += (performance.now() - reelStartTime);
+ if(window.speechSynthesis) window.speechSynthesis.pause();
+ if(reelAnimRaf){ cancelAnimationFrame(reelAnimRaf); reelAnimRaf = null; }
+ if(reelWordTimer){ clearInterval(reelWordTimer); reelWordTimer = null; }
+ document.getElementById('btn-r-play').innerText = "▶️ Resume";
+ renderComposition(rCtx, 1080, 1920, reelZoomVal, reelActiveWord);
+}
+
+function startOrResumeReel(){
+ if(reelState === "PLAYING") return;
+
+ if(reelState === "PAUSED"){
+  reelState = "PLAYING";
+  reelStartTime = performance.now();
+  document.getElementById('btn-r-play').innerText = "▶️ Play";
+  if(window.speechSynthesis && window.speechSynthesis.paused){
+   window.speechSynthesis.resume();
+  }
+  startSmoothZoomLoop();
+  return;
+ }
+
+ // Fresh Start
+ stopAllReelProcesses();
+ reelState = "PLAYING";
+ reelZoomVal = 0;
+ reelActiveWord = 0;
+ reelPausedElapsed = 0;
+ reelStartTime = performance.now();
+ document.getElementById('btn-r-play').innerText = "▶️ Play";
+
+ startSmoothZoomLoop();
+ narrateFactSentences();
+}
+
+function startSmoothZoomLoop(){
+ function step(now){
+  if(reelState !== "PLAYING") return;
+  const totalSec = (reelPausedElapsed + (now - reelStartTime)) / 1000;
+  // Gentle continuous Ken Burns zoom (up to +14% over 18 seconds)
+  reelZoomVal = Math.min(0.14, totalSec * 0.008);
+  renderComposition(rCtx, 1080, 1920, reelZoomVal, reelActiveWord);
+  reelAnimRaf = requestAnimationFrame(step);
+ }
+ reelAnimRaf = requestAnimationFrame(step);
+}
+
+function narrateFactSentences(){
+ const fullText = getFactText();
+ const words = fullText.split(/\s+/).filter(Boolean);
+ const userSpeed = parseFloat(document.getElementById('cfg-vspeed').value) || 0.95;
+
+ if(!window.speechSynthesis){
+  // Fallback visual word progression if TTS unavailable
+  reelWordTimer = setInterval(()=>{
+   if(reelState !== "PLAYING") return;
+   reelActiveWord++;
+   if(reelActiveWord >= words.length){
+    finishReelPlayback();
+   }
+  }, Math.round(360 / userSpeed));
+  return;
+ }
+
+ window.speechSynthesis.cancel();
+ const tone = document.getElementById('cfg-vtone').value || "warm";
+ let basePitch = 0.98;
+ if(tone === "soft") basePitch = 1.06;
+ else if(tone === "energetic") basePitch = 1.03;
+
+ const hv = getBestHindiVoice();
+
+ // Split fact into natural sentences for human-like breathing pauses
+ const sentences = fullText.split(/(?<=[।!?\.])\s+/).map(s=>s.trim()).filter(Boolean);
+ if(sentences.length === 0) sentences.push(fullText);
+
+ // Track word index offsets per sentence
+ let wordOffsets = [];
+ let runningCount = 0;
+ sentences.forEach(sen => {
+  const wCount = sen.split(/\s+/).filter(Boolean).length;
+  wordOffsets.push({ start: runningCount, count: wCount });
+  runningCount += wCount;
+ });
+
+ // Add closing CTA sentence
+ const allChunks = [
+  ...sentences.map((s, i) => ({ text: s, isCta: false, offset: wordOffsets[i] })),
+  { text: "ऐसे ही रोचक तथ्यों के लिए पेज को फॉलो और वीडियो को लाइक ज़रूर करें!", isCta: true, offset: null }
+ ];
+
+ let idx = 0;
+
+ function speakNextSentence(){
+  if(reelState !== "PLAYING") return;
+  if(idx >= allChunks.length){
+   finishReelPlayback();
+   return;
+  }
+
+  const chunk = allChunks[idx++];
+  const spoken = prepareSpokenHindi(chunk.text);
+  if(!spoken){
+   speakNextSentence();
+   return;
+  }
+
+  // Highlight words smoothly across this sentence duration
+  if(reelWordTimer){ clearInterval(reelWordTimer); reelWordTimer = null; }
+  if(!chunk.isCta && chunk.offset){
+   let localIdx = 0;
+   reelActiveWord = chunk.offset.start;
+   const stepMs = Math.max(220, Math.round((spoken.length * 75) / (userSpeed * Math.max(1, chunk.offset.count))));
+   reelWordTimer = setInterval(() => {
+    if(reelState !== "PLAYING") return;
+    localIdx++;
+    if(localIdx < chunk.offset.count){
+     reelActiveWord = chunk.offset.start + localIdx;
     }
-
-    function cleanAndMoveEmojiToEnd(text) {
-        if (!text) return "";
-        let clean = cleanString(text);
-        const emojiRegex = /([\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F02F}\u{1F0A0}-\u{1F0FF}])/gu;
-        const emojisFound = clean.match(emojiRegex);
-        const textWithoutEmojis = clean.replace(emojiRegex, '').replace(/\s+/g, ' ').trim();
-
-        if (emojisFound && emojisFound.length > 0) {
-            return textWithoutEmojis + " " + emojisFound.join('');
-        }
-        return textWithoutEmojis;
-    }
-
-    async function pasteFromClipboardAndGenerate() {
-        try {
-            const text = await navigator.clipboard.readText();
-            if (text && text.trim().length > 0) {
-                document.getElementById('raw-paste-box').value = text;
-                generateFromRawText();
-            } else {
-                alert("Clipboard is empty! Please copy quiz text first.");
-            }
-        } catch (err) {
-            alert("Clipboard access was not permitted. Please paste manually into the box.");
-        }
-    }
-
-    function generateFromRawText() {
-        const raw = document.getElementById('raw-paste-box').value;
-        if (!raw || !raw.trim()) {
-            alert("Please paste question text into the box!");
-            return;
-        }
-
-        const lines = raw.split(/\r?\n/).map(l => cleanString(l)).filter(l => l.length > 0);
-        if (lines.length < 4) {
-            alert("Text is too short! Please paste complete Question and Options.");
-            return;
-        }
-
-        let parsedTitle = "";
-        let parsedNum = parseInt(document.getElementById('global-counter-val').value) || 1;
-        let parsedQText = "";
-        let parsedOpts = { A: "", B: "", C: "", D: "" };
-        let parsedHook = "";
-        let parsedAns = "A";
-        let parsedExplanation = "";
-        let parsedCaptionLines = [];
-
-        let state = "TITLE";
-
-        for (let i = 0; i < lines.length; i++) {
-            let line = lines[i];
-
-            // 1. Answer Detection
-            if (/^(?:Answer|Ans|Correct|उत्तर)\s*[:\-]/i.test(line)) {
-                state = "ANSWER";
-                let ansMatch = line.match(/^(?:Answer|Ans|Correct|उत्तर)\s*[:\-]\s*([A-Da-d])/i);
-                if (ansMatch) parsedAns = ansMatch[1].toUpperCase();
-                continue;
-            }
-
-            // 2. Explanation Detection
-            if (/^(?:Explanation|Fun Fact|Fact|व्याख्या)\s*[:\-]/i.test(line)) {
-                state = "EXPLANATION";
-                parsedExplanation = line.replace(/^(?:Explanation|Fun Fact|Fact|व्याख्या)\s*[:\-]\s*/i, '').trim();
-                continue;
-            }
-
-            // 3. Caption Detection
-            if (/^Caption\s*[:\-]/i.test(line)) {
-                state = "CAPTION";
-                let cap = line.replace(/^Caption\s*[:\-]\s*/i, '').trim();
-                if (cap) parsedCaptionLines.push(cap);
-                continue;
-            }
-
-            // 4. Header title detection
-            if (state === "TITLE") {
-                if (line.includes("QUIZ") || line.includes("TRIVIA") || line.includes("🧠") || line.includes("🌍") || line.includes("🏛️") || line.includes("🇺🇸")) {
-                    parsedTitle = line;
-                    state = "QUESTION";
-                    continue;
-                } else {
-                    state = "QUESTION";
-                }
-            }
-
-            // 5. Question extraction
-            if (state === "QUESTION") {
-                let qMatch = line.match(/^(Q\.?\s*(\d+)[\.\:\-\)]*|\d+[\.\:\-\)]*)\s*(.*)/i);
-                if (qMatch) {
-                    if (qMatch[2]) parsedNum = parseInt(qMatch[2]);
-                    parsedQText = qMatch[3].trim();
-                } else {
-                    parsedQText = line;
-                }
-                state = "OPTIONS";
-                continue;
-            }
-
-            // 6. Options extraction (A, B, C, D)
-            if (state === "OPTIONS") {
-                let optMatch = line.match(/^([A-Da-d])[\)\.\-]\s*(.*)/);
-                if (optMatch) {
-                    let key = optMatch[1].toUpperCase();
-                    parsedOpts[key] = cleanAndMoveEmojiToEnd(optMatch[2]);
-                    if (parsedOpts.A && parsedOpts.B && parsedOpts.C && parsedOpts.D) {
-                        state = "HOOK_CHECK";
-                    }
-                    continue;
-                }
-            }
-
-            // 7. Hook Line Detection right after 4th Option
-            if (state === "HOOK_CHECK") {
-                // If the line is not hashtag and not an answer, it is the custom hook!
-                if (!line.startsWith('#') && !/^(?:Answer|Ans|Caption|Explanation)/i.test(line)) {
-                    parsedHook = line;
-                    state = "AFTER_HOOK";
-                    continue;
-                } else {
-                    state = "AFTER_HOOK";
-                }
-            }
-
-            if (state === "EXPLANATION") {
-                parsedExplanation += " " + line;
-                continue;
-            }
-
-            if (state === "CAPTION" || state === "AFTER_HOOK") {
-                parsedCaptionLines.push(line);
-                continue;
-            }
-        }
-
-        if (parsedTitle) {
-            currentHeaderTitle = parsedTitle;
-            document.getElementById('cfg-header-title').value = parsedTitle;
-        }
-
-        quizData = {
-            questionNumber: parsedNum,
-            questionText: parsedQText || quizData.questionText,
-            options: {
-                A: parsedOpts.A || quizData.options.A,
-                B: parsedOpts.B || quizData.options.B,
-                C: parsedOpts.C || quizData.options.C,
-                D: parsedOpts.D || quizData.options.D
-            },
-            hook: parsedHook || "Know your travel? Drop your answer in the comments! 👇",
-            correctOption: parsedAns,
-            explanation: parsedExplanation || (quizData.options[parsedAns] ? `The correct answer is ${quizData.options[parsedAns]}` : "Correct solution verified."),
-            caption: parsedCaptionLines.length > 0 ? parsedCaptionLines.join("\n") : "Test your knowledge and challenge your friends below! 👇🏆"
-        };
-
-        document.getElementById('global-counter-val').value = parsedNum + 1;
-        document.getElementById('private-explanation').innerText = `[Correct Answer: Option ${quizData.correctOption}] ${quizData.options[quizData.correctOption] || ""}\n\n${quizData.explanation}`;
-
-        saveToHistory({
-            questionNumber: quizData.questionNumber,
-            questionText: quizData.questionText,
-            options: quizData.options,
-            hook: quizData.hook,
-            correctOption: quizData.correctOption,
-            explanation: quizData.explanation,
-            caption: quizData.caption,
-            headerTitle: currentHeaderTitle,
-            date: new Date().toLocaleDateString('en-US')
-        });
-
-        updateCaptionText();
-        saveAllSettings();
-        redrawCanvas();
-        alert(`🎉 Q.${quizData.questionNumber} Card & Hook Generated successfully!`);
-    }
-
-    function toggleAnswerMode() {
-        const chk = document.getElementById('chk-answer-mode');
-        chk.checked = !chk.checked;
-        onToggleAnswerChange();
-    }
-
-    function onToggleAnswerChange() {
-        isAnswerRevealed = document.getElementById('chk-answer-mode').checked;
-        updateCaptionText();
-        saveAllSettings();
-        redrawCanvas();
-    }
-
-    function updateCaptionText() {
-        if (isAnswerRevealed) {
-            const correctText = quizData.options[quizData.correctOption] || "";
-            document.getElementById('fb-caption-box').innerText = 
-`✅ Correct Answer: [Option ${quizData.correctOption}] ${correctText}
-
-💡 Fun Fact: ${quizData.explanation}
-
-${quizData.caption}`;
-        } else {
-            document.getElementById('fb-caption-box').innerText = quizData.caption;
-        }
-    }
-
-    function saveAllSettings() {
-        const prefs = {
-            headerTitle: document.getElementById('cfg-header-title').value,
-            counter: parseInt(document.getElementById('global-counter-val').value) || 1,
-            fontFam: document.getElementById('cfg-font').value,
-            bgColor: document.getElementById('cfg-bg-color').value,
-            qSize: parseInt(document.getElementById('cfg-q-size').value) || 44,
-            optSize: parseInt(document.getElementById('cfg-opt-size').value) || 32,
-            isAnswerMode: document.getElementById('chk-answer-mode').checked,
-            rawText: document.getElementById('raw-paste-box').value,
-            currentQuiz: quizData
-        };
-        localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
-    }
-
-    function loadAllSettings() {
-        const saved = localStorage.getItem(STORAGE_PREFS);
-        if (saved) {
-            try {
-                const p = JSON.parse(saved);
-                if (p.headerTitle) {
-                    currentHeaderTitle = p.headerTitle;
-                    document.getElementById('cfg-header-title').value = p.headerTitle;
-                }
-                if (p.counter) document.getElementById('global-counter-val').value = p.counter;
-                if (p.fontFam) document.getElementById('cfg-font').value = p.fontFam;
-                if (p.bgColor) document.getElementById('cfg-bg-color').value = p.bgColor;
-                if (p.qSize) {
-                    document.getElementById('cfg-q-size').value = p.qSize;
-                    document.getElementById('q-size-lbl').innerText = p.qSize;
-                }
-                if (p.optSize) {
-                    document.getElementById('cfg-opt-size').value = p.optSize;
-                    document.getElementById('opt-size-lbl').innerText = p.optSize;
-                }
-                if (p.isAnswerMode !== undefined) {
-                    document.getElementById('chk-answer-mode').checked = p.isAnswerMode;
-                    isAnswerRevealed = p.isAnswerMode;
-                }
-                if (p.rawText) document.getElementById('raw-paste-box').value = p.rawText;
-                if (p.currentQuiz) quizData = p.currentQuiz;
-            } catch(e) {}
-        }
-    }
-
-    function getHistoryList() {
-        try {
-            return JSON.parse(localStorage.getItem(STORAGE_HISTORY)) || [];
-        } catch(e) { return []; }
-    }
-
-    function saveToHistory(item) {
-        let history = getHistoryList();
-        history = history.filter(h => h.questionNumber !== item.questionNumber);
-        history.unshift(item);
-        if (history.length > 100) history.pop();
-        localStorage.setItem(STORAGE_HISTORY, JSON.stringify(history));
-        updateHistoryCount();
-    }
-
-    function updateHistoryCount() {
-        document.getElementById('history-total-count').innerText = getHistoryList().length;
-    }
-
-    function openHistoryModal() {
-        const modal = document.getElementById('history-modal');
-        const container = document.getElementById('history-items-container');
-        container.innerHTML = "";
-
-        const history = getHistoryList();
-        if (history.length === 0) {
-            container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:20px; font-size:13px;">No saved trivia questions yet.</div>`;
-        } else {
-            history.forEach((h) => {
-                const div = document.createElement('div');
-                div.className = "history-item";
-                div.innerHTML = `
-                    <div class="h-item-title">Q.${h.questionNumber}: ${h.questionText}</div>
-                    <div class="h-item-sub">✅ Answer: [${h.correctOption}] ${h.options[h.correctOption] || ""}</div>
-                    <div class="h-item-exp">💡 ${h.explanation}</div>
-                `;
-                div.onclick = () => {
-                    loadFromHistory(h);
-                    modal.style.display = 'none';
-                };
-                container.appendChild(div);
-            });
-        }
-        modal.style.display = 'flex';
-    }
-
-    function closeHistoryModal() {
-        document.getElementById('history-modal').style.display = 'none';
-    }
-
-    function loadFromHistory(h) {
-        quizData = JSON.parse(JSON.stringify(h));
-        if (h.headerTitle) {
-            currentHeaderTitle = h.headerTitle;
-            document.getElementById('cfg-header-title').value = h.headerTitle;
-        }
-        document.getElementById('global-counter-val').value = h.questionNumber;
-        document.getElementById('private-explanation').innerText = `[Correct: ${quizData.correctOption}]\n\n${quizData.explanation}`;
-        updateCaptionText();
-        redrawCanvas();
-        alert(`✅ Loaded Question Q.${h.questionNumber}`);
-    }
-
-    /* REDRAW CANVAS IN 1080 x 1350 RES */
-    function redrawCanvas() {
-        const bgColor = document.getElementById('cfg-bg-color').value;
-        const fontFam = document.getElementById('cfg-font').value;
-        const qSize = parseInt(document.getElementById('cfg-q-size').value) || 44;
-        const optSize = parseInt(document.getElementById('cfg-opt-size').value) || 32;
-
-        ctx.clearRect(0, 0, 1080, 1350);
-
-        // 1. Outer Background Fill
-        ctx.fillStyle = bgColor;
-        ctx.fillRect(0, 0, 1080, 1350);
-
-        // 2. White Card Shell
-        const cardX = 42;
-        const cardY = 42;
-        const cardW = 996;
-        const cardH = 1266;
-        const cardRadius = 34;
-
-        roundRect(ctx, cardX, cardY, cardW, cardH, cardRadius, "#ffffff", false);
-        ctx.strokeStyle = "#e2e8f0";
-        ctx.lineWidth = 3;
-        roundRect(ctx, cardX, cardY, cardW, cardH, cardRadius, null, true);
-
-        // 3. TOP CATEGORY HEADER
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillStyle = "#0f172a";
-        ctx.font = `900 54px ${fontFam}`;
-        ctx.fillText(currentHeaderTitle, 540, 125);
-
-        // 4. SUB-TAG PILL
-        const pillW = 460;
-        const pillH = 52;
-        const pillX = (1080 - pillW) / 2;
-        const pillY = 170;
-
-        roundRect(ctx, pillX, pillY, pillW, pillH, 26, "#f8fafc", false);
-        ctx.strokeStyle = "#cbd5e1";
-        ctx.lineWidth = 2;
-        roundRect(ctx, pillX, pillY, pillW, pillH, 26, null, true);
-
-        ctx.fillStyle = "#2563eb";
-        ctx.font = `900 22px ${fontFam}`;
-        ctx.fillText("⭐ DAILY TRIVIA CHALLENGE ⭐", 540, pillY + (pillH / 2));
-
-        // 5. COLORFUL QUESTION BLOCK
-        ctx.textAlign = "left";
-        const qStartY = pillY + pillH + 65;
-        const qEndY = drawColorfulQuestion(ctx, quizData.questionNumber, quizData.questionText, 95, qStartY, 890, qSize, fontFam);
-
-        // 6. 4 COLORED OPTIONS CONTAINERS
-        const optStartY = qEndY + 36;
-        const optGap = 124;
-        const optW = 890;
-        const optH = 94;
-        const optX = 95;
-
-        const optStyles = [
-            { bg: "#eff6ff", border: "#93c5fd", badgeBg: "#2563eb", text: "#1e3a8a", label: "A" },
-            { bg: "#ecfdf5", border: "#a7f3d0", badgeBg: "#059669", text: "#064e3b", label: "B" },
-            { bg: "#fffbeb", border: "#fde68a", badgeBg: "#d97706", text: "#78350f", label: "C" },
-            { bg: "#faf5ff", border: "#e9d5ff", badgeBg: "#9333ea", text: "#581c87", label: "D" }
-        ];
-
-        optStyles.forEach((st, idx) => {
-            const curY = optStartY + (idx * optGap);
-            const isCorrect = (quizData.correctOption === st.label);
-
-            let boxBg = st.bg;
-            let boxBorder = st.border;
-            let badgeBg = st.badgeBg;
-            let badgeText = st.label;
-
-            if (isAnswerRevealed && isCorrect) {
-                boxBg = "#dcfce7";
-                boxBorder = "#16a34a";
-                badgeBg = "#15803d";
-                badgeText = "✔";
-            }
-
-            roundRect(ctx, optX, curY, optW, optH, 20, boxBg, false);
-            ctx.strokeStyle = boxBorder;
-            ctx.lineWidth = (isAnswerRevealed && isCorrect) ? 4 : 2.5;
-            roundRect(ctx, optX, curY, optW, optH, 20, null, true);
-
-            // Badge Box
-            roundRect(ctx, optX + 16, curY + 16, 62, 62, 14, badgeBg, false);
-            ctx.fillStyle = "#ffffff";
-            ctx.font = `900 ${(badgeText === '✔') ? 34 : 28}px ${fontFam}`;
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(badgeText, optX + 47, curY + (optH / 2));
-
-            // Option Text
-            ctx.textAlign = "left";
-            ctx.fillStyle = (isAnswerRevealed && isCorrect) ? "#14532d" : st.text;
-            ctx.font = `700 ${optSize}px ${fontFam}`;
-            const optString = quizData.options[st.label] || "";
-            ctx.fillText(optString, optX + 96, curY + (optH / 2));
-        });
-
-        // 7. FOOTER HOOK / EXPLANATION
-        const footerY = optStartY + (4 * optGap) + 38;
-
-        if (isAnswerRevealed) {
-            roundRect(ctx, 95, footerY, 890, 165, 18, "#f8fafc", false);
-            ctx.strokeStyle = "#16a34a";
-            ctx.lineWidth = 2.5;
-            roundRect(ctx, 95, footerY, 890, 165, 18, null, true);
-
-            ctx.fillStyle = "#15803d";
-            ctx.font = `900 24px ${fontFam}`;
-            ctx.textAlign = "left";
-            ctx.textBaseline = "top";
-            ctx.fillText(`💡 Correct Answer: [Option ${quizData.correctOption}] ${quizData.options[quizData.correctOption]}`, 120, footerY + 24);
-
-            ctx.fillStyle = "#334155";
-            ctx.font = `600 21px ${fontFam}`;
-            wrapTextSimple(ctx, quizData.explanation, 120, footerY + 68, 840, 29);
-
-            ctx.fillStyle = "#64748b";
-            ctx.font = `800 22px ${fontFam}`;
-            ctx.textAlign = "center";
-            ctx.fillText("❤️ Like | ➕ Follow for Daily Trivia 🌍", 540, footerY + 205);
-        } else {
-            // DYNAMIC HOOK BANNER (Takes directly from parsed text!)
-            roundRect(ctx, 95, footerY, 890, 80, 40, "#fef08a", false);
-            ctx.strokeStyle = "#facc15";
-            ctx.lineWidth = 2.5;
-            roundRect(ctx, 95, footerY, 890, 80, 40, null, true);
-
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillStyle = "#854d0e";
-            
-            // Dynamic text and responsive font size calculation
-            const hookText = quizData.hook || "Know your travel? Drop your answer in the comments! 👇";
-            let hookFontSize = 26;
-            ctx.font = `900 ${hookFontSize}px ${fontFam}`;
-            while (ctx.measureText(hookText).width > 850 && hookFontSize > 16) {
-                hookFontSize -= 1;
-                ctx.font = `900 ${hookFontSize}px ${fontFam}`;
-            }
-            ctx.fillText(hookText, 540, footerY + (80 / 2));
-
-            ctx.fillStyle = "#0f172a";
-            ctx.font = `800 26px ${fontFam}`;
-            ctx.fillText("❤️ Like | ➕ Follow for Daily Trivia 🌍", 540, footerY + 132);
-        }
-    }
-
-    function drawColorfulQuestion(ctx, num, text, x, y, maxW, fontSize, fontFam) {
-        ctx.textBaseline = "top";
-        ctx.font = `900 ${fontSize + 2}px ${fontFam}`;
-        ctx.fillStyle = "#2563eb";
-        const prefix = `Q.${num} `;
-        const prefixWidth = ctx.measureText(prefix).width;
-        ctx.fillText(prefix, x, y);
-
-        const highlightTokens = ["Which", "What", "Who", "Where", "When", "How", "Only", "First", "Most", "Largest", "Never", "Not"];
-        
-        ctx.font = `800 ${fontSize}px ${fontFam}`;
-        const words = text.split(' ');
-        let curX = x + prefixWidth;
-        let curY = y;
-        const lineH = Math.round(fontSize * 1.38);
-
-        words.forEach(word => {
-            const cleanWord = word.replace(/[?,.!"']/g, '');
-            const isHighlight = highlightTokens.includes(cleanWord) || word.startsWith('"') || word.endsWith('"');
-            
-            ctx.fillStyle = isHighlight ? "#dc2626" : "#0f172a";
-            const wordW = ctx.measureText(word + ' ').width;
-
-            if (curX + wordW > x + maxW) {
-                curX = x;
-                curY += lineH;
-            }
-
-            ctx.fillText(word + ' ', curX, curY);
-            curX += wordW;
-        });
-
-        return curY + lineH;
-    }
-
-    function wrapTextSimple(ctx, text, x, y, maxW, lineH) {
-        ctx.textBaseline = "top";
-        const words = text.split(' ');
-        let line = '';
-        for (let n = 0; n < words.length; n++) {
-            let testLine = line + words[n] + ' ';
-            let metrics = ctx.measureText(testLine);
-            if (metrics.width > maxW && n > 0) {
-                ctx.fillText(line, x, y);
-                line = words[n] + ' ';
-                y += lineH;
-            } else {
-                line = testLine;
-            }
-        }
-        ctx.fillText(line, x, y);
-    }
-
-    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
-        ctx.beginPath();
-        ctx.moveTo(x + radius, y);
-        ctx.lineTo(x + width - radius, y);
-        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-        ctx.lineTo(x + width, y + height - radius);
-        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-        ctx.lineTo(x + radius, y + height);
-        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-        ctx.lineTo(x, y + radius);
-        ctx.quadraticCurveTo(x, y, x + radius, y);
-        ctx.closePath();
-        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-        if (stroke) ctx.stroke();
-    }
-
-    async function shareDirectly() {
-        const caption = document.getElementById('fb-caption-box').innerText;
-        canvas.toBlob(async (blob) => {
-            if (!blob) {
-                alert("Failed to create image.");
-                return;
-            }
-            const file = new File([blob], `Quiz_Q${quizData.questionNumber}.png`, { type: 'image/png' });
-
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                try {
-                    await navigator.share({
-                        title: `Quiz Q.${quizData.questionNumber}`,
-                        text: caption,
-                        files: [file]
-                    });
-                } catch (err) {}
-            } else {
-                downloadImage();
-                copyCaption();
-                alert("Direct share not supported. Image downloaded & caption copied!");
-            }
-        });
-    }
-
-    function downloadImage() {
-        const link = document.createElement('a');
-        const modePrefix = isAnswerRevealed ? "Solved_" : "";
-        link.download = `${modePrefix}Trivia_Q${quizData.questionNumber}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-    }
-
-    function copyCaption() {
-        const cap = document.getElementById('fb-caption-box').innerText;
-        navigator.clipboard.writeText(cap).then(() => {
-            alert("📋 Facebook caption copied!");
-        });
-    }
-
-    window.onload = function() {
-        loadAllSettings();
-        updateHistoryCount();
-        document.getElementById('private-explanation').innerText = `[Correct: ${quizData.correctOption}]\n\n${quizData.explanation}`;
-        updateCaptionText();
-        redrawCanvas();
-    };
+   }, stepMs);
+  }else{
+   reelActiveWord = -1;
+  }
+
+  const utter = new SpeechSynthesisUtterance(spoken);
+  utter.lang = 'hi-IN';
+  if(hv) utter.voice = hv;
+  utter.rate = Math.max(0.65, Math.min(1.45, userSpeed + (chunk.isCta ? 0.02 : -0.01)));
+  utter.pitch = Math.max(0.85, Math.min(1.2, basePitch + (chunk.isCta ? 0.02 : 0)));
+
+  let done = false;
+  const next = () => {
+   if(done) return;
+   done = true;
+   if(reelWordTimer){ clearInterval(reelWordTimer); reelWordTimer = null; }
+   if(reelState === "PLAYING"){
+    setTimeout(speakNextSentence, 220);
+   }
+  };
+
+  utter.onend = next;
+  utter.onerror = next;
+  window.speechSynthesis.speak(utter);
+
+  const estMs = Math.max(1600, (spoken.length * 90) / userSpeed);
+  setTimeout(() => {
+   if(!done && reelState === "PLAYING" && !window.speechSynthesis.speaking){
+    next();
+   }
+  }, estMs + 1200);
+ }
+
+ speakNextSentence();
+}
+
+function finishReelPlayback(){
+ if(reelWordTimer){ clearInterval(reelWordTimer); reelWordTimer = null; }
+ if(reelAnimRaf){ cancelAnimationFrame(reelAnimRaf); reelAnimRaf = null; }
+ reelState = "DONE";
+ reelActiveWord = -1;
+ document.getElementById('btn-r-play').innerText = "🔄 Replay";
+ renderComposition(rCtx, 1080, 1920, reelZoomVal, -1);
+}
+
+/* ==================== SHARE & DOWNLOAD 4:5 HD IMAGE ==================== */
+async function shareImg(){
+ const cap = getCaption();
+ navigator.clipboard.writeText(cap).catch(()=>{});
+ cvs.toBlob(async b=>{
+  if(!b) return;
+  const f = new File([b], `ViralFacts_${Date.now()}.png`, { type:'image/png' });
+  if(navigator.canShare && navigator.canShare({ files:[f] })){
+   try{ await navigator.share({ title:"Viral Facts", text:cap, files:[f] }); }catch(e){}
+  }else{
+   dlImg();
+   alert("फ़ोटो डाउनलोड और कैप्शन कॉपी हो गया है!");
+  }
+ });
+}
+function dlImg(){
+ const a = document.createElement('a');
+ a.download = `ViralFacts_${Date.now()}.png`;
+ a.href = cvs.toDataURL('image/png');
+ a.click();
+}
+
+window.onload = () => {
+ loadPrefs();
+ if(window.speechSynthesis){
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+ }
+ draw();
+};
 </script>
-
 </body>
 </html>
