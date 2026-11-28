@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Viral Facts Studio Pro - 4:5 Card & 9:16 Reel</title>
+<title>Viral Facts Studio Pro - Zoom Callout, Hook & 9:16 Reel</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@600;700&family=Kalam:wght@700&family=Poppins:wght@700;800;900&family=Rozha+One&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -16,7 +16,7 @@ label{font-size:11px;color:#94a3b8;font-weight:700;display:block;margin-bottom:2
 input,select,textarea{width:100%;padding:7px 9px;background:#0f172a;border:1px solid #475569;border-radius:7px;color:#fff;font-size:12.5px;font-weight:600;outline:none;font-family:inherit}
 input[type=color]{padding:2px;height:36px;cursor:pointer}
 input[type=range]{padding:0;accent-color:#facc15;cursor:pointer}
-textarea{resize:vertical;min-height:110px;font-family:'Hind',sans-serif;font-size:13px;line-height:1.4}
+textarea{resize:vertical;min-height:105px;font-family:'Hind',sans-serif;font-size:13px;line-height:1.4}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn{background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;border:none;padding:10px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
 .btn-b{background:linear-gradient(135deg,#0284c7,#0369a1)}
@@ -33,6 +33,7 @@ textarea{resize:vertical;min-height:110px;font-family:'Hind',sans-serif;font-siz
 canvas{width:100%;height:auto;display:block}
 
 .img-box{background:#1e293b;border:1.5px dashed #facc15;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.vid-box{background:#1e293b;border:1.5px solid #f43f5e;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .img-btns{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:5px}
 .ibtn{background:#0f172a;color:#fde047;border:1px solid #facc15;padding:8px 4px;border-radius:7px;font-size:11.5px;font-weight:800;cursor:pointer}
 .ibtn-p{color:#38bdf8;border-color:#38bdf8;background:#0c243c}
@@ -71,40 +72,28 @@ canvas{width:100%;height:auto;display:block}
 </head>
 <body>
 <div class="wrap">
-<div class="hdr">⚡ Viral Facts Studio Pro (Card + 9:16 Reel)</div>
+<div class="hdr">⚡ VIRAL FACT Studio Pro (Card + 9:16 Reel)</div>
 
+<!-- 1. TEXT & STYLING BOX -->
 <div class="box">
 <div>
 <label>📝 यहाँ अपना पूरा Fact / News टेक्स्ट लिखें या पेस्ट करें:</label>
-<textarea id="fact-box" oninput="onFactInput()">दुनिया का सबसे महंगा खाना, जिसकी सिर्फ एक किलो की कीमत 28 से 30 लाख रुपये है! 'अलमास कैवियार' को दुनिया का सबसे महंगा खाद्य पदार्थ माना जाता है। यह दुर्लभ स्टर्जन मछली के अंडों से बनता है, जो 60 से 100 साल पुरानी होती है। इसे 24-कैरेट सोने के डिब्बे में बेचा जाता है।</textarea>
+<textarea id="fact-box" oninput="onFactInput()">अब कबूतर करेंगे आसमान से जासूसी! रूस की एक कंपनी ने कबूतरों के दिमाग में छोटी चिप और सीने पर कैमरा लगा दिया है। इन्हें रिमोट से कंट्रोल किया जा सकता है। ये खास 'बायोड्रोन' कबूतर लगातार 10 घंटे तक उड़कर आसमान से निगरानी कर सकते हैं।</textarea>
 <div class="g2" style="margin-top:6px">
 <button class="btn btn-b" onclick="pasteFact()">📋 1-Click Paste</button>
 <button class="btn" onclick="copyCaption()">📑 Copy Caption</button>
 </div>
 </div>
 
-<!-- PHOTO UPLOAD / PASTE / POSITION PANEL -->
-<div class="img-box">
-<div class="sub-t"><span style="font-size:12px;color:#facc15">🖼️ Main Fact Photo (ऊपर का चित्र):</span><span id="img-st" style="color:#94a3b8">Default Sample</span></div>
-<div class="img-btns">
-<button class="ibtn" onclick="document.getElementById('img-in').click()">📁 Upload</button>
-<button class="ibtn" onclick="pasteMainImg()">📋 Paste Img</button>
-<button class="ibtn ibtn-p" onclick="googleSearchImg()">🔍 Google</button>
-<button class="ibtn-r" id="rm-img" style="display:none" onclick="clearMainImg()">❌</button>
-<input type="file" id="img-in" accept="image/*" style="display:none" onchange="loadMainFile(event)">
+<!-- OPTIONAL 'DO YOU KNOW?' LINE BEFORE NEWS TEXT -->
+<div class="sub" style="border-color:#38bdf8">
+<div class="tog" style="border:none;padding:2px 0;background:transparent" onclick="toggleDykLine()">
+<span style="color:#38bdf8">❓ News से पहले "DO YOU KNOW?" लाइन दिखाएं</span>
+<input type="checkbox" id="chk-dyk" checked class="chk" style="accent-color:#38bdf8" onclick="event.stopPropagation();showDykLine=this.checked;savePrefs();draw()">
 </div>
-
-<div class="sub">
-<div class="sub-t"><span>🎛️ Photo Position, Fade & Frame Adjuster:</span><button class="m-rst" onclick="resetImgAdj()">↺ Reset</button></div>
-<div class="row">
-<div><label>Photo Height: <span id="ph-l">60</span>%</label><input type="range" id="cfg-ph" min="45" max="74" value="60" oninput="document.getElementById('ph-l').innerText=this.value;savePrefs();draw()"></div>
-<div><label>Black Fade: <span id="fd-l">32</span>%</label><input type="range" id="cfg-fd" min="10" max="60" value="32" oninput="document.getElementById('fd-l').innerText=this.value;savePrefs();draw()"></div>
-</div>
-<div class="row">
-<div><label>Zoom: <span id="sc-l">100</span>%</label><input type="range" id="sc" min="70" max="170" value="100" oninput="document.getElementById('sc-l').innerText=this.value;savePrefs();draw()"></div>
-<div><label>Move X: <span id="ox-l">0</span></label><input type="range" id="ox" min="-300" max="300" value="0" oninput="document.getElementById('ox-l').innerText=this.value;savePrefs();draw()"></div>
-<div><label>Move Y: <span id="oy-l">0</span></label><input type="range" id="oy" min="-300" max="300" value="0" oninput="document.getElementById('oy-l').innerText=this.value;savePrefs();draw()"></div>
-</div>
+<div class="row" id="dyk-input-row">
+<div style="flex:2"><input type="text" id="cfg-dyk-txt" value="DO YOU KNOW?" oninput="savePrefs();draw()"></div>
+<div><input type="color" id="cfg-dyk-col" value="#38bdf8" oninput="savePrefs();draw()"></div>
 </div>
 </div>
 
@@ -135,57 +124,110 @@ canvas{width:100%;height:auto;display:block}
 </div>
 
 <div class="row">
-<div><label>Text Size: <span id="fs-l">43</span>px</label><input type="range" id="cfg-fs" min="30" max="60" value="43" oninput="document.getElementById('fs-l').innerText=this.value;savePrefs();draw()"></div>
-<div><label>Line Gap: <span id="lh-l">1.38</span></label><input type="range" id="cfg-lh" min="1.15" max="1.75" step="0.03" value="1.38" oninput="document.getElementById('lh-l').innerText=parseFloat(this.value).toFixed(2);savePrefs();draw()"></div>
+<div><label>Text Size: <span id="fs-l">42</span>px</label><input type="range" id="cfg-fs" min="30" max="58" value="42" oninput="document.getElementById('fs-l').innerText=this.value;savePrefs();draw()"></div>
+<div><label>Line Gap: <span id="lh-l">1.36</span></label><input type="range" id="cfg-lh" min="1.15" max="1.75" step="0.03" value="1.36" oninput="document.getElementById('lh-l').innerText=parseFloat(this.value).toFixed(2);savePrefs();draw()"></div>
 <div><label>Text Y Offset: <span id="ty-l">0</span></label><input type="range" id="cfg-ty" min="-120" max="120" value="0" oninput="document.getElementById('ty-l').innerText=this.value;savePrefs();draw()"></div>
 </div>
 
-<!-- BRANDING & BADGE TOGGLES -->
-<div class="g2">
+<!-- TOP-RIGHT VIRAL FACT BADGE TOGGLE -->
 <div class="tog" onclick="toggleBadge()">
-<span>💡 DO YOU KNOW Badge</span>
+<span>💡 Top-Right "VIRAL FACT" Badge दिखाएं</span>
 <input type="checkbox" id="chk-badge" checked class="chk" onclick="event.stopPropagation();showBadge=this.checked;savePrefs();draw()">
-</div>
-<div class="tog" style="border-color:#38bdf8" onclick="toggleBrand()">
-<span style="color:#7dd3fc">🏷️ Viral Facts Tag</span>
-<input type="checkbox" id="chk-brand" checked class="chk" style="accent-color:#38bdf8" onclick="event.stopPropagation();showBrand=this.checked;savePrefs();draw()">
 </div>
 </div>
 
-<!-- 9:16 REEL VIDEO PLAYER CONTROLS -->
-<div class="sub" style="border-color:#f43f5e">
-<div class="sub-t" style="color:#fda4af"><span>🎬 9:16 Reel Video & Voice Settings (Screen Recording Ready):</span></div>
+<!-- 2. COMPACT LIVE PREVIEW (4:5 IMAGE CARD) -->
+<div class="preview-wrap">
+<div class="c-card"><canvas id="fCanvas" width="1080" height="1350"></canvas></div>
+</div>
+
+<!-- SHARE & DOWNLOAD 4:5 IMAGE -->
+<div class="g2">
+<button class="btn btn-b" onclick="shareImg()">📲 Direct Share Card</button>
+<button class="btn btn-g" onclick="dlImg()">📥 Download HD Card</button>
+</div>
+
+<!-- 3. MAIN FACT PHOTO + ZOOM-CIRCLE CALLOUT BOX (PLACED ABOVE VIDEO BOX) -->
+<div class="img-box">
+<div class="sub-t"><span style="font-size:12px;color:#facc15">🖼️ Main Fact Photo & 🔍 Zoom-Circle Callout:</span><span id="img-st" style="color:#94a3b8">Default Sample</span></div>
+<div class="img-btns">
+<button class="ibtn" onclick="document.getElementById('img-in').click()">📁 Upload</button>
+<button class="ibtn" onclick="pasteMainImg()">📋 Paste Img</button>
+<button class="ibtn ibtn-p" onclick="googleSearchImg()">🔍 Google</button>
+<button class="ibtn-r" id="rm-img" style="display:none" onclick="clearMainImg()">❌</button>
+<input type="file" id="img-in" accept="image/*" style="display:none" onchange="loadMainFile(event)">
+</div>
+
+<!-- MAIN PHOTO POSITION & FADE -->
+<div class="sub">
+<div class="sub-t"><span>🎛️ Photo Frame, Zoom & Black Fade:</span><button class="m-rst" onclick="resetImgAdj()">↺ Reset</button></div>
+<div class="row">
+<div><label>Photo Height: <span id="ph-l">58</span>%</label><input type="range" id="cfg-ph" min="44" max="72" value="58" oninput="document.getElementById('ph-l').innerText=this.value;savePrefs();draw()"></div>
+<div><label>Black Fade: <span id="fd-l">32</span>%</label><input type="range" id="cfg-fd" min="10" max="60" value="32" oninput="document.getElementById('fd-l').innerText=this.value;savePrefs();draw()"></div>
+</div>
+<div class="row">
+<div><label>Zoom: <span id="sc-l">100</span>%</label><input type="range" id="sc" min="70" max="170" value="100" oninput="document.getElementById('sc-l').innerText=this.value;savePrefs();draw()"></div>
+<div><label>Move X: <span id="ox-l">0</span></label><input type="range" id="ox" min="-300" max="300" value="0" oninput="document.getElementById('ox-l').innerText=this.value;savePrefs();draw()"></div>
+<div><label>Move Y: <span id="oy-l">0</span></label><input type="range" id="oy" min="-300" max="300" value="0" oninput="document.getElementById('oy-l').innerText=this.value;savePrefs();draw()"></div>
+</div>
+</div>
+
+<!-- ZOOM-CIRCLE & ARROW POINTER CALLOUT TOOL -->
+<div class="sub" style="border-color:#a855f7">
+<div class="tog" style="border:none;padding:2px 0;background:transparent" onclick="toggleCallout()">
+<span style="color:#e9d5ff">🔍 Photo Zoom-Circle & Arrow Pointer (खास हिस्सा ज़ूम करें)</span>
+<input type="checkbox" id="chk-call" class="chk" style="accent-color:#a855f7" onclick="event.stopPropagation();showCallout=this.checked;toggleCalloutUI();savePrefs();draw()">
+</div>
+<div id="callout-controls" style="display:none;flex-direction:column;gap:6px;margin-top:4px">
+<div class="row">
+<div><label>Target X (कहाँ ज़ूम करें): <span id="tx-l">52</span>%</label><input type="range" id="c-tx" min="10" max="90" value="52" oninput="document.getElementById('tx-l').innerText=this.value;savePrefs();draw()"></div>
+<div><label>Target Y: <span id="ty2-l">38</span>%</label><input type="range" id="c-ty" min="10" max="90" value="38" oninput="document.getElementById('ty2-l').innerText=this.value;savePrefs();draw()"></div>
+</div>
+<div class="row">
+<div><label>Lens X (सर्कल कहाँ दिखे): <span id="lx-l">80</span>%</label><input type="range" id="c-lx" min="15" max="88" value="80" oninput="document.getElementById('lx-l').innerText=this.value;savePrefs();draw()"></div>
+<div><label>Lens Y: <span id="ly-l">54</span>%</label><input type="range" id="c-ly" min="15" max="85" value="54" oninput="document.getElementById('ly-l').innerText=this.value;savePrefs();draw()"></div>
+</div>
+<div class="row">
+<div><label>Lens Zoom: <span id="lz-l">2.4</span>x</label><input type="range" id="c-lz" min="1.5" max="4.0" step="0.1" value="2.4" oninput="document.getElementById('lz-l').innerText=parseFloat(this.value).toFixed(1);savePrefs();draw()"></div>
+<div><label>Circle Size: <span id="lr-l">125</span>px</label><input type="range" id="c-lr" min="75" max="180" value="125" oninput="document.getElementById('lr-l').innerText=this.value;savePrefs();draw()"></div>
+<div style="flex:.6"><label>Ring Color:</label><input type="color" id="c-col" value="#facc15" oninput="savePrefs();draw()"></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 4. VIDEO BANANE WALA BOX (SABSE LAST MEIN) -->
+<div class="vid-box">
+<div class="sub-t" style="color:#fda4af"><span style="font-size:12px">🎬 9:16 Reel Video Maker (Hook Opening + Dynamic Photo Motion):</span></div>
+<div>
+<label>🪝 Video Opening Hook (वीडियो की शुरुआत में AI यह बोलेगा ताकि दर्शक स्किप न करें):</label>
+<select id="cfg-hook-pre" onchange="onHookSelect()">
+<option value="दोस्तों, रुकिए! यह चौंकाने वाला सच जानकर आपके होश उड़ जाएंगे!">🔥 दोस्तों, रुकिए! यह चौंकाने वाला सच जानकर आपके होश उड़ जाएंगे!</option>
+<option value="99% लोग इस बात को बिल्कुल नहीं जानते, ध्यान से सुनिए!">🧠 99% लोग इस बात को बिल्कुल नहीं जानते, ध्यान से सुनिए!</option>
+<option value="क्या आप जानते हैं? आज का यह फ़ैक्ट आपको हैरान कर देगा!">💡 क्या आप जानते हैं? आज का यह फ़ैक्ट आपको हैरान कर देगा!</option>
+<option value="custom">✏️ Custom Hook (खुद लिखें)...</option>
+</select>
+<input type="text" id="cfg-hook-txt" value="दोस्तों, रुकिए! यह चौंकाने वाला सच जानकर आपके होश उड़ जाएंगे!" style="margin-top:5px" oninput="savePrefs()">
+</div>
 <div class="row">
 <div>
 <label>🎙️ Voice Tone:</label>
 <select id="cfg-vtone" onchange="savePrefs()">
-<option value="warm" selected>🧑 Warm Narrator</option>
-<option value="energetic">🔥 Energetic Anchor</option>
-<option value="soft">👩 Soft Storyteller</option>
+<option value="energetic" selected>🔥 Energetic Hook Anchor</option>
+<option value="warm">🧑 Warm Storyteller</option>
+<option value="soft">👩 Soft Conversational</option>
 </select>
 </div>
 <div>
-<label>⚡ बोलने की स्पीड: <span id="vspd-lbl">0.95</span>x</label>
-<input type="range" id="cfg-vspeed" min="0.70" max="1.30" step="0.05" value="0.95" oninput="document.getElementById('vspd-lbl').innerText=parseFloat(this.value).toFixed(2);savePrefs();">
+<label>⚡ बोलने की स्पीड: <span id="vspd-lbl">0.98</span>x</label>
+<input type="range" id="cfg-vspeed" min="0.70" max="1.30" step="0.05" value="0.98" oninput="document.getElementById('vspd-lbl').innerText=parseFloat(this.value).toFixed(2);savePrefs();">
 </div>
 </div>
 <button class="btn-reel" onclick="openReelPlayer()">🎬 Open 9:16 Video Player</button>
 </div>
 </div>
 
-<!-- COMPACT LIVE PREVIEW (4:5 IMAGE CARD) -->
-<div class="preview-wrap">
-<div class="c-card"><canvas id="fCanvas" width="1080" height="1350"></canvas></div>
-</div>
-
-<!-- SHARE & DOWNLOAD -->
-<div class="g2">
-<button class="btn btn-b" onclick="shareImg()">📲 Direct Share Card</button>
-<button class="btn btn-g" onclick="dlImg()">📥 Download HD Card</button>
-</div>
-</div>
-
-<!-- FULL-SCREEN 9:16 VERTICAL VIDEO PLAYER (STRICT 9:16 STAGE ABOVE BOTTOM BUTTONS) -->
+<!-- FULL-SCREEN 9:16 VERTICAL VIDEO PLAYER (STRICT 9:16 STAGE ABOVE BOTTOM BAR) -->
 <div id="reel-overlay">
  <div class="reel-stage-wrap">
   <canvas id="reelCanvas" width="1080" height="1920"></canvas>
@@ -200,9 +242,9 @@ canvas{width:100%;height:auto;display:block}
 <script>
 const cvs=document.getElementById('fCanvas'),ctx=cvs.getContext('2d');
 const rCvs=document.getElementById('reelCanvas'),rCtx=rCvs.getContext('2d');
-const P_KEY="VIRAL_FACTS_PRO_V1";
+const P_KEY="VIRAL_FACTS_PRO_V2";
 
-let mainImg=null,wordSeed=0,showBadge=true,showBrand=true;
+let mainImg=null,wordSeed=0,showBadge=true,showDykLine=true,showCallout=false;
 const cln=s=>(s||"").replace(/[\u200B-\u200F\uFEFF\u00A0\u202A-\u202E]/g,'').trim();
 function stripEmojis(t){
  return (t||"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}▲✔]/gu,'').replace(/\s+/g,' ').trim();
@@ -215,10 +257,10 @@ function prepareSpokenHindi(t){
 }
 
 function getFactText(){
- return cln(document.getElementById('fact-box').value) || "दुनिया का सबसे महंगा खाना 'अलमास कैवियार' है, जिसे 24-कैरेट सोने के डिब्बे में बेचा जाता है।";
+ return cln(document.getElementById('fact-box').value) || "अब कबूतर करेंगे आसमान से जासूसी! रूस की एक कंपनी ने कबूतरों के दिमाग में छोटी चिप और सीने पर कैमरा लगा दिया है।";
 }
 function getCaption(){
- return `${getFactText()}\n\nऐसे ही रोचक तथ्यों के लिए Viral Facts को Follow करें! 🔥💡\n#ViralFacts #DoYouKnow #HindiFacts #AmazingFacts #GK`;
+ return `${getFactText()}\n\nऐसे ही हैरान कर देने वाले तथ्यों के लिए Viral Fact को Follow करें! 🔥💡\n#ViralFact #DoYouKnow #HindiFacts #AmazingFacts #GK`;
 }
 function copyCaption(){
  navigator.clipboard.writeText(getCaption()).then(()=>alert("✅ कैप्शन और हैशटैग कॉपी हो गए!")).catch(()=>alert("कॉपी नहीं हो सका।"));
@@ -227,7 +269,6 @@ async function pasteFact(){
  try{
   let t=await navigator.clipboard.readText();
   if(t && t.trim()){
-   // Clean extra caption/hashtag lines if user copied full post
    let lines = t.split(/\r?\n/).map(cln).filter(l => l && !/^#/.test(l) && !/^Caption\s*:/i.test(l));
    document.getElementById('fact-box').value = lines.join(" ");
    savePrefs(); draw();
@@ -235,6 +276,12 @@ async function pasteFact(){
  }catch(e){alert("कृपया बॉक्स में सीधे पेस्ट करें।");}
 }
 function onFactInput(){ savePrefs(); draw(); }
+
+function onHookSelect(){
+ const v = document.getElementById('cfg-hook-pre').value;
+ if(v !== "custom") document.getElementById('cfg-hook-txt').value = v;
+ savePrefs();
+}
 
 /* IMAGE UPLOAD / PASTE / GOOGLE SEARCH */
 function setMainImg(url){
@@ -274,7 +321,7 @@ function googleSearchImg(){
  window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(words)}`,'_blank');
 }
 function resetImgAdj(){
- document.getElementById('cfg-ph').value=60; document.getElementById('ph-l').innerText="60";
+ document.getElementById('cfg-ph').value=58; document.getElementById('ph-l').innerText="58";
  document.getElementById('cfg-fd').value=32; document.getElementById('fd-l').innerText="32";
  document.getElementById('sc').value=100; document.getElementById('sc-l').innerText="100";
  document.getElementById('ox').value=0; document.getElementById('ox-l').innerText="0";
@@ -283,25 +330,34 @@ function resetImgAdj(){
 }
 
 function toggleBadge(){ let c=document.getElementById('chk-badge'); c.checked=!c.checked; showBadge=c.checked; savePrefs(); draw(); }
-function toggleBrand(){ let c=document.getElementById('chk-brand'); c.checked=!c.checked; showBrand=c.checked; savePrefs(); draw(); }
+function toggleDykLine(){
+ let c=document.getElementById('chk-dyk'); c.checked=!c.checked; showDykLine=c.checked;
+ document.getElementById('dyk-input-row').style.display = showDykLine ? "flex" : "none";
+ savePrefs(); draw();
+}
+function toggleCallout(){
+ let c=document.getElementById('chk-call'); c.checked=!c.checked; showCallout=c.checked;
+ toggleCalloutUI(); savePrefs(); draw();
+}
+function toggleCalloutUI(){
+ document.getElementById('callout-controls').style.display = showCallout ? "flex" : "none";
+}
 
 function savePrefs(){
  try{
   localStorage.setItem(P_KEY, JSON.stringify({
    txt:document.getElementById('fact-box').value,
-   ph:document.getElementById('cfg-ph').value,
-   fd:document.getElementById('cfg-fd').value,
-   sc:document.getElementById('sc').value,
-   ox:document.getElementById('ox').value,
-   oy:document.getElementById('oy').value,
-   font:document.getElementById('cfg-font').value,
-   hcol:document.getElementById('cfg-hcol').value,
-   fs:document.getElementById('cfg-fs').value,
-   lh:document.getElementById('cfg-lh').value,
-   ty:document.getElementById('cfg-ty').value,
-   vtn:document.getElementById('cfg-vtone').value,
-   vspd:document.getElementById('cfg-vspeed').value,
-   bdg:showBadge, brd:showBrand
+   dyk:showDykLine, dykTxt:document.getElementById('cfg-dyk-txt').value, dykCol:document.getElementById('cfg-dyk-col').value,
+   ph:document.getElementById('cfg-ph').value, fd:document.getElementById('cfg-fd').value,
+   sc:document.getElementById('sc').value, ox:document.getElementById('ox').value, oy:document.getElementById('oy').value,
+   font:document.getElementById('cfg-font').value, hcol:document.getElementById('cfg-hcol').value,
+   fs:document.getElementById('cfg-fs').value, lh:document.getElementById('cfg-lh').value, ty:document.getElementById('cfg-ty').value,
+   bdg:showBadge, call:showCallout,
+   ctx:document.getElementById('c-tx').value, cty:document.getElementById('c-ty').value,
+   clx:document.getElementById('c-lx').value, cly:document.getElementById('c-ly').value,
+   clz:document.getElementById('c-lz').value, clr:document.getElementById('c-lr').value, ccol:document.getElementById('c-col').value,
+   hkPre:document.getElementById('cfg-hook-pre').value, hkTxt:document.getElementById('cfg-hook-txt').value,
+   vtn:document.getElementById('cfg-vtone').value, vspd:document.getElementById('cfg-vspeed').value
   }));
  }catch(e){}
 }
@@ -309,6 +365,9 @@ function loadPrefs(){
  try{
   let p=JSON.parse(localStorage.getItem(P_KEY)); if(!p) return;
   if(p.txt) document.getElementById('fact-box').value=p.txt;
+  if(p.dyk!==undefined){showDykLine=p.dyk;document.getElementById('chk-dyk').checked=p.dyk;document.getElementById('dyk-input-row').style.display=p.dyk?"flex":"none";}
+  if(p.dykTxt) document.getElementById('cfg-dyk-txt').value=p.dykTxt;
+  if(p.dykCol) document.getElementById('cfg-dyk-col').value=p.dykCol;
   if(p.ph){document.getElementById('cfg-ph').value=p.ph;document.getElementById('ph-l').innerText=p.ph;}
   if(p.fd){document.getElementById('cfg-fd').value=p.fd;document.getElementById('fd-l').innerText=p.fd;}
   if(p.sc){document.getElementById('sc').value=p.sc;document.getElementById('sc-l').innerText=p.sc;}
@@ -319,91 +378,159 @@ function loadPrefs(){
   if(p.fs){document.getElementById('cfg-fs').value=p.fs;document.getElementById('fs-l').innerText=p.fs;}
   if(p.lh){document.getElementById('cfg-lh').value=p.lh;document.getElementById('lh-l').innerText=parseFloat(p.lh).toFixed(2);}
   if(p.ty!==undefined){document.getElementById('cfg-ty').value=p.ty;document.getElementById('ty-l').innerText=p.ty;}
+  if(p.bdg!==undefined){showBadge=p.bdg;document.getElementById('chk-badge').checked=p.bdg;}
+  if(p.call!==undefined){showCallout=p.call;document.getElementById('chk-call').checked=p.call;toggleCalloutUI();}
+  if(p.ctx){document.getElementById('c-tx').value=p.ctx;document.getElementById('tx-l').innerText=p.ctx;}
+  if(p.cty){document.getElementById('c-ty').value=p.cty;document.getElementById('ty2-l').innerText=p.cty;}
+  if(p.clx){document.getElementById('c-lx').value=p.clx;document.getElementById('lx-l').innerText=p.clx;}
+  if(p.cly){document.getElementById('c-ly').value=p.cly;document.getElementById('ly-l').innerText=p.cly;}
+  if(p.clz){document.getElementById('c-lz').value=p.clz;document.getElementById('lz-l').innerText=parseFloat(p.clz).toFixed(1);}
+  if(p.clr){document.getElementById('c-lr').value=p.clr;document.getElementById('lr-l').innerText=p.clr;}
+  if(p.ccol) document.getElementById('c-col').value=p.ccol;
+  if(p.hkPre) document.getElementById('cfg-hook-pre').value=p.hkPre;
+  if(p.hkTxt) document.getElementById('cfg-hook-txt').value=p.hkTxt;
   if(p.vtn) document.getElementById('cfg-vtone').value=p.vtn;
   if(p.vspd){document.getElementById('cfg-vspeed').value=p.vspd;document.getElementById('vspd-lbl').innerText=parseFloat(p.vspd).toFixed(2);}
-  if(p.bdg!==undefined){showBadge=p.bdg;document.getElementById('chk-badge').checked=p.bdg;}
-  if(p.brd!==undefined){showBrand=p.brd;document.getElementById('chk-brand').checked=p.brd;}
  }catch(e){}
 }
 
-/* ==================== DRAWING HELPERS (BADGE, SAMPLE ART, DUAL-COLOR TEXT) ==================== */
+/* ==================== DRAWING HELPERS ==================== */
 function drawSamplePlaceholder(c, w, h){
- // Rich dark-gold luxury studio backdrop if user hasn't uploaded a photo yet
  let g=c.createRadialGradient(w*0.5, h*0.42, 40, w*0.5, h*0.5, w*0.75);
- g.addColorStop(0, "#78350f");
- g.addColorStop(0.55, "#291505");
- g.addColorStop(1, "#09090b");
+ g.addColorStop(0, "#1e3a8a");
+ g.addColorStop(0.55, "#0f172a");
+ g.addColorStop(1, "#000000");
  c.fillStyle=g; c.fillRect(0, 0, w, h);
 
- // Subtle decorative golden rings
  c.save();
  c.strokeStyle="rgba(250, 204, 21, 0.25)";
  c.lineWidth=3;
- c.beginPath(); c.arc(w/2, h*0.44, 210, 0, Math.PI*2); c.stroke();
- c.beginPath(); c.arc(w/2, h*0.44, 250, 0, Math.PI*2); c.stroke();
- c.fillStyle="rgba(250, 204, 21, 0.85)";
+ c.beginPath(); c.arc(w/2, h*0.44, 200, 0, Math.PI*2); c.stroke();
+ c.fillStyle="rgba(250, 204, 21, 0.9)";
  c.font="800 30px 'Hind', sans-serif";
  c.textAlign="center"; c.textBaseline="middle";
- c.fillText("📸 ऊपर 'Upload' या 'Paste Img' से अपनी फ़ोटो लगाएं", w/2, h*0.44);
+ c.fillText("📸 नीचे 'Upload' या 'Paste Img' से अपनी फ़ोटो लगाएं", w/2, h*0.44);
  c.restore();
 }
 
-/* TOP-RIGHT 'DO YOU KNOW? ABOUT THIS FACT' CIRCULAR BADGE */
-function drawDoYouKnowBadge(c, cx, cy, r){
+/* TOP-RIGHT CIRCULAR 'VIRAL FACT' BADGE */
+function drawViralFactBadge(c, cx, cy, r){
  if(!showBadge) return;
  c.save();
- // Outer dark shadow & ring
- c.shadowColor="rgba(0,0,0,0.65)"; c.shadowBlur=16; c.shadowOffsetY=5;
+ c.shadowColor="rgba(0,0,0,0.7)"; c.shadowBlur=16; c.shadowOffsetY=5;
  c.beginPath(); c.arc(cx, cy, r, 0, Math.PI*2);
  c.fillStyle="#0b192c"; c.fill();
  c.shadowColor="transparent";
 
  c.lineWidth=5; c.strokeStyle="#facc15"; c.stroke();
  c.beginPath(); c.arc(cx, cy, r - 7, 0, Math.PI*2);
- c.lineWidth=2; c.strokeStyle="#38bdf8"; c.stroke();
+ c.lineWidth=2.5; c.strokeStyle="#38bdf8"; c.stroke();
 
- // Left yellow bulb icon
+ // Top glowing bulb + '?' accent
  c.save();
- c.translate(cx - r*0.48, cy - r*0.24);
- c.beginPath(); c.arc(0, 0, r*0.22, 0, Math.PI*2);
+ c.translate(cx - r*0.32, cy - r*0.42);
+ c.beginPath(); c.arc(0, 0, r*0.18, 0, Math.PI*2);
  c.fillStyle="#facc15"; c.fill();
  c.strokeStyle="#fff"; c.lineWidth=2;
- c.beginPath(); c.moveTo(-r*0.28, -r*0.22); c.lineTo(-r*0.38, -r*0.32);
- c.moveTo(0, -r*0.32); c.lineTo(0, -r*0.45);
- c.moveTo(r*0.28, -r*0.22); c.lineTo(r*0.38, -r*0.32);
+ c.beginPath();
+ c.moveTo(-r*0.24, -r*0.18); c.lineTo(-r*0.33, -r*0.27);
+ c.moveTo(0, -r*0.27); c.lineTo(0, -r*0.38);
+ c.moveTo(r*0.24, -r*0.18); c.lineTo(r*0.33, -r*0.27);
  c.stroke();
- c.fillStyle="#cbd5e1"; c.fillRect(-r*0.09, r*0.21, r*0.18, r*0.11);
  c.restore();
 
- // Right big yellow '?'
  c.fillStyle="#facc15";
- c.font=`900 ${Math.round(r*0.78)}px 'Poppins', sans-serif`;
+ c.font=`900 ${Math.round(r*0.52)}px 'Poppins', sans-serif`;
  c.textAlign="center"; c.textBaseline="middle";
- c.fillText("?", cx + r*0.50, cy - r*0.18);
+ c.fillText("?", cx + r*0.32, cy - r*0.40);
 
- // Center stacked text: DO YOU / KNOW / ABOUT THIS / FACT
+ // Main Bold Stacked 'VIRAL' / 'FACT'
  c.fillStyle="#ffffff";
- c.font=`900 ${Math.round(r*0.25)}px 'Poppins', sans-serif`;
- c.fillText("DO", cx - r*0.04, cy - r*0.34);
- c.fillText("YOU", cx - r*0.04, cy - r*0.12);
+ c.font=`900 ${Math.round(r*0.36)}px 'Poppins', sans-serif`;
+ c.fillText("VIRAL", cx, cy + r*0.02);
 
- c.fillStyle="#facc15";
- c.font=`900 ${Math.round(r*0.26)}px 'Poppins', sans-serif`;
- c.fillText("KNOW", cx - r*0.04, cy + r*0.11);
-
- // Thin cyan divider with ABOUT THIS
- c.fillStyle="#38bdf8";
- c.font=`800 ${Math.round(r*0.13)}px 'Poppins', sans-serif`;
- c.fillText("— ABOUT THIS —", cx, cy + r*0.31);
+ // Red/Gold Ribbon Pill for FACT
+ const pillW = r * 1.32, pillH = r * 0.44;
+ c.fillStyle="#dc2626";
+ c.beginPath();
+ c.roundRect(cx - pillW/2, cy + r*0.24, pillW, pillH, 10);
+ c.fill();
+ c.strokeStyle="#facc15"; c.lineWidth=2; c.stroke();
 
  c.fillStyle="#facc15";
  c.font=`900 ${Math.round(r*0.33)}px 'Poppins', sans-serif`;
- c.fillText("FACT", cx, cy + r*0.56);
+ c.fillText("FACT", cx, cy + r*0.47);
 
  c.restore();
 }
 
-/* CENTER-ALIGNED DUAL-COLOR HIGHLIGHTED PARAGRAPH (WHITE + GOLDEN YELLOW) */
+/* 🔍 ZOOM-CIRCLE + ARROW POINTER CALLOUT RENDERER */
+function drawZoomCallout(c, photoZoneH, imgDrawInfo){
+ if(!showCallout || !mainImg) return;
+
+ const txPct = (parseInt(document.getElementById('c-tx').value) || 52) / 100;
+ const tyPct = (parseInt(document.getElementById('c-ty').value) || 38) / 100;
+ const lxPct = (parseInt(document.getElementById('c-lx').value) || 80) / 100;
+ const lyPct = (parseInt(document.getElementById('c-ly').value) || 54) / 100;
+ const lensZoom = parseFloat(document.getElementById('c-lz').value) || 2.4;
+ const lensR = parseInt(document.getElementById('c-lr').value) || 125;
+ const ringCol = document.getElementById('c-col').value || "#facc15";
+
+ const W = 1080;
+ const targetX = W * txPct;
+ const targetY = photoZoneH * tyPct;
+ const lensX = W * lxPct;
+ const lensY = photoZoneH * lyPct;
+
+ // Map canvas target point back to original image source coordinates
+ const srcX = ((targetX - imgDrawInfo.dx) / imgDrawInfo.dw) * mainImg.width;
+ const srcY = ((targetY - imgDrawInfo.dy) / imgDrawInfo.dh) * mainImg.height;
+ const srcSpanW = ((lensR * 2) / (imgDrawInfo.dw * lensZoom)) * mainImg.width;
+ const srcSpanH = ((lensR * 2) / (imgDrawInfo.dh * lensZoom)) * mainImg.height;
+
+ c.save();
+
+ // 1. Target highlight dot & pulsing ring on the subject
+ c.beginPath(); c.arc(targetX, targetY, 16, 0, Math.PI*2);
+ c.fillStyle = "rgba(239, 68, 68, 0.35)"; c.fill();
+ c.beginPath(); c.arc(targetX, targetY, 7, 0, Math.PI*2);
+ c.fillStyle = ringCol; c.fill();
+ c.strokeStyle = "#000"; c.lineWidth = 2; c.stroke();
+
+ // 2. Connecting Pointer Line from Target to Zoom Circle Edge
+ const ang = Math.atan2(lensY - targetY, lensX - targetX);
+ const edgeX = lensX - Math.cos(ang) * lensR;
+ const edgeY = lensY - Math.sin(ang) * lensR;
+
+ c.beginPath();
+ c.moveTo(targetX, targetY);
+ c.lineTo(edgeX, edgeY);
+ c.strokeStyle = "#000000"; c.lineWidth = 8; c.stroke();
+ c.strokeStyle = ringCol; c.lineWidth = 4.5; c.stroke();
+
+ // 3. Magnified Circular Lens
+ c.save();
+ c.shadowColor = "rgba(0,0,0,0.85)"; c.shadowBlur = 22; c.shadowOffsetY = 8;
+ c.beginPath(); c.arc(lensX, lensY, lensR, 0, Math.PI*2);
+ c.fillStyle = "#000000"; c.fill();
+ c.clip();
+
+ c.drawImage(
+  mainImg,
+  srcX - srcSpanW / 2, srcY - srcSpanH / 2, srcSpanW, srcSpanH,
+  lensX - lensR, lensY - lensR, lensR * 2, lensR * 2
+ );
+ c.restore();
+
+ // 4. Crisp Outer Ring Border
+ c.beginPath(); c.arc(lensX, lensY, lensR, 0, Math.PI*2);
+ c.strokeStyle = "#000000"; c.lineWidth = 10; c.stroke();
+ c.strokeStyle = ringCol; c.lineWidth = 6; c.stroke();
+
+ c.restore();
+}
+
+/* CENTER-ALIGNED DUAL-COLOR HIGHLIGHTED PARAGRAPH */
 function drawDualColorParagraph(c, text, centerX, startY, maxWidth, fontSize, lineMult, fontFamily, hiCol, activeWordIdx=-1){
  const stopWords = new Set([
   "का","की","के","को","में","से","पर","और","या","है","हैं","था","थे","थी","हूँ","हो",
@@ -427,10 +554,8 @@ function drawDualColorParagraph(c, text, centerX, startY, maxWidth, fontSize, li
   if(inQuotes){
    isHighlight = true;
   }else if(/\d/.test(cleanW)){
-   // Highlight numbers/years/percentages like "28", "30", "2026", "49"
    isHighlight = true;
   }else if(cleanW.length >= 2 && !stopWords.has(cleanW)){
-   // Deterministic keyword selection modulated by wordSeed
    const hash = (cleanW.charCodeAt(0) + cleanW.length * 3 + i + wordSeed) % 5;
    if(hash === 0 || hash === 2) isHighlight = true;
   }
@@ -443,7 +568,6 @@ function drawDualColorParagraph(c, text, centerX, startY, maxWidth, fontSize, li
   tokens.push({ word: w + " ", col, width: wWidth, active: isSpokenActive });
  });
 
- // Wrap into centered lines
  let lines = [], curLine = [], curW = 0;
  const spaceW = c.measureText(" ").width;
 
@@ -467,7 +591,7 @@ function drawDualColorParagraph(c, text, centerX, startY, maxWidth, fontSize, li
   ln.items.forEach(tk => {
    if(tk.active){
     c.save();
-    c.fillStyle = "rgba(56, 189, 248, 0.22)";
+    c.fillStyle = "rgba(56, 189, 248, 0.25)";
     c.fillRect(sx - 4, cy - 2, tk.width - spaceW + 8, fontSize + 6);
     c.restore();
    }
@@ -482,21 +606,21 @@ function drawDualColorParagraph(c, text, centerX, startY, maxWidth, fontSize, li
 }
 
 /* ==================== RENDER BOTH 4:5 CARD & 9:16 REEL FRAME ==================== */
-function renderComposition(targetCtx, W, H, extraZoom=0, activeWordIdx=-1){
- const phPct = (parseInt(document.getElementById('cfg-ph').value) || 60) / 100;
+function renderComposition(targetCtx, W, H, extraZoom=0, extraPanX=0, activeWordIdx=-1, hookBannerText=""){
+ const phPct = (parseInt(document.getElementById('cfg-ph').value) || 58) / 100;
  const fdPct = (parseInt(document.getElementById('cfg-fd').value) || 32) / 100;
  const sc = ((parseInt(document.getElementById('sc').value) || 100) / 100) + extraZoom;
- const ox = parseInt(document.getElementById('ox').value) || 0;
+ const ox = (parseInt(document.getElementById('ox').value) || 0) + extraPanX;
  const oy = parseInt(document.getElementById('oy').value) || 0;
  const ff = document.getElementById('cfg-font').value;
  const hcol = document.getElementById('cfg-hcol').value || "#facc15";
- const baseFs = parseInt(document.getElementById('cfg-fs').value) || 43;
- const lh = parseFloat(document.getElementById('cfg-lh').value) || 1.38;
+ const baseFs = parseInt(document.getElementById('cfg-fs').value) || 42;
+ const lh = parseFloat(document.getElementById('cfg-lh').value) || 1.36;
  const tyOff = parseInt(document.getElementById('cfg-ty').value) || 0;
 
  const isVerticalReel = (H > 1500);
  const fs = isVerticalReel ? baseFs + 5 : baseFs;
- const photoZoneH = Math.round(H * (isVerticalReel ? Math.min(0.58, phPct) : phPct));
+ const photoZoneH = Math.round(H * (isVerticalReel ? Math.min(0.56, phPct) : phPct));
 
  // 1. Solid Pure Black Base
  targetCtx.fillStyle = "#000000";
@@ -508,6 +632,7 @@ function renderComposition(targetCtx, W, H, extraZoom=0, activeWordIdx=-1){
  targetCtx.rect(0, 0, W, photoZoneH + 10);
  targetCtx.clip();
 
+ let imgDrawInfo = { dx:0, dy:0, dw:W, dh:photoZoneH };
  if(mainImg){
   const ir = mainImg.width / mainImg.height;
   const zr = W / photoZoneH;
@@ -516,6 +641,7 @@ function renderComposition(targetCtx, W, H, extraZoom=0, activeWordIdx=-1){
   else{ dw = W * sc; dh = dw / ir; }
   const dx = (W - dw) / 2 + ox;
   const dy = (photoZoneH - dh) / 2 + oy;
+  imgDrawInfo = { dx, dy, dw, dh };
   targetCtx.drawImage(mainImg, dx, dy, dw, dh);
  }else{
   drawSamplePlaceholder(targetCtx, W, photoZoneH);
@@ -533,41 +659,75 @@ function renderComposition(targetCtx, W, H, extraZoom=0, activeWordIdx=-1){
  targetCtx.fillStyle = fadeGrad;
  targetCtx.fillRect(0, gradStart, W, fadeH + 22);
 
- // 4. Top-Right Circular 'DO YOU KNOW? ABOUT THIS FACT' Badge
+ // 4. Optional Zoom-Circle & Arrow Pointer Callout
+ drawZoomCallout(targetCtx, photoZoneH, imgDrawInfo);
+
+ // 5. Top-Right Circular 'VIRAL FACT' Badge
  const badgeR = isVerticalReel ? 82 : 76;
  const badgeX = W - badgeR - 36;
  const badgeY = (isVerticalReel ? 85 : 36) + badgeR;
- drawDoYouKnowBadge(targetCtx, badgeX, badgeY, badgeR);
+ drawViralFactBadge(targetCtx, badgeX, badgeY, badgeR);
 
- // 5. Bottom Dual-Color Highlighted Fact Paragraph
- const textStartY = photoZoneH + (isVerticalReel ? 28 : 14) + tyOff;
- const maxTextW = W - 108;
- const endY = drawDualColorParagraph(targetCtx, getFactText(), W / 2, textStartY, maxTextW, fs, lh, ff, hcol, activeWordIdx);
-
- // 6. Optional 'Viral Facts' Subtle Watermark Tag at Bottom
- if(showBrand){
+ // 6. Optional "DO YOU KNOW?" Line Right Before News/Fact Text
+ let textStartY = photoZoneH + (isVerticalReel ? 22 : 10) + tyOff;
+ if(showDykLine){
+  const dykTxt = cln(document.getElementById('cfg-dyk-txt').value) || "DO YOU KNOW?";
+  const dykCol = document.getElementById('cfg-dyk-col').value || "#38bdf8";
   targetCtx.save();
   targetCtx.textAlign = "center";
-  targetCtx.textBaseline = "middle";
-  const brandY = isVerticalReel ? H - 90 : Math.min(H - 36, Math.max(endY + 34, H - 44));
-  targetCtx.fillStyle = "rgba(250, 204, 21, 0.72)";
-  targetCtx.font = "800 26px 'Poppins', sans-serif";
-  targetCtx.fillText("⚡ VIRAL FACTS", W / 2, brandY);
+  targetCtx.textBaseline = "top";
+  const dykFs = isVerticalReel ? 40 : 35;
+  targetCtx.font = `900 ${dykFs}px 'Poppins', sans-serif`;
+  targetCtx.fillStyle = dykCol;
+  targetCtx.fillText(dykTxt, W / 2, textStartY);
+
+  // Subtle accent underline below DO YOU KNOW?
+  const lineW = Math.min(340, targetCtx.measureText(dykTxt).width + 30);
+  targetCtx.strokeStyle = dykCol;
+  targetCtx.lineWidth = 3.5;
+  targetCtx.beginPath();
+  targetCtx.moveTo(W/2 - lineW/2, textStartY + dykFs + 6);
+  targetCtx.lineTo(W/2 + lineW/2, textStartY + dykFs + 6);
+  targetCtx.stroke();
+  targetCtx.restore();
+
+  textStartY += dykFs + 22;
+ }
+
+ // 7. Bottom Dual-Color Highlighted Fact Paragraph
+ const maxTextW = W - 104;
+ drawDualColorParagraph(targetCtx, getFactText(), W / 2, textStartY, maxTextW, fs, lh, ff, hcol, activeWordIdx);
+
+ // 8. Opening Hook Banner Overlay during Video Hook Phase
+ if(isVerticalReel && hookBannerText){
+  targetCtx.save();
+  const boxW = W - 96, boxH = 110, bx = 48, by = photoZoneH - 135;
+  targetCtx.fillStyle = "rgba(220, 38, 38, 0.94)";
+  targetCtx.beginPath(); targetCtx.roundRect(bx, by, boxW, boxH, 20); targetCtx.fill();
+  targetCtx.strokeStyle = "#facc15"; targetCtx.lineWidth = 4; targetCtx.stroke();
+
+  targetCtx.fillStyle = "#ffffff";
+  targetCtx.font = `800 32px ${ff}`;
+  targetCtx.textAlign = "center"; targetCtx.textBaseline = "middle";
+  let disp = hookBannerText.length > 52 ? hookBannerText.slice(0, 50) + "..." : hookBannerText;
+  targetCtx.fillText("🔥 " + disp, W / 2, by + boxH / 2);
   targetCtx.restore();
  }
 }
 
 function draw(){
- renderComposition(ctx, 1080, 1350, 0, -1);
+ renderComposition(ctx, 1080, 1350, 0, 0, -1, "");
 }
 
-/* ==================== 9:16 VERTICAL VIDEO PLAYER & HUMAN TTS ENGINE ==================== */
+/* ==================== 9:16 VERTICAL VIDEO PLAYER, HOOK OPENING & PHOTO MOTION ==================== */
 let reelState = "IDLE"; // IDLE, PLAYING, PAUSED, DONE
 let reelAnimRaf = null;
 let reelStartTime = 0;
 let reelPausedElapsed = 0;
 let reelZoomVal = 0;
+let reelPanVal = 0;
 let reelActiveWord = -1;
+let reelActiveHook = "";
 let reelWordTimer = null;
 
 function getBestHindiVoice(){
@@ -582,11 +742,13 @@ function openReelPlayer(){
  stopAllReelProcesses();
  reelState = "IDLE";
  reelZoomVal = 0;
+ reelPanVal = 0;
  reelActiveWord = -1;
+ reelActiveHook = "";
  reelPausedElapsed = 0;
  document.getElementById('btn-r-play').innerText = "▶️ Play";
  document.getElementById('reel-overlay').style.display = "flex";
- renderComposition(rCtx, 1080, 1920, 0, -1);
+ renderComposition(rCtx, 1080, 1920, 0, 0, -1, "");
 }
 
 function closeReelToHome(){
@@ -609,7 +771,7 @@ function pauseReel(){
  if(reelAnimRaf){ cancelAnimationFrame(reelAnimRaf); reelAnimRaf = null; }
  if(reelWordTimer){ clearInterval(reelWordTimer); reelWordTimer = null; }
  document.getElementById('btn-r-play').innerText = "▶️ Resume";
- renderComposition(rCtx, 1080, 1920, reelZoomVal, reelActiveWord);
+ renderComposition(rCtx, 1080, 1920, reelZoomVal, reelPanVal, reelActiveWord, reelActiveHook);
 }
 
 function startOrResumeReel(){
@@ -622,7 +784,7 @@ function startOrResumeReel(){
   if(window.speechSynthesis && window.speechSynthesis.paused){
    window.speechSynthesis.resume();
   }
-  startSmoothZoomLoop();
+  startDynamicMotionLoop();
   return;
  }
 
@@ -630,57 +792,57 @@ function startOrResumeReel(){
  stopAllReelProcesses();
  reelState = "PLAYING";
  reelZoomVal = 0;
- reelActiveWord = 0;
+ reelPanVal = 0;
+ reelActiveWord = -1;
  reelPausedElapsed = 0;
  reelStartTime = performance.now();
  document.getElementById('btn-r-play').innerText = "▶️ Play";
 
- startSmoothZoomLoop();
- narrateFactSentences();
+ startDynamicMotionLoop();
+ narrateHookAndFact();
 }
 
-function startSmoothZoomLoop(){
+/* CONTINUOUS KEN BURNS ZOOM + SMOOTH HORIZONTAL PAN MOTION */
+function startDynamicMotionLoop(){
  function step(now){
   if(reelState !== "PLAYING") return;
   const totalSec = (reelPausedElapsed + (now - reelStartTime)) / 1000;
-  // Gentle continuous Ken Burns zoom (up to +14% over 18 seconds)
-  reelZoomVal = Math.min(0.14, totalSec * 0.008);
-  renderComposition(rCtx, 1080, 1920, reelZoomVal, reelActiveWord);
+  // Smooth breathe-in zoom (0% to +16%) + subtle sinusoidal pan (-22px to +22px)
+  reelZoomVal = 0.08 + 0.08 * Math.sin(totalSec * 0.45 - Math.PI / 2);
+  reelPanVal = Math.sin(totalSec * 0.55) * 22;
+  renderComposition(rCtx, 1080, 1920, reelZoomVal, reelPanVal, reelActiveWord, reelActiveHook);
   reelAnimRaf = requestAnimationFrame(step);
  }
  reelAnimRaf = requestAnimationFrame(step);
 }
 
-function narrateFactSentences(){
+/* ENGAGING HOOK OPENING + SENTENCE-BY-SENTENCE HUMAN NARRATION */
+function narrateHookAndFact(){
  const fullText = getFactText();
+ const hookText = cln(document.getElementById('cfg-hook-txt').value) || "दोस्तों, रुकिए! यह चौंकाने वाला सच जानकर आपके होश उड़ जाएंगे!";
  const words = fullText.split(/\s+/).filter(Boolean);
- const userSpeed = parseFloat(document.getElementById('cfg-vspeed').value) || 0.95;
+ const userSpeed = parseFloat(document.getElementById('cfg-vspeed').value) || 0.98;
 
  if(!window.speechSynthesis){
-  // Fallback visual word progression if TTS unavailable
   reelWordTimer = setInterval(()=>{
    if(reelState !== "PLAYING") return;
    reelActiveWord++;
-   if(reelActiveWord >= words.length){
-    finishReelPlayback();
-   }
-  }, Math.round(360 / userSpeed));
+   if(reelActiveWord >= words.length) finishReelPlayback();
+  }, Math.round(350 / userSpeed));
   return;
  }
 
  window.speechSynthesis.cancel();
- const tone = document.getElementById('cfg-vtone').value || "warm";
- let basePitch = 0.98;
- if(tone === "soft") basePitch = 1.06;
- else if(tone === "energetic") basePitch = 1.03;
+ const tone = document.getElementById('cfg-vtone').value || "energetic";
+ let basePitch = 1.02;
+ if(tone === "warm") basePitch = 0.98;
+ else if(tone === "soft") basePitch = 1.06;
 
  const hv = getBestHindiVoice();
 
- // Split fact into natural sentences for human-like breathing pauses
  const sentences = fullText.split(/(?<=[।!?\.])\s+/).map(s=>s.trim()).filter(Boolean);
  if(sentences.length === 0) sentences.push(fullText);
 
- // Track word index offsets per sentence
  let wordOffsets = [];
  let runningCount = 0;
  sentences.forEach(sen => {
@@ -689,15 +851,16 @@ function narrateFactSentences(){
   runningCount += wCount;
  });
 
- // Add closing CTA sentence
+ // Build speech sequence: 1. Engaging Hook -> 2. Fact Sentences -> 3. Follow CTA
  const allChunks = [
-  ...sentences.map((s, i) => ({ text: s, isCta: false, offset: wordOffsets[i] })),
-  { text: "ऐसे ही रोचक तथ्यों के लिए पेज को फॉलो और वीडियो को लाइक ज़रूर करें!", isCta: true, offset: null }
+  { text: hookText, type: "hook", offset: null },
+  ...sentences.map((s, i) => ({ text: s, type: "fact", offset: wordOffsets[i] })),
+  { text: "ऐसे ही हैरान कर देने वाले तथ्यों के लिए पेज को फॉलो और वीडियो को लाइक ज़रूर करें!", type: "cta", offset: null }
  ];
 
  let idx = 0;
 
- function speakNextSentence(){
+ function speakNextChunk(){
   if(reelState !== "PLAYING") return;
   if(idx >= allChunks.length){
    finishReelPlayback();
@@ -707,16 +870,20 @@ function narrateFactSentences(){
   const chunk = allChunks[idx++];
   const spoken = prepareSpokenHindi(chunk.text);
   if(!spoken){
-   speakNextSentence();
+   speakNextChunk();
    return;
   }
 
-  // Highlight words smoothly across this sentence duration
   if(reelWordTimer){ clearInterval(reelWordTimer); reelWordTimer = null; }
-  if(!chunk.isCta && chunk.offset){
+
+  if(chunk.type === "hook"){
+   reelActiveHook = chunk.text;
+   reelActiveWord = -1;
+  }else if(chunk.type === "fact" && chunk.offset){
+   reelActiveHook = "";
    let localIdx = 0;
    reelActiveWord = chunk.offset.start;
-   const stepMs = Math.max(220, Math.round((spoken.length * 75) / (userSpeed * Math.max(1, chunk.offset.count))));
+   const stepMs = Math.max(210, Math.round((spoken.length * 72) / (userSpeed * Math.max(1, chunk.offset.count))));
    reelWordTimer = setInterval(() => {
     if(reelState !== "PLAYING") return;
     localIdx++;
@@ -725,14 +892,18 @@ function narrateFactSentences(){
     }
    }, stepMs);
   }else{
+   reelActiveHook = "";
    reelActiveWord = -1;
   }
 
   const utter = new SpeechSynthesisUtterance(spoken);
   utter.lang = 'hi-IN';
   if(hv) utter.voice = hv;
-  utter.rate = Math.max(0.65, Math.min(1.45, userSpeed + (chunk.isCta ? 0.02 : -0.01)));
-  utter.pitch = Math.max(0.85, Math.min(1.2, basePitch + (chunk.isCta ? 0.02 : 0)));
+  // Slightly punchier energy on hook so viewer stops scrolling
+  const rateMod = (chunk.type === "hook") ? 0.04 : (chunk.type === "cta" ? 0.02 : -0.01);
+  const pitchMod = (chunk.type === "hook") ? 0.04 : 0.0;
+  utter.rate = Math.max(0.65, Math.min(1.45, userSpeed + rateMod));
+  utter.pitch = Math.max(0.85, Math.min(1.22, basePitch + pitchMod));
 
   let done = false;
   const next = () => {
@@ -740,7 +911,7 @@ function narrateFactSentences(){
    done = true;
    if(reelWordTimer){ clearInterval(reelWordTimer); reelWordTimer = null; }
    if(reelState === "PLAYING"){
-    setTimeout(speakNextSentence, 220);
+    setTimeout(speakNextChunk, chunk.type === "hook" ? 260 : 180);
    }
   };
 
@@ -756,7 +927,7 @@ function narrateFactSentences(){
   }, estMs + 1200);
  }
 
- speakNextSentence();
+ speakNextChunk();
 }
 
 function finishReelPlayback(){
@@ -764,8 +935,9 @@ function finishReelPlayback(){
  if(reelAnimRaf){ cancelAnimationFrame(reelAnimRaf); reelAnimRaf = null; }
  reelState = "DONE";
  reelActiveWord = -1;
+ reelActiveHook = "";
  document.getElementById('btn-r-play').innerText = "🔄 Replay";
- renderComposition(rCtx, 1080, 1920, reelZoomVal, -1);
+ renderComposition(rCtx, 1080, 1920, reelZoomVal, reelPanVal, -1, "");
 }
 
 /* ==================== SHARE & DOWNLOAD 4:5 HD IMAGE ==================== */
@@ -774,9 +946,9 @@ async function shareImg(){
  navigator.clipboard.writeText(cap).catch(()=>{});
  cvs.toBlob(async b=>{
   if(!b) return;
-  const f = new File([b], `ViralFacts_${Date.now()}.png`, { type:'image/png' });
+  const f = new File([b], `ViralFact_${Date.now()}.png`, { type:'image/png' });
   if(navigator.canShare && navigator.canShare({ files:[f] })){
-   try{ await navigator.share({ title:"Viral Facts", text:cap, files:[f] }); }catch(e){}
+   try{ await navigator.share({ title:"Viral Fact", text:cap, files:[f] }); }catch(e){}
   }else{
    dlImg();
    alert("फ़ोटो डाउनलोड और कैप्शन कॉपी हो गया है!");
@@ -785,7 +957,7 @@ async function shareImg(){
 }
 function dlImg(){
  const a = document.createElement('a');
- a.download = `ViralFacts_${Date.now()}.png`;
+ a.download = `ViralFact_${Date.now()}.png`;
  a.href = cvs.toDataURL('image/png');
  a.click();
 }
