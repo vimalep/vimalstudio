@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Viral Quiz Studio Pro - 9:16 Reel & Isvi TTS Edition</title>
+<title>Viral Quiz Studio Pro - Quiz Time Theme & Borderless Options</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@600;700&family=Kalam:wght@700&family=Poppins:wght@700;800;900&family=Rozha+One&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -84,18 +84,18 @@ canvas{width:100%;height:auto;display:block}
 <div class="box">
 <div>
 <label>📝 यहाँ अपना पूरा क्विज़ टेक्स्ट पेस्ट करें (Raw Text):</label>
-<textarea id="raw-box">🏛️ HISTORY GK QUIZ 🧠
-Q.1 पानीपत का द्वितीय युद्ध कब लड़ा गया था? ⚔️
-A) 1526 ई.
-B) 1556 ई. 🛡️
-C) 1761 ई.
-D) 1576 ई.
+<textarea id="raw-box">Quiz Time
+Q. बाली यात्रा महोत्सव 2026 का आयोजन हाल ही में किस राज्य में हुआ?
+A) नागालैंड
+B) ओडिशा
+C) मेघालय
+D) गोवा
 👇 अपना जवाब कमेंट में लिखें!
 ❤️ Like | ➕ Follow | 🔔 अगला सवाल
-Caption: पानीपत का द्वितीय युद्ध (Second Battle of Panipat) कब लड़ा गया था? सही उत्तर कमेंट करें! 👇⚔️
-#HistoryGK #GKQuiz #ExamPreparation
-Answer: B) 1556 ई. 🛡️
-Explanation: पानीपत का द्वितीय युद्ध 5 नवंबर 1556 ई. को अकबर और हेमू के बीच लड़ा गया था।</textarea>
+Caption: बाली यात्रा महोत्सव 2026 का आयोजन हाल ही में किस राज्य में हुआ? सही उत्तर कमेंट करें! 👇
+#CurrentAffairs #GKQuiz #ExamPreparation
+Answer: B) ओडिशा
+Explanation: ऐतिहासिक समुद्री व्यापार की स्मृति में प्रतिवर्ष 'बाली यात्रा महोत्सव' का आयोजन ओडिशा के कटक में महानदी के तट पर किया जाता है।</textarea>
 <div class="g2" style="margin-top:6px">
 <button class="btn btn-b" onclick="pasteAndRun()">📋 1-Click Paste & Run</button>
 <button class="btn" onclick="parseRawText()">✨ Generate Card</button>
@@ -154,6 +154,7 @@ Explanation: पानीपत का द्वितीय युद्ध 5 �
 <div>
 <label>थीम (Theme):</label>
 <select id="cfg-theme" onchange="onThemeChange();savePrefs();draw()">
+<option value="quiz_time_grid">💠 Quiz Time (Clean Grid)</option>
 <option value="aaj_ka_sawal">🧠 आज का सवाल (Clean Cream)</option>
 <option value="world_capsule">🌍 World GK Capsule (Map Style)</option>
 <option value="paper_classic">📜 Classic Textured Paper</option>
@@ -161,6 +162,12 @@ Explanation: पानीपत का द्वितीय युद्ध 5 �
 <option value="#fef9c3">Soft Warm Yellow (Plain)</option>
 </select>
 </div>
+</div>
+
+<!-- OPTIONS BOX / OUTLINE TOGGLE -->
+<div class="tog" style="border-color:#38bdf8" onclick="toggleOptBox()">
+<span style="color:#7dd3fc">🔲 Options Box / Outline (विकल्पों पर बॉक्स व बॉर्डर दिखाएं)</span>
+<input type="checkbox" id="chk-obox" class="chk" style="accent-color:#38bdf8" onclick="event.stopPropagation();optBoxMode=this.checked;savePrefs();draw()">
 </div>
 
 <div class="sub">
@@ -196,8 +203,8 @@ Explanation: पानीपत का द्वितीय युद्ध 5 �
 </div>
 
 <div class="row">
-<div><label>प्रश्न साइज़: <span id="qs-lbl">42</span>px</label><input type="range" id="cfg-qs" min="30" max="60" value="42" oninput="document.getElementById('qs-lbl').innerText=this.value;savePrefs();draw()"></div>
-<div><label>ऑप्शन साइज़: <span id="os-lbl">34</span>px</label><input type="range" id="cfg-os" min="22" max="46" value="34" oninput="document.getElementById('os-lbl').innerText=this.value;savePrefs();draw()"></div>
+<div><label>प्रश्न साइज़: <span id="qs-lbl">44</span>px</label><input type="range" id="cfg-qs" min="30" max="60" value="44" oninput="document.getElementById('qs-lbl').innerText=this.value;savePrefs();draw()"></div>
+<div><label>ऑप्शन साइज़: <span id="os-lbl">36</span>px</label><input type="range" id="cfg-os" min="22" max="48" value="36" oninput="document.getElementById('os-lbl').innerText=this.value;savePrefs();draw()"></div>
 <div><label>CTA Position (Y): <span id="cta-lbl">0</span></label><input type="range" id="cfg-cta-y" min="-140" max="140" value="0" oninput="document.getElementById('cta-lbl').innerText=this.value;savePrefs();draw()"></div>
 </div>
 
@@ -233,7 +240,7 @@ Explanation: पानीपत का द्वितीय युद्ध 5 �
 <div class="sub">
 <div class="tog" style="border-color:#f59e0b;padding:6px 9px" onclick="const c=document.getElementById('chk-mult');c.checked=!c.checked;savePrefs();draw()">
 <span style="color:#fbbf24;font-size:12px">🎨 Paper Blend (Multiply - सफ़ेद रंग कागज़ में घोलें)</span>
-<input type="checkbox" id="chk-mult" checked style="width:17px;height:17px;accent-color:#f59e0b" onclick="event.stopPropagation();savePrefs();draw()">
+<input type="checkbox" id="chk-mult" style="width:17px;height:17px;accent-color:#f59e0b" onclick="event.stopPropagation();savePrefs();draw()">
 </div>
 <div class="tog" style="border-color:#38bdf8;padding:6px 9px" onclick="const c=document.getElementById('chk-bg');c.checked=!c.checked;processImg()">
 <span style="color:#7dd3fc;font-size:12px">⚡ Fast Color BG Remove (सिंगल कलर काटें)</span>
@@ -251,16 +258,16 @@ Explanation: पानीपत का द्वितीय युद्ध 5 �
 <div>
 <label>Shape (आकार):</label>
 <select id="cfg-shape" onchange="savePrefs();processImg()">
+<option value="rect" selected>⬜ Rectangle (सामान्य)</option>
+<option value="rounded">🔲 Rounded Box (गोल कोने)</option>
 <option value="watercolor">🎨 Watercolor Brush Fade (ऑर्गेनिक)</option>
 <option value="cloud">☁️ Soft Vignette (चारों ओर से फेड)</option>
 <option value="circle">⭕ Circle / Oval (गोल)</option>
-<option value="rounded">🔲 Rounded Box (गोल कोने)</option>
-<option value="rect">⬜ Rectangle (सामान्य)</option>
 </select>
 </div>
 <div>
-<label>Edge Fade (किनारों का फेड): <span id="fade-lbl">45</span>%</label>
-<input type="range" id="cfg-fade" min="0" max="100" value="45" oninput="document.getElementById('fade-lbl').innerText=this.value;processImg()">
+<label>Edge Fade (किनारों का फेड): <span id="fade-lbl">0</span>%</label>
+<input type="range" id="cfg-fade" min="0" max="100" value="0" oninput="document.getElementById('fade-lbl').innerText=this.value;processImg()">
 </div>
 </div>
 </div>
@@ -336,16 +343,16 @@ Explanation: पानीपत का द्वितीय युद्ध 5 �
 <script>
 const cvs=document.getElementById('qCanvas'),ctx=cvs.getContext('2d');
 const rCvs=document.getElementById('reelCanvas'),rCtx=rCvs.getContext('2d');
-const P_KEY="QUIZ_PRO_PREFS_V24",H_KEY="QUIZ_PRO_HIST_V24";
-let ansMode=false,rawSub=null,procSub=null,bgImg=null,patCache={},wordSeed=0;
+const P_KEY="QUIZ_PRO_PREFS_V25",H_KEY="QUIZ_PRO_HIST_V25";
+let ansMode=false,optBoxMode=false,rawSub=null,procSub=null,bgImg=null,patCache={},wordSeed=0;
 let qData={
- id:"def_1",title:"🏛️ HISTORY GK QUIZ 🧠",qPrefix:"Q.1",
- questionText:"पानीपत का द्वितीय युद्ध कब लड़ा गया था? ⚔️",
+ id:"def_1",title:"Quiz Time",qPrefix:"Q.",
+ questionText:"बाली यात्रा महोत्सव 2026 का आयोजन हाल ही में किस राज्य में हुआ?",
  questionEn:"",
- options:{A:"1526 ई.",B:"1556 ई. 🛡️",C:"1761 ई.",D:"1576 ई."},
+ options:{A:"नागालैंड",B:"ओडिशा",C:"मेघालय",D:"गोवा"},
  hook:"👇 अपना जवाब कमेंट में लिखें!",social:"❤️ Like | ➕ Follow | 🔔 अगला सवाल",
- correctOption:"B",explanation:"पानीपत का द्वितीय युद्ध 5 नवंबर 1556 ई. को अकबर और हेमू के बीच लड़ा गया था।",
- caption:"पानीपत का द्वितीय युद्ध (Second Battle of Panipat) कब लड़ा गया था? सही उत्तर कमेंट करें! 👇⚔️\n#HistoryGK #GKQuiz #ExamPreparation"
+ correctOption:"B",explanation:"ऐतिहासिक समुद्री व्यापार की स्मृति में प्रतिवर्ष 'बाली यात्रा महोत्सव' का आयोजन ओडिशा के कटक में महानदी के तट पर किया जाता है।",
+ caption:"बाली यात्रा महोत्सव 2026 का आयोजन हाल ही में किस राज्य में हुआ? सही उत्तर कमेंट करें! 👇\n#CurrentAffairs #GKQuiz #ExamPreparation"
 };
 
 const cln=s=>(s||"").replace(/[\u200B-\u200F\uFEFF\u00A0\u202A-\u202E]/g,'').trim();
@@ -356,12 +363,9 @@ function moveEmoji(t){
 function stripEmojis(t){
  return (t||"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}▲✔]/gu,'').replace(/\s+/g,' ').trim();
 }
-/* CONVERT 'ई.' TO 'ईसवी' AND 'ई.पू.' TO 'ईसा पूर्व' FOR NATURAL SPEECH */
 function prepareSpokenHindi(t){
  let s = stripEmojis(t);
- // Replace ई.पू. / ई०पू० first
  s = s.replace(/(^|[\s0-9०-९])ई[\.\।०]\s*पू[\.\।०]?/g, '$1ईसा पूर्व');
- // Replace standalone ई. / ई० (such as "1556 ई.") with "ईसवी"
  s = s.replace(/(^|[\s0-9०-९])ई[\.\।०](?=\s|$|[,\?!])/g, '$1ईसवी');
  return s.replace(/\s+/g, ' ').trim();
 }
@@ -375,7 +379,13 @@ function getCap(){
 }
 
 function onThemeChange(){
- document.getElementById('paper-col-box').style.display=document.getElementById('cfg-theme').value==="paper_classic"?"flex":"none";
+ const th = document.getElementById('cfg-theme').value;
+ document.getElementById('paper-col-box').style.display = th === "paper_classic" ? "flex" : "none";
+ // Automatically switch off option boxes for clean look when 'quiz_time_grid' is selected, or keep user's choice
+ if(th === "quiz_time_grid"){
+  optBoxMode = false;
+  document.getElementById('chk-obox').checked = false;
+ }
 }
 function setPaperCol(h){
  document.getElementById('cfg-paper-pre').value=h;document.getElementById('cfg-paper-col').value=h;savePrefs();draw();
@@ -393,7 +403,7 @@ function clearBgImg(){bgImg=null;document.getElementById('bg-st').innerText="Non
 
 function googleImg(){
  let q=cln(qData.questionText).replace(/['"?।]/g,' '),a=(qData.options[qData.correctOption]||"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}▲]/gu,'');
- window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(a+" "+q.split(' ').slice(0,4).join(' ')+" watercolor sketch")}`,'_blank');
+ window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(a+" "+q.split(' ').slice(0,4).join(' '))}`,'_blank');
 }
 function resetCrop(){
  ['ct','cb','cl','cr','ox','oy'].forEach(id=>{document.getElementById(id).value=0;document.getElementById(id+'-l').innerText="0";});
@@ -471,8 +481,8 @@ function applyShapeAndFade(offCanvas, shape, fadePct){
 function processImg(){
  if(!rawSub)return;
  let rm=document.getElementById('chk-bg').checked;
- let shape=document.getElementById('cfg-shape').value||"watercolor";
- let fadePct=parseInt(document.getElementById('cfg-fade').value)||45;
+ let shape=document.getElementById('cfg-shape').value||"rect";
+ let fadePct=parseInt(document.getElementById('cfg-fade').value)||0;
 
  let ct=document.getElementById('ct').value/100,cb=document.getElementById('cb').value/100,cl=document.getElementById('cl').value/100,cr=document.getElementById('cr').value/100;
  let sx=Math.floor(rawSub.width*cl),sy=Math.floor(rawSub.height*ct),sw=Math.max(20,Math.floor(rawSub.width*(1-cl-cr))),sh=Math.max(20,Math.floor(rawSub.height*(1-ct-cb)));
@@ -537,15 +547,17 @@ function parseRawText(){
   if(st==="CAP"){cap.push(l);continue;}
   if(st==="EXP"){exp.push(l);continue;}
  }
- qData={id:"q_"+Date.now(),title:tit||"🧠 आज का सवाल",qPrefix:pre,questionText:qt,questionEn:qen,options:opts,hook:hk,social:soc,correctOption:ans,caption:cap.join("\n"),explanation:exp.join(" ")};
+ qData={id:"q_"+Date.now(),title:tit||"Quiz Time",qPrefix:pre,questionText:qt,questionEn:qen,options:opts,hook:hk,social:soc,correctOption:ans,caption:cap.join("\n"),explanation:exp.join(" ")};
  addHist({...qData,rawText:raw});savePrefs();draw();
  navigator.clipboard.writeText(getCap()).catch(()=>{});
  alert(`🎉 ${qData.qPrefix} तैयार! उत्तर [${qData.correctOption}] लॉक हुआ और कैप्शन कॉपी हो गया।`);
 }
 
 function toggleAns(){let c=document.getElementById('chk-ans');c.checked=!c.checked;ansMode=c.checked;savePrefs();draw();}
+function toggleOptBox(){let c=document.getElementById('chk-obox');c.checked=!c.checked;optBoxMode=c.checked;savePrefs();draw();}
+
 function savePrefs(){
- try{localStorage.setItem(P_KEY,JSON.stringify({font:document.getElementById('cfg-font').value,theme:document.getElementById('cfg-theme').value,pcol:document.getElementById('cfg-paper-col').value,qs:document.getElementById('cfg-qs').value,os:document.getElementById('cfg-os').value,ctay:document.getElementById('cfg-cta-y').value,ipos:document.getElementById('cfg-ipos').value,shp:document.getElementById('cfg-shape').value,fd:document.getElementById('cfg-fade').value,mlt:document.getElementById('chk-mult').checked,tmr:document.getElementById('cfg-timer').value,vmd:document.getElementById('cfg-vmode').value,vtn:document.getElementById('cfg-vtone').value,vspd:document.getElementById('cfg-vspeed').value,ans:ansMode,raw:document.getElementById('raw-box').value,q:qData}));}catch(e){}
+ try{localStorage.setItem(P_KEY,JSON.stringify({font:document.getElementById('cfg-font').value,theme:document.getElementById('cfg-theme').value,pcol:document.getElementById('cfg-paper-col').value,qs:document.getElementById('cfg-qs').value,os:document.getElementById('cfg-os').value,ctay:document.getElementById('cfg-cta-y').value,ipos:document.getElementById('cfg-ipos').value,shp:document.getElementById('cfg-shape').value,fd:document.getElementById('cfg-fade').value,mlt:document.getElementById('chk-mult').checked,tmr:document.getElementById('cfg-timer').value,vmd:document.getElementById('cfg-vmode').value,vtn:document.getElementById('cfg-vtone').value,vspd:document.getElementById('cfg-vspeed').value,ans:ansMode,obox:optBoxMode,raw:document.getElementById('raw-box').value,q:qData}));}catch(e){}
 }
 function loadPrefs(){
  try{
@@ -565,10 +577,11 @@ function loadPrefs(){
   if(p.os){document.getElementById('cfg-os').value=p.os;document.getElementById('os-lbl').innerText=p.os;}
   if(p.ctay!==undefined){document.getElementById('cfg-cta-y').value=p.ctay;document.getElementById('cta-lbl').innerText=p.ctay;}
   if(p.ans!==undefined){document.getElementById('chk-ans').checked=p.ans;ansMode=p.ans;}
+  if(p.obox!==undefined){document.getElementById('chk-obox').checked=p.obox;optBoxMode=p.obox;}
   if(p.raw)document.getElementById('raw-box').value=p.raw;
   if(p.q)qData=p.q;
  }catch(e){}
- onThemeChange();
+ document.getElementById('paper-col-box').style.display = document.getElementById('cfg-theme').value === "paper_classic" ? "flex" : "none";
 }
 
 /* QUESTION BANK */
@@ -607,7 +620,7 @@ function saveEdit(){
  let obj={qPrefix:cln(document.getElementById('eq-pre').value)||"Q.",questionText:qt,questionEn:cln(document.getElementById('eq-en').value),options:{A:oa,B:ob,C:cln(document.getElementById('eq-c').value),D:cln(document.getElementById('eq-d').value)},correctOption:document.getElementById('eq-ans').value,explanation:cln(document.getElementById('eq-exp').value)};
  let l=getHist();
  if(id)l=l.map(x=>x.id===id?{...x,...obj}:x);
- else l.unshift({id:"q_"+Date.now(),title:"🧠 आज का सवाल",hook:"👇 अपना जवाब कमेंट में लिखें!",social:"❤️ Like | ➕ Follow | 🔔 अगला सवाल",caption:qt+"\n#ExamPreparation #GKQuiz",...obj});
+ else l.unshift({id:"q_"+Date.now(),title:"Quiz Time",hook:"👇 अपना जवाब कमेंट में लिखें!",social:"❤️ Like | ➕ Follow | 🔔 अगला सवाल",caption:qt+"\n#ExamPreparation #GKQuiz",...obj});
  setHist(l);document.getElementById('e-mod').style.display='none';openHist();
 }
 function exportJson(){
@@ -645,8 +658,44 @@ function drawBgPhoto(c,x,y,w,h,r){
  if(tn>0){c.fillStyle=`rgba(255,255,255,${tn})`;c.fillRect(x,y,w,h);}c.restore();return true;
 }
 
-/* EXACT POSITION SUBJECT IMAGE RENDERER */
-function drawSubImg(c,bx,by,bw,bh){
+/* BACKGROUND GENERATOR FOR 'QUIZ TIME (CLEAN GRID)' THEME */
+function drawQuizTimeBg(c, w, h){
+ let g = c.createLinearGradient(0, 0, 0, h);
+ g.addColorStop(0, "#eef7fb");
+ g.addColorStop(0.5, "#dff1f9");
+ g.addColorStop(1, "#d2ecf7");
+ c.fillStyle = g;
+ c.fillRect(0, 0, w, h);
+
+ // Top & bottom subtle tilted grid blocks
+ c.save();
+ c.fillStyle = "rgba(255, 255, 255, 0.55)";
+ // Top tilted grid
+ c.save();
+ c.translate(w/2, 80);
+ c.transform(1, 0, -0.45, 0.45, 0, 0);
+ for(let gx = -900; gx <= 900; gx += 120){
+  for(let gy = -220; gy <= 260; gy += 95){
+   rRect(c, gx, gy, 95, 70, 8, "rgba(255,255,255,0.6)", false);
+  }
+ }
+ c.restore();
+
+ // Bottom tilted grid
+ c.save();
+ c.translate(w/2, h - 110);
+ c.transform(1, 0, 0.45, 0.45, 0, 0);
+ for(let gx = -900; gx <= 900; gx += 120){
+  for(let gy = -260; gy <= 240; gy += 95){
+   rRect(c, gx, gy, 95, 70, 8, "rgba(255,255,255,0.6)", false);
+  }
+ }
+ c.restore();
+ c.restore();
+}
+
+/* EXACT POSITION SUBJECT IMAGE RENDERER (WITH OPTIONAL CLEAN FRAME FOR QUIZ TIME THEME) */
+function drawSubImg(c,bx,by,bw,bh,framed=false){
  if(!procSub)return;
  let sc=(parseInt(document.getElementById('sc').value)||100)/100;
  let ox=parseInt(document.getElementById('ox').value)||0;
@@ -655,13 +704,23 @@ function drawSubImg(c,bx,by,bw,bh){
  let mult=document.getElementById('chk-mult').checked;
 
  c.save();
- if(mult) c.globalCompositeOperation="multiply";
  let ir=procSub.width/procSub.height,br=bw/bh,dw,dh;
  if(ir>br){dw=bw*sc;dh=dw/ir;}else{dh=bh*sc;dw=dh*ir;}
  let dx=bx+(bw-dw)/2+ox;
  let dy=by+(bh-dh)/2+oy;
- if(rm && !mult){c.shadowColor="rgba(0,0,0,.22)";c.shadowBlur=12;c.shadowOffsetX=2;c.shadowOffsetY=5;}
- c.drawImage(procSub,dx,dy,dw,dh);
+
+ if(framed && !rm && !mult){
+  c.fillStyle="#ffffff";
+  c.fillRect(dx-6, dy-6, dw+12, dh+12);
+  c.drawImage(procSub,dx,dy,dw,dh);
+  c.strokeStyle="#475569";
+  c.lineWidth=4;
+  c.strokeRect(dx-6, dy-6, dw+12, dh+12);
+ }else{
+  if(mult) c.globalCompositeOperation="multiply";
+  if(rm && !mult){c.shadowColor="rgba(0,0,0,.22)";c.shadowBlur=12;c.shadowOffsetX=2;c.shadowOffsetY=5;}
+  c.drawImage(procSub,dx,dy,dw,dh);
+ }
  c.restore();
 }
 
@@ -715,9 +774,102 @@ function drawCenteredColorQ(c,pre,txt,centerX,y,mw,fs,ff,defCol,pal,preCol){
 
 /* ==================== 4:5 IMAGE CARD DRAW ENGINE ==================== */
 function draw(){
- const th=document.getElementById('cfg-theme').value,ff=document.getElementById('cfg-font').value,qs=parseInt(document.getElementById('cfg-qs').value)||42,bos=parseInt(document.getElementById('cfg-os').value)||34,ctaOffY=parseInt(document.getElementById('cfg-cta-y').value)||0,ipos=document.getElementById('cfg-ipos').value,hasI=Boolean(procSub),pal=["#dc2626","#1d4ed8","#047857","#7e22ce","#be123c","#b45309"];
+ const th=document.getElementById('cfg-theme').value,ff=document.getElementById('cfg-font').value,qs=parseInt(document.getElementById('cfg-qs').value)||44,bos=parseInt(document.getElementById('cfg-os').value)||36,ctaOffY=parseInt(document.getElementById('cfg-cta-y').value)||0,ipos=document.getElementById('cfg-ipos').value,hasI=Boolean(procSub),pal=["#dc2626","#1d4ed8","#047857","#7e22ce","#be123c","#b45309"];
  ctx.clearRect(0,0,1080,1350);
 
+ /* THEME 0: QUIZ TIME (CLEAN GRID - EXACT REFERENCE STYLE) */
+ if(th==="quiz_time_grid"){
+  if(!drawBgPhoto(ctx,0,0,1080,1350,0)) drawQuizTimeBg(ctx,1080,1350);
+
+  // Top Header "Quiz Time" + Thin Dark Underline
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#1e242b";ctx.font="900 66px 'Poppins',sans-serif";
+  let titTxt = qData.title || "Quiz Time";
+  ctx.fillText(titTxt, 540, 108);
+  let tw = Math.max(360, ctx.measureText(titTxt).width + 40);
+  ctx.strokeStyle="#1e242b";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(540 - tw/2, 152);ctx.lineTo(540 + tw/2, 152);ctx.stroke();
+
+  // Top-right subtle badge
+  ctx.save();
+  ctx.beginPath();ctx.arc(980, 92, 42, 0, Math.PI*2);ctx.fillStyle="#e2e8f0";ctx.fill();
+  ctx.strokeStyle="#64748b";ctx.lineWidth=2.5;ctx.stroke();
+  ctx.fillStyle="#1e3a8a";ctx.font="900 18px 'Poppins',sans-serif";ctx.fillText("EXAM", 980, 84);
+  ctx.fillStyle="#0f172a";ctx.font="800 13px 'Poppins',sans-serif";ctx.fillText("PREP", 980, 104);
+  ctx.restore();
+
+  // Question with cursive/bold Q. prefix
+  ctx.textAlign="left";ctx.textBaseline="top";
+  ctx.fillStyle="#111827";ctx.font="italic 900 54px 'Georgia',serif";
+  let qPre = qData.qPrefix || "Q.";
+  ctx.fillText(qPre, 68, 232);
+  let preW = ctx.measureText(qPre + " ").width;
+  ctx.font=`800 ${qs+2}px ${ff}`;
+  let qe = wrapL(ctx, qData.questionText, 68 + preW, 236, 940 - preW, Math.round((qs+2)*1.35), false);
+  if(cln(qData.questionEn)){
+   ctx.fillStyle="#15803d";ctx.font="700 28px 'Hind',sans-serif";
+   qe = wrapL(ctx, qData.questionEn, 68 + preW, qe + 6, 940 - preW, 36, false);
+  }
+
+  // Options on Left + Framed Image on Right
+  let oy = qe + 55, ox = 72, ow = (hasI && ipos === "right") ? 410 : 920, oh = 82, og = 104, os = bos + 2;
+  if(hasI){
+   if(ipos === "right"){
+    drawSubImg(ctx, 470, oy - 10, 550, 440, true);
+   }else{
+    drawSubImg(ctx, 240, oy + 60, 600, 360, true);
+   }
+  }
+
+  ["A","B","C","D"].forEach((k,i)=>{
+   let cy = oy + i*og, ic = qData.correctOption === k;
+   if(optBoxMode){
+    rRect(ctx, ox, cy, ow, oh, 18, (ansMode&&ic)?"#dcfce7":"rgba(255,255,255,0.88)", false);
+    ctx.strokeStyle = (ansMode&&ic)?"#16a34a":"#94a3b8"; ctx.lineWidth = (ansMode&&ic)?4:2;
+    rRect(ctx, ox, cy, ow, oh, 18, null, true);
+   }else if(ansMode && ic){
+    rRect(ctx, ox, cy, ow, oh, 18, "#dcfce7", false);
+    ctx.strokeStyle = "#16a34a"; ctx.lineWidth = 3.5;
+    rRect(ctx, ox, cy, ow, oh, 18, null, true);
+   }
+
+   let cx = ox + 42, mid = cy + oh/2;
+   ctx.beginPath();ctx.arc(cx, mid, 27, 0, Math.PI*2);
+   ctx.fillStyle = (ansMode&&ic) ? "#16a34a" : "#111827";
+   ctx.fill();
+   ctx.fillStyle = "#ffffff";ctx.font = "italic 900 28px 'Poppins',sans-serif";
+   ctx.textAlign = "center";ctx.textBaseline = "middle";
+   ctx.fillText((ansMode&&ic) ? "✔" : k, cx, mid + 1);
+
+   ctx.textAlign = "left";
+   ctx.fillStyle = (ansMode&&ic) ? "#14532d" : "#111827";
+   ctx.font = `800 ${os}px ${ff}`;
+   ctx.fillText(trunc(ctx, qData.options[k]||"", ow - 95), ox + 86, mid + 2);
+  });
+
+  // Bottom Big '?' + Watermark (or Explanation in Answer Mode)
+  let fy = oy + 4*og + 20 + ctaOffY;
+  if(ansMode){
+   rRect(ctx, 72, fy, 936, 175, 18, "rgba(255,255,255,0.92)", false);
+   ctx.strokeStyle = "#16a34a"; ctx.lineWidth = 3.5;
+   rRect(ctx, 72, fy, 936, 175, 18, null, true);
+   ctx.fillStyle = "#15803d"; ctx.font = `800 27px ${ff}`; ctx.textAlign = "left"; ctx.textBaseline = "top";
+   ctx.fillText(`💡 सही उत्तर: [${qData.correctOption}] ${qData.options[qData.correctOption]||""}`, 98, fy + 16);
+   ctx.fillStyle = "#1e293b"; ctx.font = `600 23px ${ff}`;
+   wrapL(ctx, qData.explanation, 98, fy + 56, 884, 31);
+  }else{
+   ctx.textAlign = "center"; ctx.textBaseline = "middle";
+   ctx.fillStyle = "#111827"; ctx.font = "900 135px 'Georgia',serif";
+   ctx.fillText("?", 195, Math.min(1195, fy + 75));
+  }
+
+  // Subtle Bottom-Right Watermark
+  ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "rgba(100, 116, 139, 0.55)";
+  ctx.font = "italic 800 40px 'Georgia',serif";
+  ctx.fillText("Exam Preparation", 1020, 1295);
+  return;
+ }
+
+ /* THEME 1: AAJ KA SAWAL */
  if(th==="aaj_ka_sawal"){
   if(!drawBgPhoto(ctx,0,0,1080,1350,0)){ctx.fillStyle="#faf7f0";ctx.fillRect(0,0,1080,1350);}
   ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#dc2626";ctx.font=`900 46px ${ff}`;ctx.fillText(qData.title||"🧠 आज का सवाल",540,86);
@@ -732,7 +884,11 @@ function draw(){
   }
   ["A","B","C","D"].forEach((k,i)=>{
    let cy=oy+i*og,ic=qData.correctOption===k;
-   rRect(ctx,ox,cy,ow,oh,16,(ansMode&&ic)?"#dcfce7":"rgba(255,255,255,0.92)",false);ctx.strokeStyle=(ansMode&&ic)?"#16a34a":"#e2e8f0";ctx.lineWidth=(ansMode&&ic)?4:2;rRect(ctx,ox,cy,ow,oh,16,null,true);
+   if(optBoxMode || (ansMode&&ic)){
+    rRect(ctx,ox,cy,ow,oh,16,(ansMode&&ic)?"#dcfce7":"rgba(255,255,255,0.92)",false);
+    ctx.strokeStyle=(ansMode&&ic)?"#16a34a":"#e2e8f0";ctx.lineWidth=(ansMode&&ic)?4:2;
+    rRect(ctx,ox,cy,ow,oh,16,null,true);
+   }
    let cx=ox+54,mid=cy+oh/2;ctx.beginPath();ctx.arc(cx,mid,26,0,Math.PI*2);ctx.fillStyle=(ansMode&&ic)?"#16a34a":"#27303f";ctx.fill();
    ctx.fillStyle="#fff";ctx.font="800 26px 'Poppins',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((ansMode&&ic)?"✔":k,cx,mid+1);
    ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#14532d":"#111827";ctx.font=`700 ${os}px ${ff}`;ctx.fillText(trunc(ctx,qData.options[k]||"",ow-125),ox+106,mid+2);
@@ -750,6 +906,7 @@ function draw(){
   return;
  }
 
+ /* THEME 2: WORLD GK CAPSULE */
  if(th==="world_capsule"){
   if(!drawBgPhoto(ctx,0,0,1080,1350,0)){let g=ctx.createRadialGradient(540,620,80,540,675,860);g.addColorStop(0,"#fff");g.addColorStop(.55,"#e0f2fe");g.addColorStop(1,"#bae6fd");ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);}
   ctx.strokeStyle="#3b82f6";ctx.lineWidth=6;rRect(ctx,22,22,1036,1306,34,null,true);
@@ -768,8 +925,12 @@ function draw(){
   }
   [{c:"#1d4ed8",k:"A"},{c:"#db2777",k:"B"},{c:"#ea580c",k:"C"},{c:"#16a34a",k:"D"}].forEach((s,i)=>{
    let cy=oy+i*og,ic=qData.correctOption===s.k;
-   rRect(ctx,ox+3,cy+5,ow,oh,oh/2,"rgba(15,23,42,.12)",false);rRect(ctx,ox,cy,ow,oh,oh/2,(ansMode&&ic)?"#16a34a":"rgba(255,255,255,0.92)",false);
-   ctx.strokeStyle=(ansMode&&ic)?"#facc15":s.c;ctx.lineWidth=(ansMode&&ic)?5:3;rRect(ctx,ox,cy,ow,oh,oh/2,null,true);
+   if(optBoxMode || (ansMode&&ic)){
+    rRect(ctx,ox+3,cy+5,ow,oh,oh/2,"rgba(15,23,42,.12)",false);
+    rRect(ctx,ox,cy,ow,oh,oh/2,(ansMode&&ic)?"#16a34a":"rgba(255,255,255,0.92)",false);
+    ctx.strokeStyle=(ansMode&&ic)?"#facc15":s.c;ctx.lineWidth=(ansMode&&ic)?5:3;
+    rRect(ctx,ox,cy,ow,oh,oh/2,null,true);
+   }
    let cr=(oh-22)/2,cx=ox+14+cr,mid=cy+oh/2;ctx.beginPath();ctx.arc(cx,mid,cr,0,Math.PI*2);ctx.fillStyle=(ansMode&&ic)?"#facc15":s.c;ctx.fill();
    ctx.fillStyle=(ansMode&&ic)?"#0f172a":"#fff";ctx.font="900 30px 'Poppins',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((ansMode&&ic)?"✔":s.k,cx,mid+1);
    ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#fff":"#0f172a";ctx.font=`800 ${os}px ${ff}`;ctx.fillText(trunc(ctx,qData.options[s.k]||"",ow-(cr*2+42)),cx+cr+18,mid+2);
@@ -791,6 +952,7 @@ function draw(){
   return;
  }
 
+ /* THEME 3: CLASSIC TEXTURED PAPER */
  if(th==="paper_classic"){
   if(!drawBgPhoto(ctx,0,0,1080,1350,0)){ctx.fillStyle=getPat(ctx,document.getElementById('cfg-paper-col').value);ctx.fillRect(0,0,1080,1350);}
   ctx.strokeStyle="rgba(30,41,59,.25)";ctx.lineWidth=4;rRect(ctx,18,18,1044,1314,28,null,true);
@@ -807,7 +969,12 @@ function draw(){
   }
   ["A","B","C","D"].forEach((k,i)=>{
    let cy=oy+i*og,ic=qData.correctOption===k,cols=["#1d4ed8","#be185d","#b45309","#047857"];
-   if(ansMode&&ic){let w=hasI&&ipos==="right"?425:900;rRect(ctx,ox-14,cy-14,w,72,36,"#dcfce7",false);ctx.strokeStyle="#16a34a";ctx.lineWidth=3.5;rRect(ctx,ox-14,cy-14,w,72,36,null,true);}
+   let w=hasI&&ipos==="right"?425:900;
+   if(optBoxMode || (ansMode&&ic)){
+    rRect(ctx,ox-14,cy-14,w,72,36,(ansMode&&ic)?"#dcfce7":"rgba(255,255,255,0.75)",false);
+    ctx.strokeStyle=(ansMode&&ic)?"#16a34a":"#94a3b8";ctx.lineWidth=(ansMode&&ic)?3.5:2;
+    rRect(ctx,ox-14,cy-14,w,72,36,null,true);
+   }
    let cx=ox+25,mid=cy+22;ctx.beginPath();ctx.arc(cx,mid,25,0,Math.PI*2);ctx.fillStyle=(ansMode&&ic)?"#16a34a":cols[i];ctx.fill();
    ctx.fillStyle="#fff";ctx.font="900 27px 'Poppins',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((ansMode&&ic)?"✔":k,cx,mid+1);
    ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#14532d":"#2e1065";ctx.font=`800 ${os}px ${ff}`;ctx.fillText(trunc(ctx,qData.options[k]||"",hasI&&ipos==="right"?355:830),ox+68,mid+2);
@@ -827,6 +994,7 @@ function draw(){
   return;
  }
 
+ /* THEME 4: CANDY POP & SOFT WARM YELLOW */
  let isC=th==="kids_candy";
  if(isC){let g=ctx.createLinearGradient(0,0,1080,1350);g.addColorStop(0,"#ff6b6b");g.addColorStop(.5,"#feca57");g.addColorStop(1,"#48dbfb");ctx.fillStyle=g;}else ctx.fillStyle=th;
  ctx.fillRect(0,0,1080,1350);
@@ -845,8 +1013,12 @@ function draw(){
  }
  [{bg:"#e0f2fe",bd:"#0284c7",k:"A"},{bg:"#fce7f3",bd:"#db2777",k:"B"},{bg:"#fef9c3",bd:"#ca8a04",k:"C"},{bg:"#dcfce7",bd:"#16a34a",k:"D"}].forEach((s,i)=>{
   let cy=oy+i*og,ic=qData.correctOption===s.k;
-  if(isC)rRect(ctx,ox+5,cy+6,ow,oh,20,"rgba(0,0,0,.3)",false);
-  rRect(ctx,ox,cy,ow,oh,20,(ansMode&&ic)?"#16a34a":s.bg,false);ctx.strokeStyle=(ansMode&&ic)?"#facc15":s.bd;ctx.lineWidth=(ansMode&&ic)?5:3;rRect(ctx,ox,cy,ow,oh,20,null,true);
+  if(optBoxMode || (ansMode&&ic)){
+   if(isC && optBoxMode)rRect(ctx,ox+5,cy+6,ow,oh,20,"rgba(0,0,0,.3)",false);
+   rRect(ctx,ox,cy,ow,oh,20,(ansMode&&ic)?"#16a34a":s.bg,false);
+   ctx.strokeStyle=(ansMode&&ic)?"#facc15":s.bd;ctx.lineWidth=(ansMode&&ic)?5:3;
+   rRect(ctx,ox,cy,ow,oh,20,null,true);
+  }
   let bs=Math.min(58,oh-22),bo=(oh-bs)/2;rRect(ctx,ox+14,cy+bo,bs,bs,14,(ansMode&&ic)?"#facc15":s.bd,false);
   ctx.fillStyle=(ansMode&&ic)?"#0f172a":"#fff";ctx.font="900 26px 'Poppins',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((ansMode&&ic)?"✔":s.k,ox+14+bs/2,cy+oh/2);
   ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#fff":"#0f172a";ctx.font=`800 ${os}px ${ff}`;ctx.fillText(trunc(ctx,qData.options[s.k]||"",ow-bs-36),ox+bs+26,cy+oh/2);
@@ -865,8 +1037,8 @@ function draw(){
 }
 
 /* ==================== 9:16 VERTICAL VIDEO PLAYER & HUMAN-LIKE TTS ENGINE ==================== */
-let reelState = "IDLE"; // IDLE, PLAYING, PAUSED, DONE
-let reelStep = 0; // 0: Ready, 1: Question, 2..5: Options A-D, 6: Countdown, 7: Final Reveal/Comment
+let reelState = "IDLE";
+let reelStep = 0;
 let reelTimerVal = 0;
 let reelTimerInterval = null;
 let reelAudioCtx = null;
@@ -919,7 +1091,6 @@ function speakHumanPhrases(phrases, onAllDone){
   }
 
   const item = phrases[idx++];
-  // Convert 'ई.' to 'ईसवी' and strip emojis while keeping numbers intact
   const cleanTxt = prepareSpokenHindi(item.text);
   if(!cleanTxt){
    speakNextChunk();
@@ -1104,8 +1275,8 @@ function runCountdownLoop(){
 function renderReelFrame(){
  const th = document.getElementById('cfg-theme').value;
  const ff = document.getElementById('cfg-font').value;
- const qs = parseInt(document.getElementById('cfg-qs').value) || 42;
- const bos = parseInt(document.getElementById('cfg-os').value) || 34;
+ const qs = parseInt(document.getElementById('cfg-qs').value) || 44;
+ const bos = parseInt(document.getElementById('cfg-os').value) || 36;
  const ctaOffY = parseInt(document.getElementById('cfg-cta-y').value) || 0;
  const ipos = document.getElementById('cfg-ipos').value;
  const hasI = Boolean(procSub);
@@ -1115,6 +1286,109 @@ function renderReelFrame(){
 
  rCtx.clearRect(0, 0, 1080, 1920);
 
+ /* 9:16 RENDER FOR 'QUIZ TIME (CLEAN GRID)' THEME */
+ if(th === "quiz_time_grid"){
+  if(!drawBgPhoto(rCtx, 0, 0, 1080, 1920, 0)) drawQuizTimeBg(rCtx, 1080, 1920);
+
+  rCtx.textAlign="center";rCtx.textBaseline="middle";rCtx.fillStyle="#1e242b";rCtx.font="900 72px 'Poppins',sans-serif";
+  let titTxt = qData.title || "Quiz Time";
+  rCtx.fillText(titTxt, 540, 150);
+  let tw = Math.max(380, rCtx.measureText(titTxt).width + 44);
+  rCtx.strokeStyle="#1e242b";rCtx.lineWidth=4.5;rCtx.beginPath();rCtx.moveTo(540 - tw/2, 198);rCtx.lineTo(540 + tw/2, 198);rCtx.stroke();
+
+  // Top-right badge
+  rCtx.save();
+  rCtx.beginPath();rCtx.arc(975, 130, 44, 0, Math.PI*2);rCtx.fillStyle="#e2e8f0";rCtx.fill();
+  rCtx.strokeStyle="#64748b";rCtx.lineWidth=2.5;rCtx.stroke();
+  rCtx.fillStyle="#1e3a8a";rCtx.font="900 18px 'Poppins',sans-serif";rCtx.fillText("EXAM", 975, 122);
+  rCtx.fillStyle="#0f172a";rCtx.font="800 13px 'Poppins',sans-serif";rCtx.fillText("PREP", 975, 142);
+  rCtx.restore();
+
+  // Question
+  rCtx.textAlign="left";rCtx.textBaseline="top";
+  rCtx.fillStyle="#111827";rCtx.font="italic 900 58px 'Georgia',serif";
+  let qPre = qData.qPrefix || "Q.";
+  rCtx.fillText(qPre, 68, 290);
+  let preW = rCtx.measureText(qPre + " ").width;
+  rCtx.font=`800 ${qs+6}px ${ff}`;
+  let qe = wrapL(rCtx, qData.questionText, 68 + preW, 294, 940 - preW, Math.round((qs+6)*1.36), false);
+  if(cln(qData.questionEn)){
+   rCtx.fillStyle="#15803d";rCtx.font="700 30px 'Hind',sans-serif";
+   qe = wrapL(rCtx, qData.questionEn, 68 + preW, qe + 8, 940 - preW, 38, false);
+  }
+
+  let curY = qe + 70, optX = 68, optW = (hasI && ipos === "right") ? 420 : 940, optH = 96, optGap = 122, os = bos + 4;
+  if(hasI){
+   if(ipos === "right"){
+    drawSubImg(rCtx, 480, curY - 10, 540, 480, true);
+   }else{
+    drawSubImg(rCtx, 240, curY + 80, 600, 380, true);
+   }
+  }
+
+  ["A","B","C","D"].forEach((k, idx) => {
+   const isVisible = (reelStep === 0 || reelStep >= idx + 2);
+   if(!isVisible) return;
+   const oy = curY + idx * optGap;
+   const isSpeakingThis = (reelState === "PLAYING" && reelStep === idx + 2);
+   const isCorrect = (qData.correctOption === k);
+
+   if(optBoxMode || (isRevealed && isCorrect) || isSpeakingThis){
+    let fillC = (isRevealed && isCorrect) ? "#16a34a" : (isSpeakingThis ? "#fef9c3" : "rgba(255,255,255,0.88)");
+    let strkC = (isRevealed && isCorrect) ? "#facc15" : (isSpeakingThis ? "#f59e0b" : "#94a3b8");
+    rRect(rCtx, optX, oy, optW, optH, 20, fillC, false);
+    rCtx.strokeStyle = strkC; rCtx.lineWidth = (isRevealed && isCorrect) ? 5 : 3;
+    rRect(rCtx, optX, oy, optW, optH, 20, null, true);
+   }
+
+   const cx = optX + 44, mid = oy + optH / 2;
+   rCtx.beginPath(); rCtx.arc(cx, mid, 30, 0, Math.PI * 2);
+   rCtx.fillStyle = (isRevealed && isCorrect) ? "#facc15" : "#111827";
+   rCtx.fill();
+   rCtx.fillStyle = (isRevealed && isCorrect) ? "#0f172a" : "#ffffff";
+   rCtx.font = "italic 900 30px 'Poppins',sans-serif";
+   rCtx.textAlign = "center"; rCtx.textBaseline = "middle";
+   rCtx.fillText((isRevealed && isCorrect) ? "✔" : k, cx, mid + 1);
+
+   rCtx.textAlign = "left";
+   rCtx.fillStyle = (isRevealed && isCorrect) ? "#ffffff" : "#111827";
+   rCtx.font = `800 ${os}px ${ff}`;
+   rCtx.fillText(trunc(rCtx, qData.options[k] || "", optW - 100), optX + 90, mid + 2);
+  });
+
+  const bottomY = curY + 4 * optGap + 50 + ctaOffY;
+  if(reelStep === 6){
+   const maxT = parseInt(document.getElementById('cfg-timer').value) || 5;
+   const ratio = Math.max(0, reelTimerVal / maxT);
+   const tCx = 540, tCy = bottomY + 95, tR = 72;
+   rCtx.beginPath(); rCtx.arc(tCx, tCy, tR + 8, 0, Math.PI * 2); rCtx.fillStyle = "#ffffff"; rCtx.fill();
+   rCtx.strokeStyle = "#cbd5e1"; rCtx.lineWidth = 10; rCtx.stroke();
+   rCtx.beginPath(); rCtx.arc(tCx, tCy, tR + 8, -Math.PI / 2, -Math.PI / 2 + ratio * Math.PI * 2);
+   rCtx.strokeStyle = (reelTimerVal <= 2) ? "#dc2626" : "#111827"; rCtx.lineWidth = 10; rCtx.lineCap = "round"; rCtx.stroke();
+   rCtx.fillStyle = (reelTimerVal <= 2) ? "#dc2626" : "#111827"; rCtx.font = "900 58px 'Poppins', sans-serif";
+   rCtx.textAlign = "center"; rCtx.textBaseline = "middle"; rCtx.fillText(String(reelTimerVal), tCx, tCy + 2);
+  }else if(isRevealed){
+   rRect(rCtx, 68, bottomY, 940, 200, 20, "rgba(255,255,255,0.94)", false);
+   rCtx.strokeStyle = "#16a34a"; rCtx.lineWidth = 4;
+   rRect(rCtx, 68, bottomY, 940, 200, 20, null, true);
+   rCtx.fillStyle = "#15803d"; rCtx.font = `800 28px ${ff}`; rCtx.textAlign = "left"; rCtx.textBaseline = "top";
+   rCtx.fillText(`💡 सही उत्तर: [${qData.correctOption}] ${qData.options[qData.correctOption] || ""}`, 94, bottomY + 18);
+   rCtx.fillStyle = "#1e293b"; rCtx.font = `600 24px ${ff}`;
+   wrapL(rCtx, qData.explanation, 94, bottomY + 62, 888, 32);
+  }else{
+   rCtx.textAlign = "center"; rCtx.textBaseline = "middle";
+   rCtx.fillStyle = "#111827"; rCtx.font = "900 165px 'Georgia',serif";
+   rCtx.fillText("?", 210, bottomY + 110);
+  }
+
+  rCtx.textAlign = "right"; rCtx.textBaseline = "alphabetic";
+  rCtx.fillStyle = "rgba(100, 116, 139, 0.55)";
+  rCtx.font = "italic 800 44px 'Georgia',serif";
+  rCtx.fillText("Exam Preparation", 1020, 1855);
+  return;
+ }
+
+ /* 9:16 RENDER FOR OTHER THEMES */
  if(!drawBgPhoto(rCtx, 0, 0, 1080, 1920, 0)){
   if(th === "world_capsule"){
    let g = rCtx.createRadialGradient(540, 900, 100, 540, 960, 1100);
@@ -1196,20 +1470,18 @@ function renderReelFrame(){
   const isSpeakingThis = (reelState === "PLAYING" && reelStep === idx + 2);
   const isCorrect = (qData.correctOption === s.k);
 
-  let boxFill = "rgba(255,255,255,0.93)";
-  let boxStroke = s.c;
-  let strokeW = 3;
+  if(optBoxMode || (isRevealed && isCorrect) || isSpeakingThis){
+   let boxFill = "rgba(255,255,255,0.93)";
+   let boxStroke = s.c;
+   let strokeW = 3;
+   if(isRevealed && isCorrect){ boxFill = "#16a34a"; boxStroke = "#facc15"; strokeW = 6; }
+   else if(isSpeakingThis){ boxFill = "#fef9c3"; boxStroke = "#f59e0b"; strokeW = 5; }
 
-  if(isRevealed && isCorrect){
-   boxFill = "#16a34a"; boxStroke = "#facc15"; strokeW = 6;
-  }else if(isSpeakingThis){
-   boxFill = "#fef9c3"; boxStroke = "#f59e0b"; strokeW = 5;
+   rRect(rCtx, optX + 4, oy + 5, optW, optH, 24, "rgba(15,23,42,0.12)", false);
+   rRect(rCtx, optX, oy, optW, optH, 24, boxFill, false);
+   rCtx.strokeStyle = boxStroke; rCtx.lineWidth = strokeW;
+   rRect(rCtx, optX, oy, optW, optH, 24, null, true);
   }
-
-  rRect(rCtx, optX + 4, oy + 5, optW, optH, 24, "rgba(15,23,42,0.12)", false);
-  rRect(rCtx, optX, oy, optW, optH, 24, boxFill, false);
-  rCtx.strokeStyle = boxStroke; rCtx.lineWidth = strokeW;
-  rRect(rCtx, optX, oy, optW, optH, 24, null, true);
 
   const cr = 34;
   const cx = optX + 52;
