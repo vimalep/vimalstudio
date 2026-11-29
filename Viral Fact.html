@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Viral Facts Studio Pro - Multi-Theme, 2-Photo Crop & 9:16 Reel</title>
+<title>Viral Facts Studio Pro - Touch Drag, Pinch & 9:16 Reel</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@600;700&family=Kalam:wght@700&family=Poppins:wght@700;800;900&family=Rozha+One&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,9 +27,11 @@ textarea{resize:vertical;min-height:95px;font-family:'Hind',sans-serif;font-size
 .tog span{font-size:12px;font-weight:800;color:#fde047}
 .chk{width:18px;height:18px;cursor:pointer;accent-color:#facc15}
 
-/* COMPACT LIVE PREVIEW */
-.preview-wrap{width:100%;display:flex;flex-direction:column;align-items:center;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:8px}
-.c-card{width:100%;max-width:330px;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.65);border:1px solid #334155}
+/* COMPACT INTERACTIVE TOUCH PREVIEW */
+.preview-wrap{width:100%;display:flex;flex-direction:column;align-items:center;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:8px;gap:6px}
+.touch-hint{font-size:11px;font-weight:700;color:#38bdf8;text-align:center}
+.c-card{width:100%;max-width:340px;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.65);border:1.5px solid #475569;touch-action:none;cursor:grab}
+.c-card:active{cursor:grabbing;border-color:#facc15}
 canvas{width:100%;height:auto;display:block}
 
 .img-box{background:#1e293b;border:1.5px dashed #facc15;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
@@ -70,7 +72,7 @@ canvas{width:100%;height:auto;display:block}
 </head>
 <body>
 <div class="wrap">
-<div class="hdr">⚡ VIRAL FACT Studio Pro (4 Themes + 2 Photos + 9:16 Reel)</div>
+<div class="hdr">⚡ VIRAL FACT Studio Pro (Touch Adjust + 9:16 Reel)</div>
 
 <!-- 1. THEME & TEXT CONTENT BOX -->
 <div class="box">
@@ -165,9 +167,10 @@ canvas{width:100%;height:auto;display:block}
 </div>
 </div>
 
-<!-- 2. COMPACT LIVE PREVIEW (4:5 IMAGE CARD) -->
+<!-- 2. COMPACT LIVE PREVIEW WITH DIRECT TOUCH DRAG & PINCH ZOOM -->
 <div class="preview-wrap">
-<div class="c-card"><canvas id="fCanvas" width="1080" height="1350"></canvas></div>
+<div class="touch-hint">👆 सीधे फ़ोटो पर उंगली से Drag (Move) और 2 उंगली से Pinch Zoom करें</div>
+<div class="c-card" id="touchCard"><canvas id="fCanvas" width="1080" height="1350"></canvas></div>
 </div>
 
 <!-- SHARE & DOWNLOAD 4:5 IMAGE -->
@@ -176,41 +179,13 @@ canvas{width:100%;height:auto;display:block}
 <button class="btn btn-g" onclick="dlImg()">📥 Download HD Card</button>
 </div>
 
-<!-- 3. DUAL PHOTO MANAGER (PHOTO 1 + PHOTO 2 INDEPENDENT CROP & ADJUST) -->
+<!-- 3. PHOTOS MANAGER (REORDERED: 1. CROP -> 2. FRAME HEIGHT -> 3. PHOTO 1 & 2 -> 4. ZOOM CALLOUT) -->
 <div class="img-box">
-<div class="sub-t"><span style="font-size:12px;color:#facc15">🖼️ Photos Manager (Photo 1 & Photo 2 अलग-अलग Crop/Adjust करें):</span></div>
+<div class="sub-t"><span style="font-size:12px;color:#facc15">🖼️ Photos Manager (Active: <span id="hdr-act-p" style="color:#38bdf8">Photo 1</span>):</span><button class="ibtn-p" style="padding:2px 8px;border-radius:5px;font-size:10.5px;cursor:pointer" onclick="googleSearchImg()">🔍 Google Images</button></div>
 
-<!-- UPLOAD & PASTE BUTTONS FOR BOTH PHOTOS -->
-<div class="g2">
-<div class="sub" style="border-color:#38bdf8;padding:6px">
-<div class="sub-t"><span style="color:#7dd3fc">Photo 1 (Left / Main)</span><span id="p1-st" style="color:#94a3b8;font-size:10px">Sample</span></div>
-<div style="display:flex;gap:4px">
-<button class="ibtn" style="flex:1" onclick="document.getElementById('in-p1').click()">📁 Upload</button>
-<button class="ibtn ibtn-p" style="flex:1" onclick="pastePhoto(0)">📋 Paste</button>
-<button class="ibtn-r" id="rm-p1" style="display:none" onclick="clearPhoto(0)">✕</button>
-<input type="file" id="in-p1" accept="image/*" style="display:none" onchange="loadPhotoFile(event,0)">
-</div>
-</div>
-<div class="sub" style="border-color:#f43f5e;padding:6px">
-<div class="sub-t"><span style="color:#fda4af">Photo 2 (Right / Round)</span><span id="p2-st" style="color:#94a3b8;font-size:10px">Sample</span></div>
-<div style="display:flex;gap:4px">
-<button class="ibtn" style="flex:1" onclick="document.getElementById('in-p2').click()">📁 Upload</button>
-<button class="ibtn ibtn-p" style="flex:1" onclick="pastePhoto(1)">📋 Paste</button>
-<button class="ibtn-r" id="rm-p2" style="display:none" onclick="clearPhoto(1)">✕</button>
-<input type="file" id="in-p2" accept="image/*" style="display:none" onchange="loadPhotoFile(event,1)">
-</div>
-</div>
-</div>
-
-<!-- ACTIVE PHOTO SELECTOR TABS FOR CROP & ZOOM -->
-<div class="ptabs">
-<button class="ptab active" id="tab-p1" onclick="selectPhotoSlot(0)">🎛️ Adjust Photo 1 (Left/Main)</button>
-<button class="ptab" id="tab-p2" onclick="selectPhotoSlot(1)">🎛️ Adjust Photo 2 (Right/Inset)</button>
-</div>
-
-<!-- CROP EDGES FOR SELECTED PHOTO -->
+<!-- STEP 1 (TOP): CROP & ZOOM SECTION -->
 <div class="sub" style="border-color:#38bdf8">
-<div class="sub-t" style="color:#7dd3fc"><span>✂️ Crop Selected Photo (<span id="act-p-lbl">Photo 1</span>):</span><button class="m-rst" onclick="resetActiveCrop()">↺ Reset Crop</button></div>
+<div class="sub-t" style="color:#7dd3fc"><span>✂️ 1. Crop & Zoom (<span id="act-p-lbl">Photo 1</span>):</span><button class="m-rst" onclick="resetActiveCrop()">↺ Reset Crop & Pos</button></div>
 <div class="row">
 <div><label>Top: <span id="ct-l">0</span>%</label><input type="range" id="ct" min="0" max="45" value="0" oninput="onSlotSlider('ct',this.value)"></div>
 <div><label>Bottom: <span id="cb-l">0</span>%</label><input type="range" id="cb" min="0" max="45" value="0" oninput="onSlotSlider('cb',this.value)"></div>
@@ -220,15 +195,15 @@ canvas{width:100%;height:auto;display:block}
 <div><label>Right: <span id="cr-l">0</span>%</label><input type="range" id="cr" min="0" max="45" value="0" oninput="onSlotSlider('cr',this.value)"></div>
 </div>
 <div class="row">
-<div><label>Zoom: <span id="sc-l">100</span>%</label><input type="range" id="sc" min="60" max="180" value="100" oninput="onSlotSlider('sc',this.value)"></div>
-<div><label>Move X: <span id="ox-l">0</span></label><input type="range" id="ox" min="-300" max="300" value="0" oninput="onSlotSlider('ox',this.value)"></div>
-<div><label>Move Y: <span id="oy-l">0</span></label><input type="range" id="oy" min="-300" max="300" value="0" oninput="onSlotSlider('oy',this.value)"></div>
+<div><label>Zoom: <span id="sc-l">100</span>%</label><input type="range" id="sc" min="50" max="220" value="100" oninput="onSlotSlider('sc',this.value)"></div>
+<div><label>Move X: <span id="ox-l">0</span></label><input type="range" id="ox" min="-350" max="350" value="0" oninput="onSlotSlider('ox',this.value)"></div>
+<div><label>Move Y: <span id="oy-l">0</span></label><input type="range" id="oy" min="-350" max="350" value="0" oninput="onSlotSlider('oy',this.value)"></div>
 </div>
 </div>
 
-<!-- FRAME & SPLIT DIVIDER CONTROLS -->
+<!-- STEP 2: FRAME HEIGHT, SPLIT LINE & BLACK FADE -->
 <div class="sub">
-<div class="sub-t"><span>📐 Frame Height, Split Line & Black Fade:</span><button class="ibtn-p" style="padding:2px 8px;border-radius:5px;font-size:10.5px;cursor:pointer" onclick="googleSearchImg()">🔍 Google Images</button></div>
+<div class="sub-t"><span>📐 2. Frame Height, Split Line & Black Fade:</span></div>
 <div class="row">
 <div><label>Photo Height: <span id="ph-l">57</span>%</label><input type="range" id="cfg-ph" min="44" max="72" value="57" oninput="document.getElementById('ph-l').innerText=this.value;savePrefs();draw()"></div>
 <div><label>Black Fade: <span id="fd-l">32</span>%</label><input type="range" id="cfg-fd" min="10" max="60" value="32" oninput="document.getElementById('fd-l').innerText=this.value;savePrefs();draw()"></div>
@@ -236,10 +211,39 @@ canvas{width:100%;height:auto;display:block}
 </div>
 </div>
 
-<!-- ZOOM-CIRCLE & ARROW POINTER CALLOUT TOOL -->
+<!-- STEP 3: PHOTO 1 & PHOTO 2 UPLOAD + ACTIVE SELECTOR TABS -->
+<div class="sub" style="border-color:#facc15">
+<div class="sub-t" style="color:#fde047"><span>📸 3. Photo 1 & Photo 2 Upload / Select:</span></div>
+<div class="g2">
+<div style="background:#1e293b;border:1px solid #38bdf8;border-radius:7px;padding:6px">
+<div class="sub-t" style="margin-bottom:4px"><span style="color:#7dd3fc">Photo 1 (Left/Main)</span><span id="p1-st" style="color:#94a3b8;font-size:10px">Sample</span></div>
+<div style="display:flex;gap:4px">
+<button class="ibtn" style="flex:1" onclick="document.getElementById('in-p1').click()">📁 Upload</button>
+<button class="ibtn ibtn-p" style="flex:1" onclick="pastePhoto(0)">📋 Paste</button>
+<button class="ibtn-r" id="rm-p1" style="display:none" onclick="clearPhoto(0)">✕</button>
+<input type="file" id="in-p1" accept="image/*" style="display:none" onchange="loadPhotoFile(event,0)">
+</div>
+</div>
+<div style="background:#1e293b;border:1px solid #f43f5e;border-radius:7px;padding:6px">
+<div class="sub-t" style="margin-bottom:4px"><span style="color:#fda4af">Photo 2 (Right/Round)</span><span id="p2-st" style="color:#94a3b8;font-size:10px">Sample</span></div>
+<div style="display:flex;gap:4px">
+<button class="ibtn" style="flex:1" onclick="document.getElementById('in-p2').click()">📁 Upload</button>
+<button class="ibtn ibtn-p" style="flex:1" onclick="pastePhoto(1)">📋 Paste</button>
+<button class="ibtn-r" id="rm-p2" style="display:none" onclick="clearPhoto(1)">✕</button>
+<input type="file" id="in-p2" accept="image/*" style="display:none" onchange="loadPhotoFile(event,1)">
+</div>
+</div>
+</div>
+<div class="ptabs" style="margin-top:4px">
+<button class="ptab active" id="tab-p1" onclick="selectPhotoSlot(0)">🎛️ Adjust Photo 1</button>
+<button class="ptab" id="tab-p2" onclick="selectPhotoSlot(1)">🎛️ Adjust Photo 2</button>
+</div>
+</div>
+
+<!-- STEP 4 (BOTTOM): ZOOM-CIRCLE & ARROW POINTER CALLOUT TOOL -->
 <div class="sub" style="border-color:#a855f7">
 <div class="tog" style="border:none;padding:2px 0;background:transparent" onclick="toggleCallout()">
-<span style="color:#e9d5ff">🔍 Photo Zoom-Circle & Arrow Pointer (खास हिस्सा ज़ूम करें)</span>
+<span style="color:#e9d5ff">🔍 4. Photo Zoom-Circle & Arrow Pointer (खास हिस्सा ज़ूम करें)</span>
 <input type="checkbox" id="chk-call" class="chk" style="accent-color:#a855f7" onclick="event.stopPropagation();showCallout=this.checked;toggleCalloutUI();savePrefs();draw()">
 </div>
 <div id="callout-controls" style="display:none;flex-direction:column;gap:6px;margin-top:4px">
@@ -307,7 +311,7 @@ canvas{width:100%;height:auto;display:block}
 <script>
 const cvs=document.getElementById('fCanvas'),ctx=cvs.getContext('2d');
 const rCvs=document.getElementById('reelCanvas'),rCtx=rCvs.getContext('2d');
-const P_KEY="VIRAL_FACTS_PRO_V4";
+const P_KEY="VIRAL_FACTS_PRO_V5";
 
 let photos = [
  { img: null, ct: 0, cb: 0, cl: 0, cr: 0, sc: 100, ox: 0, oy: 0 },
@@ -370,18 +374,163 @@ function onThemeChange(){
  document.getElementById('box-quote-text').style.display = (th === "quote_red") ? "flex" : "none";
 }
 
-/* ==================== DUAL PHOTO MANAGEMENT & INDEPENDENT CROP/ADJUST ==================== */
-function selectPhotoSlot(idx){
- activeSlot = idx;
- document.getElementById('tab-p1').classList.toggle('active', idx === 0);
- document.getElementById('tab-p2').classList.toggle('active', idx === 1);
- document.getElementById('act-p-lbl').innerText = idx === 0 ? "Photo 1" : "Photo 2";
+/* ==================== DIRECT TOUCH DRAG & PINCH ZOOM ON PREVIEW CARD ==================== */
+let dragState = {
+ active: false,
+ mode: "none", // "drag" or "pinch"
+ startX: 0,
+ startY: 0,
+ origOx: 0,
+ origOy: 0,
+ origSc: 100,
+ startDist: 0
+};
 
- const p = photos[idx];
+function getCanvasCoordsFromClient(clientX, clientY){
+ const rect = cvs.getBoundingClientRect();
+ const scaleX = 1080 / rect.width;
+ const scaleY = 1350 / rect.height;
+ return {
+  x: (clientX - rect.left) * scaleX,
+  y: (clientY - rect.top) * scaleY,
+  scaleX,
+  scaleY
+ };
+}
+
+function autoPickSlotAtCanvasPoint(cx, cy){
+ const th = document.getElementById('cfg-theme').value;
+ if(th === "split_collage" || th === "compare_vs"){
+  const spPct = (parseInt(document.getElementById('cfg-split').value) || 50) / 100;
+  const splitX = Math.round(1080 * spPct);
+  const picked = (cx >= splitX) ? 1 : 0;
+  if(activeSlot !== picked) selectPhotoSlot(picked);
+ }else if(th === "quote_red"){
+  // Bottom-left circle is Photo 2
+  const portR = 140, portCx = 44 + portR, portCy = 1350 - portR - 44;
+  const dist = Math.hypot(cx - portCx, cy - portCy);
+  const picked = (dist <= portR + 25) ? 1 : 0;
+  if(activeSlot !== picked) selectPhotoSlot(picked);
+ }else{
+  if(activeSlot !== 0) selectPhotoSlot(0);
+ }
+}
+
+function setupInteractivePreview(){
+ const card = document.getElementById('touchCard');
+
+ // Touch events (Mobile: 1-finger Drag, 2-finger Pinch Zoom)
+ card.addEventListener('touchstart', e => {
+  if(e.touches.length === 1){
+   const pt = getCanvasCoordsFromClient(e.touches[0].clientX, e.touches[0].clientY);
+   autoPickSlotAtCanvasPoint(pt.x, pt.y);
+   const slot = photos[activeSlot];
+   dragState = {
+    active: true, mode: "drag",
+    startX: e.touches[0].clientX, startY: e.touches[0].clientY,
+    origOx: slot.ox, origOy: slot.oy, origSc: slot.sc, startDist: 0
+   };
+  }else if(e.touches.length === 2){
+   const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+   const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+   const pt = getCanvasCoordsFromClient(midX, midY);
+   autoPickSlotAtCanvasPoint(pt.x, pt.y);
+   const slot = photos[activeSlot];
+   const dist = Math.hypot(
+    e.touches[1].clientX - e.touches[0].clientX,
+    e.touches[1].clientY - e.touches[0].clientY
+   );
+   dragState = {
+    active: true, mode: "pinch",
+    startX: midX, startY: midY,
+    origOx: slot.ox, origOy: slot.oy, origSc: slot.sc, startDist: Math.max(10, dist)
+   };
+  }
+ }, { passive: false });
+
+ card.addEventListener('touchmove', e => {
+  if(!dragState.active) return;
+  e.preventDefault();
+  const rect = cvs.getBoundingClientRect();
+  const ratioX = 1080 / rect.width;
+  const ratioY = 1350 / rect.height;
+  const slot = photos[activeSlot];
+
+  if(dragState.mode === "drag" && e.touches.length === 1){
+   const dx = Math.round((e.touches[0].clientX - dragState.startX) * ratioX);
+   const dy = Math.round((e.touches[0].clientY - dragState.startY) * ratioY);
+   slot.ox = Math.max(-350, Math.min(350, dragState.origOx + dx));
+   slot.oy = Math.max(-350, Math.min(350, dragState.origOy + dy));
+   syncSlidersFromActiveSlot();
+   draw();
+  }else if(dragState.mode === "pinch" && e.touches.length === 2){
+   const dist = Math.hypot(
+    e.touches[1].clientX - e.touches[0].clientX,
+    e.touches[1].clientY - e.touches[0].clientY
+   );
+   const scaleFactor = dist / dragState.startDist;
+   slot.sc = Math.max(50, Math.min(220, Math.round(dragState.origSc * scaleFactor)));
+   syncSlidersFromActiveSlot();
+   draw();
+  }
+ }, { passive: false });
+
+ card.addEventListener('touchend', () => {
+  if(dragState.active){
+   dragState.active = false;
+   savePrefs();
+  }
+ });
+
+ // Mouse drag support (Desktop testing)
+ card.addEventListener('mousedown', e => {
+  const pt = getCanvasCoordsFromClient(e.clientX, e.clientY);
+  autoPickSlotAtCanvasPoint(pt.x, pt.y);
+  const slot = photos[activeSlot];
+  dragState = {
+   active: true, mode: "drag",
+   startX: e.clientX, startY: e.clientY,
+   origOx: slot.ox, origOy: slot.oy, origSc: slot.sc, startDist: 0
+  };
+ });
+ window.addEventListener('mousemove', e => {
+  if(!dragState.active || dragState.mode !== "drag") return;
+  const rect = cvs.getBoundingClientRect();
+  const ratioX = 1080 / rect.width;
+  const ratioY = 1350 / rect.height;
+  const slot = photos[activeSlot];
+  const dx = Math.round((e.clientX - dragState.startX) * ratioX);
+  const dy = Math.round((e.clientY - dragState.startY) * ratioY);
+  slot.ox = Math.max(-350, Math.min(350, dragState.origOx + dx));
+  slot.oy = Math.max(-350, Math.min(350, dragState.origOy + dy));
+  syncSlidersFromActiveSlot();
+  draw();
+ });
+ window.addEventListener('mouseup', () => {
+  if(dragState.active){
+   dragState.active = false;
+   savePrefs();
+  }
+ });
+}
+
+/* ==================== DUAL PHOTO MANAGEMENT & INDEPENDENT CROP/ADJUST ==================== */
+function syncSlidersFromActiveSlot(){
+ const p = photos[activeSlot];
  ['ct','cb','cl','cr','sc','ox','oy'].forEach(k => {
   document.getElementById(k).value = p[k];
   document.getElementById(k + '-l').innerText = p[k];
  });
+}
+
+function selectPhotoSlot(idx){
+ activeSlot = idx;
+ document.getElementById('tab-p1').classList.toggle('active', idx === 0);
+ document.getElementById('tab-p2').classList.toggle('active', idx === 1);
+ const lbl = idx === 0 ? "Photo 1" : "Photo 2";
+ document.getElementById('act-p-lbl').innerText = lbl;
+ document.getElementById('hdr-act-p').innerText = lbl;
+ syncSlidersFromActiveSlot();
 }
 
 function onSlotSlider(key, val){
@@ -392,11 +541,14 @@ function onSlotSlider(key, val){
 }
 
 function resetActiveCrop(){
- ['ct','cb','cl','cr'].forEach(k => {
-  photos[activeSlot][k] = 0;
-  document.getElementById(k).value = 0;
-  document.getElementById(k + '-l').innerText = "0";
- });
+ photos[activeSlot].ct = 0;
+ photos[activeSlot].cb = 0;
+ photos[activeSlot].cl = 0;
+ photos[activeSlot].cr = 0;
+ photos[activeSlot].sc = 100;
+ photos[activeSlot].ox = 0;
+ photos[activeSlot].oy = 0;
+ syncSlidersFromActiveSlot();
  savePrefs(); draw();
 }
 
@@ -554,7 +706,6 @@ function drawSlotInRect(c, slotIdx, rx, ry, rw, rh, extraZoom=0, extraPanX=0, la
   drawInfo = { sx, sy, sw, sh, dx, dy, dw, dh };
   c.drawImage(slot.img, sx, sy, sw, sh, dx, dy, dw, dh);
  }else{
-  // Clean placeholder gradient
   let g = c.createLinearGradient(rx, ry, rx + rw, ry + rh);
   g.addColorStop(0, slotIdx === 0 ? "#1e3a8a" : "#7f1d1d");
   g.addColorStop(1, "#0f172a");
@@ -806,25 +957,21 @@ function renderComposition(targetCtx, W, H, extraZoom=0, extraPanX=0, spokenUpTo
   const boxH = isVerticalReel ? 430 : 345;
   const imgH = H - boxH - 28;
 
-  // Top Left Photo 1 & Top Right Photo 2
   const info1 = drawSlotInRect(targetCtx, 0, 14, 14, splitX - 20, imgH, extraZoom, extraPanX, "Photo 1 (Left)");
   const info2 = drawSlotInRect(targetCtx, 1, splitX + 6, 14, W - splitX - 20, imgH, extraZoom, -extraPanX, "Photo 2 (Right)");
 
-  // Bottom Left Blue Box
   targetCtx.save();
   targetCtx.fillStyle = "#0b4ea2";
   targetCtx.beginPath();
   targetCtx.roundRect(14, imgH + 22, splitX - 20, boxH - 10, 22);
   targetCtx.fill();
 
-  // Bottom Right Red Box
   targetCtx.fillStyle = "#b91c1c";
   targetCtx.beginPath();
   targetCtx.roundRect(splitX + 6, imgH + 22, W - splitX - 20, boxH - 10, 22);
   targetCtx.fill();
   targetCtx.restore();
 
-  // Left & Right Box Text
   const cmpFs = isVerticalReel ? fs + 2 : fs;
   drawDualColorParagraph(targetCtx, cln(document.getElementById('cmp-left').value), 14 + (splitX - 20)/2, imgH + 46 + tyOff, splitX - 54, cmpFs, 1.32, ff, "#facc15", -1, "#ffffff");
   drawDualColorParagraph(targetCtx, cln(document.getElementById('cmp-right').value), splitX + 6 + (W - splitX - 20)/2, imgH + 46 + tyOff, W - splitX - 54, cmpFs, 1.32, ff, "#facc15", -1, "#ffffff");
@@ -841,7 +988,6 @@ function renderComposition(targetCtx, W, H, extraZoom=0, extraPanX=0, spokenUpTo
   targetCtx.fillStyle = "#d32f2f";
   targetCtx.fillRect(0, 0, W, H);
 
-  // Top Yellow-Bordered Main Photo Box
   const frameX = 44, frameY = isVerticalReel ? 90 : 44, frameW = W - 88;
   const frameH = Math.round(H * (isVerticalReel ? 0.36 : 0.41));
 
@@ -849,12 +995,10 @@ function renderComposition(targetCtx, W, H, extraZoom=0, extraPanX=0, spokenUpTo
   targetCtx.fillRect(frameX - 10, frameY - 10, frameW + 20, frameH + 20);
   const info1 = drawSlotInRect(targetCtx, 0, frameX, frameY, frameW, frameH, extraZoom, extraPanX, "Photo 1 (Main)");
 
-  // Center Bold Statement in Double Quotes
   const qtText = `“ ${cln(document.getElementById('qt-body').value)} ”`;
   const qtStartY = frameY + frameH + (isVerticalReel ? 65 : 44) + tyOff;
-  const qtEndY = drawDualColorParagraph(targetCtx, qtText, W / 2, qtStartY, W - 110, fs + 4, lh, ff, "#facc15", spokenUpToIdx, "#ffffff");
+  drawDualColorParagraph(targetCtx, qtText, W / 2, qtStartY, W - 110, fs + 4, lh, ff, "#facc15", spokenUpToIdx, "#ffffff");
 
-  // Bottom-Left Round Portrait Photo (Photo 2)
   const portR = isVerticalReel ? 160 : 140;
   const portCx = 44 + portR;
   const portCy = H - portR - (isVerticalReel ? 95 : 44);
@@ -867,7 +1011,6 @@ function renderComposition(targetCtx, W, H, extraZoom=0, extraPanX=0, spokenUpTo
   drawSlotInRect(targetCtx, 1, portCx - portR, portCy - portR, portR * 2, portR * 2, 0, 0, "Photo 2");
   targetCtx.restore();
 
-  // Bottom-Right Speaker Role & Underlined Name
   const spkX = portCx + portR + 40;
   const spkY = portCy - 35;
   targetCtx.save();
@@ -904,7 +1047,6 @@ function renderComposition(targetCtx, W, H, extraZoom=0, extraPanX=0, spokenUpTo
   const info2 = drawSlotInRect(targetCtx, 1, splitX, 0, W - splitX, photoZoneH + 10, extraZoom, -extraPanX, "Photo 2 (Right)");
   imgDrawInfos = [info1, info2];
 
-  // Crisp Golden Vertical Divider Line between Left & Right Photo
   targetCtx.save();
   targetCtx.strokeStyle = "#facc15";
   targetCtx.lineWidth = 6;
@@ -918,7 +1060,6 @@ function renderComposition(targetCtx, W, H, extraZoom=0, extraPanX=0, spokenUpTo
   imgDrawInfos = [info1, info1];
  }
 
- // Smooth Black Gradient Fade Blending Photo(s) into Bottom Black Zone
  const fadeH = Math.round(photoZoneH * fdPct);
  const gradStart = photoZoneH - fadeH;
  const fadeGrad = targetCtx.createLinearGradient(0, gradStart, 0, photoZoneH + 18);
@@ -929,16 +1070,13 @@ function renderComposition(targetCtx, W, H, extraZoom=0, extraPanX=0, spokenUpTo
  targetCtx.fillStyle = fadeGrad;
  targetCtx.fillRect(0, gradStart, W, fadeH + 22);
 
- // Optional Zoom-Circle & Arrow Pointer Callout
  drawZoomCallout(targetCtx, photoZoneH, imgDrawInfos);
 
- // Top-Right Circular 'VIRAL FACT' Badge
  const badgeR = isVerticalReel ? 82 : 76;
  const badgeX = W - badgeR - 36;
  const badgeY = (isVerticalReel ? 85 : 36) + badgeR;
  drawViralFactBadge(targetCtx, badgeX, badgeY, badgeR);
 
- // Optional "DO YOU KNOW?" Line With Generous Gap Before News Text
  let textStartY = photoZoneH + (isVerticalReel ? 26 : 14) + tyOff;
  if(showDykLine){
   const dykTxt = cln(document.getElementById('cfg-dyk-txt').value) || "DO YOU KNOW?";
@@ -963,7 +1101,6 @@ function renderComposition(targetCtx, W, H, extraZoom=0, extraPanX=0, spokenUpTo
   textStartY += dykFs + dykGap;
  }
 
- // Bottom Dual-Color Highlighted Fact Paragraph
  const maxTextW = W - 104;
  drawDualColorParagraph(targetCtx, getActiveNarrativeText(), W / 2, textStartY, maxTextW, fs, lh, ff, hcol, spokenUpToIdx, "#ffffff");
 
@@ -1236,6 +1373,7 @@ function dlImg(){
 
 window.onload = () => {
  loadPrefs();
+ setupInteractivePreview();
  if(window.speechSynthesis){
   window.speechSynthesis.getVoices();
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
