@@ -60,6 +60,7 @@
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
+            align-items: center;
         }
         .input-row input, .input-row select {
             flex: 1;
@@ -72,6 +73,27 @@
             font-size: 13px;
             font-weight: bold;
             outline: none;
+        }
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .slider-row input[type="range"] {
+            flex: 1;
+            accent-color: #10b981;
+            cursor: pointer;
+        }
+        .slider-val-badge {
+            background: #0f172a;
+            border: 1px solid #475569;
+            color: #38bdf8;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 6px;
+            min-width: 58px;
+            text-align: center;
         }
         
         textarea {
@@ -309,6 +331,38 @@
             box-shadow: 0 0 22px rgba(46, 213, 115, 0.35);
         }
 
+        /* NEW EMERALD GREEN THEME */
+        #play-screen.theme-green { background: linear-gradient(160deg, #052e16 0%, #064e3b 55%, #022c22 100%); color: #ffffff; }
+        #play-screen.theme-green .play-neon-header {
+            border: 3px solid #4ade80;
+            background: rgba(6, 78, 59, 0.72);
+            box-shadow: 0 0 18px rgba(74, 222, 128, 0.45);
+        }
+        #play-screen.theme-green .neon-title { color: #fef08a; }
+        #play-screen.theme-green .neon-subtitle { color: #86efac; }
+        #play-screen.theme-green .q-card-item {
+            background: rgba(6, 78, 59, 0.85);
+            border: 1px solid rgba(134, 239, 172, 0.28);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+        #play-screen.theme-green .q-card-item.active-highlight {
+            border: 2px solid #4ade80;
+            background: rgba(20, 83, 45, 0.95);
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.45);
+        }
+        #play-screen.theme-green .q-badge-num { background: #16a34a; color: #ffffff; }
+        #play-screen.theme-green .separate-ans-card {
+            background: linear-gradient(135deg, #facc15, #eab308);
+            border: 2.5px solid #fef08a;
+            color: #052e16;
+            box-shadow: 0 0 22px rgba(250, 204, 21, 0.4);
+        }
+        #play-screen.theme-green .separate-ans-label { color: #14532d; }
+        #play-screen.theme-green .brand-footer-banner {
+            background: rgba(2, 44, 34, 0.95);
+            border-top: 1px solid rgba(74, 222, 128, 0.35);
+        }
+
         #play-screen.theme-purple { background: linear-gradient(135deg, #0f0728, #1e0842); color: #ffffff; }
         #play-screen.theme-purple .play-neon-header { border: 3px solid #f59e0b; }
         #play-screen.theme-purple .neon-title { color: #fde68a; }
@@ -362,7 +416,7 @@
             border-top: 1px solid #92400e;
         }
 
-        /* PERMANENT HEADER WITH MORE TOP SPACE */
+        /* PERMANENT HEADER WITH TOP SPACE */
         .play-header-container {
             display: flex;
             justify-content: center;
@@ -397,7 +451,7 @@
             color: #38bdf8;
         }
 
-        /* QUESTIONS VIEWPORT (SPACE RESERVED FOR BRAND BANNER + BOTTOM BAR) */
+        /* QUESTIONS VIEWPORT */
         .q-viewport {
             flex: 1;
             padding: 8px 18px 144px 18px;
@@ -510,11 +564,13 @@
             padding: 0 18px;
             background: linear-gradient(90deg, rgba(6, 20, 26, 0.96), rgba(8, 32, 28, 0.96));
             border-top: 1px solid rgba(46, 213, 115, 0.22);
+            border-bottom: 1px solid rgba(46, 213, 115, 0.14);
             display: flex;
             align-items: center;
             justify-content: space-between;
             z-index: 95;
             font-family: 'Poppins', sans-serif;
+            transition: bottom 0.2s ease;
         }
         .brand-left {
             display: flex;
@@ -667,6 +723,7 @@
             <div class="input-row">
                 <select id="cfg-theme" onchange="autoSaveToStorage()">
                     <option value="theme-dark" selected>Pro Dark Theme (Blue Accent)</option>
+                    <option value="theme-green">Emerald Green Theme (नया हरा थीम)</option>
                     <option value="theme-yellow">Bright Yellow Theme (High-Contrast)</option>
                     <option value="theme-purple">Royal Purple Gold</option>
                     <option value="theme-light">Classic Light</option>
@@ -677,6 +734,15 @@
                     <option value="'Kalam', cursive">Kalam</option>
                     <option value="'Poppins', sans-serif">Poppins</option>
                 </select>
+            </div>
+        </div>
+
+        <!-- BANNER POSITION (FOR YOUTUBE SHORTS SAFE ZONE) -->
+        <div class="card">
+            <label>Exam Preparation बैनर की ऊँचाई (YouTube Shorts Safe Zone):</label>
+            <div class="slider-row">
+                <input type="range" id="cfg-banner-bottom" min="62" max="260" step="2" value="140" oninput="updateBannerPosition(this.value); autoSaveToStorage();">
+                <div class="slider-val-badge" id="banner-pos-label">140px</div>
             </div>
         </div>
 
@@ -752,7 +818,7 @@ Ans: कोलकाता"></textarea>
         <div class="q-viewport" id="questions-holder"></div>
 
         <!-- EP | EXAM PREPARATION | SUBSCRIBE BANNER -->
-        <div class="brand-footer-banner">
+        <div class="brand-footer-banner" id="brand-banner">
             <div class="brand-left">
                 <div class="brand-logo-ep">EP</div>
                 <div class="brand-name">Exam Preparation</div>
@@ -775,8 +841,8 @@ Ans: कोलकाता"></textarea>
     </div>
 
     <script>
-        const STORAGE_KEY = "QA_STUDIO_ULTIMATE_V9";
-        const THEME_LIST = ["theme-dark", "theme-purple", "theme-yellow", "theme-light"];
+        const STORAGE_KEY = "QA_STUDIO_ULTIMATE_V10";
+        const THEME_LIST = ["theme-dark", "theme-green", "theme-purple", "theme-yellow", "theme-light"];
         let qaList = [];
         let viewMode = "overview";
         let currentIndex = 0;
@@ -807,6 +873,15 @@ Ans: कोलकाता"></textarea>
             if (mode === 'auto') {
                 playChimeSound();
             }
+        }
+
+        function updateBannerPosition(val) {
+            const px = parseInt(val, 10) || 62;
+            document.getElementById('banner-pos-label').innerText = `${px}px`;
+            const banner = document.getElementById('brand-banner');
+            if (banner) banner.style.bottom = `${px}px`;
+            const holder = document.getElementById('questions-holder');
+            if (holder) holder.style.paddingBottom = `${px + 80}px`;
         }
 
         function cyclePlayTheme() {
@@ -967,6 +1042,7 @@ Ans: कोलकाता"></textarea>
                 theme: document.getElementById('cfg-theme').value,
                 font: document.getElementById('cfg-font').value,
                 soundMode: document.getElementById('cfg-sound-mode').value,
+                bannerBottom: document.getElementById('cfg-banner-bottom').value,
                 fxType: document.getElementById('fx-type-select').value,
                 fxActive: isOverlayFxActive,
                 savedQaList: qaList
@@ -983,6 +1059,10 @@ Ans: कोलकाता"></textarea>
                     if (parsed.theme) document.getElementById('cfg-theme').value = parsed.theme;
                     if (parsed.font) document.getElementById('cfg-font').value = parsed.font;
                     if (parsed.soundMode) document.getElementById('cfg-sound-mode').value = parsed.soundMode;
+                    if (parsed.bannerBottom) {
+                        document.getElementById('cfg-banner-bottom').value = parsed.bannerBottom;
+                        updateBannerPosition(parsed.bannerBottom);
+                    }
                     if (parsed.fxType) document.getElementById('fx-type-select').value = parsed.fxType;
                     if (parsed.fxActive) toggleOverlayEffects(true);
                     if (Array.isArray(parsed.savedQaList)) {
@@ -993,6 +1073,7 @@ Ans: कोलकाता"></textarea>
                     }
                 } catch(e) {}
             }
+            updateBannerPosition(document.getElementById('cfg-banner-bottom').value);
 
             if (qaList.length === 0) {
                 qaList = [
@@ -1060,6 +1141,7 @@ Ans: कोलकाता"></textarea>
             playScreen.className = document.getElementById('cfg-theme').value;
             playScreen.style.fontFamily = document.getElementById('cfg-font').value;
             document.getElementById('out-title').innerText = document.getElementById('cfg-title').value.trim() || "🎯 Daily GK";
+            updateBannerPosition(document.getElementById('cfg-banner-bottom').value);
 
             document.getElementById('creator-screen').style.display = 'none';
             playScreen.style.display = 'flex';
