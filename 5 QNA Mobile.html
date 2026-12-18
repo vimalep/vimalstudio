@@ -40,48 +40,6 @@
             padding-bottom: 8px;
         }
 
-        /* BACKUP & RESTORE BOX */
-        .backup-card {
-            border: 1px dashed #059669;
-            background: #064e3b15;
-            padding: 10px;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .backup-title {
-            font-size: 13px;
-            font-weight: 700;
-            color: #10b981;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-        .btn-backup {
-            flex: 1;
-            background: #059669;
-            color: white;
-            border: none;
-            padding: 9px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .btn-restore {
-            flex: 1;
-            background: #d97706;
-            color: white;
-            border: none;
-            padding: 9px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
         /* INPUT SETTINGS CARD */
         .card {
             background: #1e293b;
@@ -323,7 +281,7 @@
                 box-shadow: 0 0 18px rgba(0, 242, 254, 0.6), inset 0 0 10px rgba(0, 242, 254, 0.2);
             }
             50% {
-                opacity: 0.78;
+                opacity: 0.82;
                 transform: scale(0.99);
                 box-shadow: 0 0 8px rgba(0, 242, 254, 0.25), inset 0 0 4px rgba(0, 242, 254, 0.1);
             }
@@ -335,17 +293,17 @@
         #play-screen.theme-dark .neon-title { color: #ffffff; }
         #play-screen.theme-dark .neon-subtitle { color: #00f2fe; }
         #play-screen.theme-dark .q-card-item { 
-            background: rgba(13, 27, 54, 0.82); 
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(13, 27, 54, 0.86); 
+            border: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
         #play-screen.theme-dark .q-card-item.active-highlight { 
             border: 2px solid #00d2ff; 
-            background: rgba(16, 42, 82, 0.92); 
-            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4); 
+            background: rgba(16, 42, 82, 0.94); 
+            box-shadow: 0 0 22px rgba(0, 210, 255, 0.4); 
         }
         #play-screen.theme-dark .separate-ans-card {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.18));
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(5, 150, 105, 0.2));
             border: 2px solid #2ed573;
             color: #d1fae5;
             box-shadow: 0 0 22px rgba(46, 213, 115, 0.35);
@@ -354,10 +312,10 @@
         #play-screen.theme-purple { background: linear-gradient(135deg, #0f0728, #1e0842); color: #ffffff; }
         #play-screen.theme-purple .play-neon-header { border: 3px solid #f59e0b; }
         #play-screen.theme-purple .neon-title { color: #fde68a; }
-        #play-screen.theme-purple .q-card-item { background: rgba(30, 8, 66, 0.78); border: 1px solid #4c1d95; }
-        #play-screen.theme-purple .q-card-item.active-highlight { border: 2px solid #f59e0b; background: rgba(88, 28, 135, 0.72); }
+        #play-screen.theme-purple .q-card-item { background: rgba(30, 8, 66, 0.8); border: 1px solid #4c1d95; }
+        #play-screen.theme-purple .q-card-item.active-highlight { border: 2px solid #f59e0b; background: rgba(88, 28, 135, 0.78); }
         #play-screen.theme-purple .separate-ans-card {
-            background: rgba(20, 83, 45, 0.85);
+            background: rgba(20, 83, 45, 0.88);
             border: 2px solid #4ade80;
             color: #ffffff;
             box-shadow: 0 0 20px rgba(74, 222, 128, 0.35);
@@ -397,7 +355,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 16px 15px 6px 15px;
+            padding: 16px 14px 10px 14px;
             width: 100%;
             z-index: 10;
             flex-shrink: 0;
@@ -427,20 +385,23 @@
             color: #38bdf8;
         }
 
-        /* QUESTIONS VIEWPORT (OVERVIEW & SINGLE MODE) */
+        /* QUESTIONS VIEWPORT */
         .q-viewport {
             flex: 1;
-            padding: 8px 24px 86px 24px;
+            padding: 8px 18px 80px 18px;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
+            align-items: center;
             gap: 10px;
             overflow: hidden;
             z-index: 5;
         }
+        /* SINGLE MODE: TOP-ALIGNED RIGHT BELOW HEADING (NO HUGE GAP) */
         .q-viewport.single-mode {
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
+            padding-top: 22px;
             gap: 18px;
         }
 
@@ -453,9 +414,11 @@
             gap: 6px;
             transition: all 0.3s ease;
             width: 100%;
+            max-width: 98%;
+            flex-shrink: 0;
         }
         .q-viewport.single-mode .q-card-item {
-            padding: 20px 20px;
+            padding: 20px 18px;
             max-width: 96%;
             border-radius: 16px;
         }
@@ -488,7 +451,7 @@
         .q-text-string {
             font-size: 15.5px;
             font-weight: 800;
-            line-height: 1.4;
+            line-height: 1.38;
             letter-spacing: 0.2px;
         }
         .q-viewport.single-mode .q-text-string {
@@ -498,7 +461,7 @@
 
         /* SEPARATE ANSWER WINDOW CARD */
         @keyframes answerWindowPop {
-            0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+            0% { opacity: 0; transform: translateY(14px) scale(0.96); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .separate-ans-card {
@@ -509,6 +472,7 @@
             padding: 16px 20px;
             flex-direction: column;
             gap: 6px;
+            flex-shrink: 0;
             animation: answerWindowPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         .separate-ans-label {
@@ -586,7 +550,8 @@
         .bottom-controls {
             position: absolute;
             bottom: 0; left: 0; width: 100%;
-            padding: 10px 10px;
+            height: 62px;
+            padding: 8px 10px;
             background: rgba(10, 15, 29, 0.98);
             border-top: 1px solid rgba(255, 255, 255, 0.14);
             display: flex;
@@ -626,16 +591,6 @@
 
     <div id="creator-screen">
         <div class="main-app-title">Q&A Studio Ultimate</div>
-
-        <!-- BACKUP / RESTORE SECTION -->
-        <div class="backup-card">
-            <div class="backup-title">💾 DATA BACKUP & RESTORE</div>
-            <div class="btn-row">
-                <button class="btn-backup" onclick="exportBackupData()">💾 Export Backup</button>
-                <button class="btn-restore" onclick="document.getElementById('import-file-input').click()">📤 Import Backup</button>
-                <input type="file" id="import-file-input" accept=".json" style="display:none;" onchange="importBackupData(this)">
-            </div>
-        </div>
 
         <!-- THEME & FONT SELECTOR -->
         <div class="card">
@@ -741,9 +696,9 @@ Ans: कोलकाता"></textarea>
     </div>
 
     <script>
-        const STORAGE_KEY = "QA_STUDIO_ULTIMATE_V7";
+        const STORAGE_KEY = "QA_STUDIO_ULTIMATE_V8";
         let qaList = [];
-        let viewMode = "overview"; // "overview" or "single"
+        let viewMode = "overview";
         let currentIndex = 0;
         let isOverlayFxActive = false;
         let fxSpawnTimer = null;
@@ -783,7 +738,7 @@ Ans: कोलकाता"></textarea>
             bannerTimer = setTimeout(() => banner.classList.remove('show-banner'), 2400);
         }
 
-        // INVISIBLE CHARACTERS & LEADING NUMBERS (LIKE "31.", "31)", "**31.**", "Q31:") HATAANE KE LIYE
+        // CLEAN INVISIBLE CHARS & LEADING NUMBERS
         function stripQuestionNumber(line) {
             if (!line) return "";
             let clean = String(line).replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim();
@@ -792,21 +747,18 @@ Ans: कोलकाता"></textarea>
             return clean;
         }
 
-        // CHECK IF LINE IS AN ANSWER LINE
         function isAnswerLine(line) {
             if (!line) return false;
             const clean = String(line).replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim();
             return /^(?:Ans|Answer|उत्तर|उ\.?)\s*[\:\-–—]/i.test(clean);
         }
 
-        // STRIP "Ans:" / "उत्तर:" PREFIX
         function stripAnswerPrefix(line) {
             if (!line) return "";
             const clean = String(line).replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim();
             return clean.replace(/^(?:Ans|Answer|उत्तर|उ\.?)\s*[\:\-–—]\s*/i, '').trim();
         }
 
-        // PARSE RAW TEXT INTO { title, items }
         function parseFormattedInput(rawText) {
             const lines = rawText.split(/\r?\n/).map(l => l.replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim()).filter(l => l.length > 0);
             if (lines.length === 0) return { title: "", items: [] };
@@ -973,52 +925,6 @@ Ans: कोलकाता"></textarea>
             renderManageList();
         }
 
-        function exportBackupData() {
-            autoSaveToStorage();
-            const data = {
-                title: document.getElementById('cfg-title').value,
-                theme: document.getElementById('cfg-theme').value,
-                font: document.getElementById('cfg-font').value,
-                soundMode: document.getElementById('cfg-sound-mode').value,
-                fxType: document.getElementById('fx-type-select').value,
-                savedQaList: qaList
-            };
-            const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `QA_Backup_${new Date().toISOString().slice(0,10)}.json`;
-            a.click();
-            a.remove();
-        }
-
-        function importBackupData(input) {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    try {
-                        const parsed = JSON.parse(e.target.result);
-                        if (parsed.title !== undefined) document.getElementById('cfg-title').value = parsed.title;
-                        if (parsed.theme) document.getElementById('cfg-theme').value = parsed.theme;
-                        if (parsed.font) document.getElementById('cfg-font').value = parsed.font;
-                        if (parsed.soundMode) document.getElementById('cfg-sound-mode').value = parsed.soundMode;
-                        if (parsed.fxType) document.getElementById('fx-type-select').value = parsed.fxType;
-                        if (Array.isArray(parsed.savedQaList)) {
-                            qaList = parsed.savedQaList.map(item => ({
-                                q: stripQuestionNumber(item.q),
-                                a: stripAnswerPrefix(item.a)
-                            }));
-                        }
-                        autoSaveToStorage();
-                        renderManageList();
-                        alert("✅ बैकअप लोड हो गया!");
-                    } catch(err) {
-                        alert("❌ अमान्य बैकअप फ़ाइल!");
-                    }
-                };
-                reader.readAsText(input.files[0]);
-            }
-        }
-
         function escapeHtml(text) {
             return String(text).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m]));
         }
@@ -1085,7 +991,7 @@ Ans: कोलकाता"></textarea>
             showOverviewMode();
         }
 
-        // OVERVIEW MODE: Shows as many questions as fit cleanly on screen
+        // OVERVIEW MODE: ONLY SHOWS CARDS THAT FIT COMPLETELY WITHOUT CUTTING
         function showOverviewMode() {
             viewMode = "overview";
             const holder = document.getElementById('questions-holder');
@@ -1099,7 +1005,8 @@ Ans: कोलकाता"></textarea>
             document.getElementById('btn-next').style.display = 'none';
             document.getElementById('btn-play-single').style.display = 'flex';
 
-            const holderBottomLimit = holder.getBoundingClientRect().bottom - 12;
+            const controlsTop = document.querySelector('.bottom-controls').getBoundingClientRect().top;
+            const holderBottomLimit = controlsTop - 16;
 
             for (let i = 0; i < qaList.length; i++) {
                 const card = document.createElement('div');
