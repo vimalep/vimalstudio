@@ -235,9 +235,9 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 <div class="c-card"><canvas id="qCanvas" width="1080" height="1350"></canvas></div>
 </div>
 
-<!-- SUBJECT CUTOUT PHOTO PANEL -->
+<!-- SUBJECT CUTOUT PHOTO PANEL (COMPACT REORDERED) -->
 <div class="img-box">
-<div class="sub-t"><span style="font-size:12px;color:#38bdf8">🖼️ Subject Photo (Flip • Exact Position • Blend • Fade):</span><span id="img-st" style="color:#94a3b8">No Image</span></div>
+<div class="sub-t"><span style="font-size:12px;color:#38bdf8">🖼️ Subject Photo (Crop • Flip • Blend • Fade):</span><span id="img-st" style="color:#94a3b8">No Image</span></div>
 <div class="img-btns">
 <button class="ibtn" onclick="document.getElementById('img-in').click()">📁 Upload</button>
 <button class="ibtn" onclick="pasteSubImg()">📋 Paste Img</button>
@@ -246,62 +246,64 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 <input type="file" id="img-in" accept="image/*" style="display:none" onchange="loadSubFile(event)">
 </div>
 
-<div id="img-opts" style="display:none;flex-direction:column;gap:8px">
-<div class="sub">
-<div class="tog" style="border-color:#ec4899;padding:6px 9px" onclick="const c=document.getElementById('chk-flip');c.checked=!c.checked;savePrefs();draw()">
-<span style="color:#f472b6;font-size:12px">↔️ Flip Photo (Left ↔ Right Mirror / पलटें)</span>
-<input type="checkbox" id="chk-flip" style="width:17px;height:17px;accent-color:#ec4899" onclick="event.stopPropagation();savePrefs();draw()">
-</div>
-<div class="tog" style="border-color:#f59e0b;padding:6px 9px" onclick="const c=document.getElementById('chk-mult');c.checked=!c.checked;savePrefs();draw()">
-<span style="color:#fbbf24;font-size:12px">🎨 Paper Blend (Multiply - सफ़ेद रंग कागज़ में घोलें)</span>
-<input type="checkbox" id="chk-mult" style="width:17px;height:17px;accent-color:#f59e0b" onclick="event.stopPropagation();savePrefs();draw()">
-</div>
-<div class="tog" style="border-color:#38bdf8;padding:6px 9px" onclick="const c=document.getElementById('chk-bg');c.checked=!c.checked;processImg()">
-<span style="color:#7dd3fc;font-size:12px">⚡ Fast Color BG Remove (सिंगल कलर काटें)</span>
-<input type="checkbox" id="chk-bg" style="width:17px;height:17px;accent-color:#38bdf8" onclick="event.stopPropagation();processImg()">
-</div>
-<div class="row">
-<div><label>Color Tolerance: <span id="tol-lbl">38</span></label><input type="range" id="cfg-tol" min="10" max="95" value="38" oninput="document.getElementById('tol-lbl').innerText=this.value;processImg()"></div>
-<div style="flex:.85"><label>Layout:</label><select id="cfg-ipos" onchange="savePrefs();draw()"><option value="right">👉 Right Side (दाएं)</option><option value="center">⬇️ Center / Free (बीच/कहीं भी)</option></select></div>
-</div>
-</div>
+<div id="img-opts" style="display:none;flex-direction:column;gap:6px">
+ <!-- 1. CROP BOX JUST BELOW UPLOAD -->
+ <div class="sub" style="padding:6px 8px;gap:4px">
+  <div class="sub-t"><span>✂️ Crop Edges & Position:</span><button class="m-rst" onclick="resetCrop()">↺ Reset</button></div>
+  <div class="row">
+   <div><label style="font-size:10px">Top: <span id="ct-l">0</span>%</label><input type="range" id="ct" min="0" max="45" value="0" oninput="document.getElementById('ct-l').innerText=this.value;processImg()"></div>
+   <div><label style="font-size:10px">Bottom: <span id="cb-l">0</span>%</label><input type="range" id="cb" min="0" max="45" value="0" oninput="document.getElementById('cb-l').innerText=this.value;processImg()"></div>
+  </div>
+  <div class="row">
+   <div><label style="font-size:10px">Left: <span id="cl-l">0</span>%</label><input type="range" id="cl" min="0" max="45" value="0" oninput="document.getElementById('cl-l').innerText=this.value;processImg()"></div>
+   <div><label style="font-size:10px">Right: <span id="cr-l">0</span>%</label><input type="range" id="cr" min="0" max="45" value="0" oninput="document.getElementById('cr-l').innerText=this.value;processImg()"></div>
+  </div>
+  <div class="row">
+   <div><label style="font-size:10px">Zoom: <span id="sc-l">100</span>%</label><input type="range" id="sc" min="40" max="180" value="100" oninput="document.getElementById('sc-l').innerText=this.value;savePrefs();draw()"></div>
+   <div><label style="font-size:10px">Move X: <span id="ox-l">0</span></label><input type="range" id="ox" min="-350" max="350" value="0" oninput="document.getElementById('ox-l').innerText=this.value;savePrefs();draw()"></div>
+   <div><label style="font-size:10px">Move Y: <span id="oy-l">0</span></label><input type="range" id="oy" min="-350" max="350" value="0" oninput="document.getElementById('oy-l').innerText=this.value;savePrefs();draw()"></div>
+  </div>
+ </div>
 
-<div class="sub" style="border-color:#a855f7">
-<div class="sub-t" style="color:#e9d5ff"><span>🎭 Photo Shape & Soft Edge Fade (बॉर्डर रहित फेड):</span></div>
-<div class="row">
-<div>
-<label>Shape (आकार):</label>
-<select id="cfg-shape" onchange="savePrefs();processImg()">
-<option value="rect" selected>⬜ Rectangle (सामान्य)</option>
-<option value="rounded">🔲 Rounded Box (गोल कोने)</option>
-<option value="watercolor">🎨 Watercolor Brush Fade (ऑर्गेनिक)</option>
-<option value="cloud">☁️ Soft Vignette (चारों ओर से फेड)</option>
-<option value="circle">⭕ Circle / Oval (गोल)</option>
-</select>
-</div>
-<div>
-<label>Edge Fade (किनारों का फेड): <span id="fade-lbl">0</span>%</label>
-<input type="range" id="cfg-fade" min="0" max="100" value="0" oninput="document.getElementById('fade-lbl').innerText=this.value;processImg()">
-</div>
-</div>
-</div>
+ <!-- 2. ALL 3 TICK BOXES IN ONE COMPACT LINE -->
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
+  <div class="tog" style="border-color:#ec4899;padding:5px 6px;gap:4px" onclick="const c=document.getElementById('chk-flip');c.checked=!c.checked;savePrefs();draw()">
+   <span style="color:#f472b6;font-size:10.5px;white-space:nowrap">↔️ Flip</span>
+   <input type="checkbox" id="chk-flip" style="width:15px;height:15px;accent-color:#ec4899" onclick="event.stopPropagation();savePrefs();draw()">
+  </div>
+  <div class="tog" style="border-color:#f59e0b;padding:5px 6px;gap:4px" onclick="const c=document.getElementById('chk-mult');c.checked=!c.checked;savePrefs();draw()">
+   <span style="color:#fbbf24;font-size:10.5px;white-space:nowrap">🎨 Blend</span>
+   <input type="checkbox" id="chk-mult" style="width:15px;height:15px;accent-color:#f59e0b" onclick="event.stopPropagation();savePrefs();draw()">
+  </div>
+  <div class="tog" style="border-color:#38bdf8;padding:5px 6px;gap:4px" onclick="const c=document.getElementById('chk-bg');c.checked=!c.checked;processImg()">
+   <span style="color:#7dd3fc;font-size:10.5px;white-space:nowrap">⚡ No BG</span>
+   <input type="checkbox" id="chk-bg" style="width:15px;height:15px;accent-color:#38bdf8" onclick="event.stopPropagation();processImg()">
+  </div>
+ </div>
 
-<div class="sub">
-<div class="sub-t"><span>✂️ Crop Edges & Exact Position (जहाँ सेट करें वहीं रहेगी):</span><button class="m-rst" onclick="resetCrop()">↺ Reset</button></div>
-<div class="row">
-<div><label>Top: <span id="ct-l">0</span>%</label><input type="range" id="ct" min="0" max="45" value="0" oninput="document.getElementById('ct-l').innerText=this.value;processImg()"></div>
-<div><label>Bottom: <span id="cb-l">0</span>%</label><input type="range" id="cb" min="0" max="45" value="0" oninput="document.getElementById('cb-l').innerText=this.value;processImg()"></div>
-</div>
-<div class="row">
-<div><label>Left: <span id="cl-l">0</span>%</label><input type="range" id="cl" min="0" max="45" value="0" oninput="document.getElementById('cl-l').innerText=this.value;processImg()"></div>
-<div><label>Right: <span id="cr-l">0</span>%</label><input type="range" id="cr" min="0" max="45" value="0" oninput="document.getElementById('cr-l').innerText=this.value;processImg()"></div>
-</div>
-<div class="row">
-<div><label>Zoom: <span id="sc-l">100</span>%</label><input type="range" id="sc" min="40" max="180" value="100" oninput="document.getElementById('sc-l').innerText=this.value;savePrefs();draw()"></div>
-<div><label>Move X: <span id="ox-l">0</span></label><input type="range" id="ox" min="-350" max="350" value="0" oninput="document.getElementById('ox-l').innerText=this.value;savePrefs();draw()"></div>
-<div><label>Move Y: <span id="oy-l">0</span></label><input type="range" id="oy" min="-350" max="350" value="0" oninput="document.getElementById('oy-l').innerText=this.value;savePrefs();draw()"></div>
-</div>
-</div>
+ <!-- 3. TOLERANCE, LAYOUT, SHAPE & FADE COMPACT -->
+ <div class="sub" style="padding:6px 8px;gap:5px">
+  <div class="row">
+   <div><label style="font-size:10px">Tolerance: <span id="tol-lbl">38</span></label><input type="range" id="cfg-tol" min="10" max="95" value="38" oninput="document.getElementById('tol-lbl').innerText=this.value;processImg()"></div>
+   <div style="flex:.9"><label style="font-size:10px">Layout:</label><select id="cfg-ipos" style="padding:5px;font-size:11px" onchange="savePrefs();draw()"><option value="right">👉 Right</option><option value="center">⬇️ Center</option></select></div>
+  </div>
+  <div class="row">
+   <div>
+    <label style="font-size:10px">Shape:</label>
+    <select id="cfg-shape" style="padding:5px;font-size:11px" onchange="savePrefs();processImg()">
+     <option value="rect" selected>⬜ Rectangle</option>
+     <option value="rounded">🔲 Rounded</option>
+     <option value="watercolor">🎨 Watercolor</option>
+     <option value="cloud">☁️ Vignette</option>
+     <option value="circle">⭕ Circle</option>
+    </select>
+   </div>
+   <div>
+    <label style="font-size:10px">Edge Fade: <span id="fade-lbl">0</span>%</label>
+    <input type="range" id="cfg-fade" min="0" max="100" value="0" oninput="document.getElementById('fade-lbl').innerText=this.value;processImg()">
+   </div>
+  </div>
+ </div>
 </div>
 </div>
 
@@ -1110,7 +1112,7 @@ function startOptsEntranceAnim(onComplete){
  stopOptsAnim();
  optsAnimProgress = 0;
  const startTime = performance.now();
- const duration = 950; // smooth staggered slide-in for A,B,C,D
+ const duration = 950;
  function step(now){
   optsAnimProgress = Math.min(1, (now - startTime) / duration);
   renderReelFrame();
@@ -1153,12 +1155,10 @@ function handleReelStageTap(){
  if(rMode !== "manual") return;
 
  if(reelStep === 0){
-  // 1st Tap: Full question card glowing yellow sweep highlight
   reelStep = 1;
   reelState = "MANUAL";
   startReadBarAnim();
  }else if(reelStep === 1){
-  // 2nd Tap: Options slide-in with animation, then countdown timer starts automatically
   stopReadBarAnim();
   reelStep = 2;
   reelState = "PLAYING";
@@ -1175,7 +1175,6 @@ function handleReelStageTap(){
    }
   });
  }else if(reelStep === 2){
-  // Skip timer to reveal immediately
   stopOptsAnim();
   optsAnimProgress = 1;
   if(reelTimerInterval){ clearInterval(reelTimerInterval); reelTimerInterval = null; }
@@ -1184,7 +1183,6 @@ function handleReelStageTap(){
   playTickSound(1120, 0.2);
   renderReelFrame();
  }else if(reelStep === 3){
-  // Reset back to question
   reelStep = 0;
   reelState = "IDLE";
   readBarProgress = 0;
@@ -1315,7 +1313,6 @@ function renderReelFrame(){
 
  rCtx.clearRect(0, 0, 1080, 1920);
 
- /* Helper for staggered option entrance (0 -> 1) */
  const getOptAnim = (idx) => {
   if(!isManual || reelStep > 2) return { alpha: 1, dx: 0 };
   const start = idx * 0.18;
@@ -1325,7 +1322,6 @@ function renderReelFrame(){
   return { alpha: ease, dx: (1 - ease) * -120 };
  };
 
- /* Helper for Video-Style Glowing Yellow Question Sweep */
  const drawQuestionSweep = (x, y, w, h, rad) => {
   if(!(isManual && reelStep === 1)) return;
   rCtx.save();
@@ -1358,7 +1354,6 @@ function renderReelFrame(){
   rCtx.fillStyle="#0f172a";rCtx.font="800 13px 'Poppins',sans-serif";rCtx.fillText("PREP", 975, 142);
   rCtx.restore();
 
-  // Measure Question Box for full sweep highlight
   rCtx.textAlign="left";rCtx.textBaseline="top";
   rCtx.font="italic 900 58px 'Georgia',serif";
   let qPre = qData.qPrefix || "Q.";
@@ -1375,7 +1370,6 @@ function renderReelFrame(){
    drawQuestionSweep(qCardX, qCardY, qCardW, qCardH, 20);
   }
 
-  // Draw Question Text ON TOP of Highlight
   rCtx.fillStyle="#111827";rCtx.font="italic 900 58px 'Georgia',serif";
   rCtx.fillText(qPre, 68, 290);
   rCtx.font=`800 ${qs+6}px ${ff}`;
@@ -1506,7 +1500,6 @@ function renderReelFrame(){
  rRect(rCtx, 58, qBoxY + 6, 972, qBoxH, 28, "rgba(15,23,42,0.12)", false);
  rRect(rCtx, 54, qBoxY, 972, qBoxH, 28, "#ffffff", false);
 
- // Glowing Yellow Sweep Highlight inside Question Card (Manual Mode Step 1)
  drawQuestionSweep(54, qBoxY, 972, qBoxH, 28);
 
  rCtx.strokeStyle = (th === "world_capsule") ? "#1e3a8a" : (isManual && reelStep === 1 ? "#f59e0b" : "#cbd5e1");
