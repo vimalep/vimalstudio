@@ -344,12 +344,24 @@
             background: rgba(16, 42, 82, 0.92); 
             box-shadow: 0 0 20px rgba(0, 210, 255, 0.4); 
         }
+        #play-screen.theme-dark .separate-ans-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.18));
+            border: 2px solid #2ed573;
+            color: #d1fae5;
+            box-shadow: 0 0 22px rgba(46, 213, 115, 0.35);
+        }
 
         #play-screen.theme-purple { background: linear-gradient(135deg, #0f0728, #1e0842); color: #ffffff; }
         #play-screen.theme-purple .play-neon-header { border: 3px solid #f59e0b; }
         #play-screen.theme-purple .neon-title { color: #fde68a; }
         #play-screen.theme-purple .q-card-item { background: rgba(30, 8, 66, 0.78); border: 1px solid #4c1d95; }
         #play-screen.theme-purple .q-card-item.active-highlight { border: 2px solid #f59e0b; background: rgba(88, 28, 135, 0.72); }
+        #play-screen.theme-purple .separate-ans-card {
+            background: rgba(20, 83, 45, 0.85);
+            border: 2px solid #4ade80;
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.35);
+        }
 
         #play-screen.theme-light { background: #f1f5f9; color: #0f172a; }
         #play-screen.theme-light .play-neon-header { border: 3px solid #0284c7; background: #ffffff; }
@@ -357,6 +369,12 @@
         #play-screen.theme-light .q-text-string { color: #0f172a; }
         #play-screen.theme-light .q-card-item { background: #ffffff; border: 1px solid #cbd5e1; }
         #play-screen.theme-light .q-card-item.active-highlight { border: 2px solid #0284c7; background: #e0f2fe; }
+        #play-screen.theme-light .separate-ans-card {
+            background: #dcfce7;
+            border: 2.5px solid #16a34a;
+            color: #14532d;
+            box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+        }
 
         #play-screen.theme-yellow { background: #facc15; color: #000000; }
         #play-screen.theme-yellow .play-neon-header { border: 3px solid #92400e; background: #fef08a; box-shadow: 0 0 12px rgba(146, 64, 14, 0.35); }
@@ -366,7 +384,13 @@
         #play-screen.theme-yellow .q-card-item.active-highlight { border: 2.5px solid #b45309 !important; background: #fffbeb !important; box-shadow: 0 0 14px rgba(180, 83, 9, 0.45) !important; }
         #play-screen.theme-yellow .q-badge-num { background: #92400e !important; color: #ffffff !important; }
         #play-screen.theme-yellow .q-text-string { color: #111827 !important; font-weight: 800 !important; }
-        #play-screen.theme-yellow .ans-revealed-box { color: #ffffff !important; background: #991b1b !important; border-left: 5px solid #450a0a !important; }
+        #play-screen.theme-yellow .separate-ans-card {
+            background: #991b1b !important;
+            border: 2.5px solid #450a0a !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 18px rgba(153, 27, 27, 0.4) !important;
+        }
+        #play-screen.theme-yellow .separate-ans-label { color: #fde68a !important; }
 
         /* PERMANENT HEADER */
         .play-header-container {
@@ -417,9 +441,10 @@
         .q-viewport.single-mode {
             justify-content: center;
             align-items: center;
+            gap: 18px;
         }
 
-        /* CARD ITEM */
+        /* QUESTION CARD ITEM */
         .q-card-item {
             border-radius: 12px;
             padding: 10px 14px;
@@ -431,7 +456,6 @@
         }
         .q-viewport.single-mode .q-card-item {
             padding: 20px 20px;
-            gap: 14px;
             max-width: 96%;
             border-radius: 16px;
         }
@@ -472,28 +496,33 @@
             line-height: 1.45;
         }
 
-        /* ANSWER REVEAL */
-        @keyframes answerPopInSlow {
-            0% { opacity: 0; transform: translateY(-8px) scale(0.96); }
+        /* SEPARATE ANSWER WINDOW CARD */
+        @keyframes answerWindowPop {
+            0% { opacity: 0; transform: translateY(16px) scale(0.95); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .ans-revealed-box {
+        .separate-ans-card {
             display: none;
-            margin-left: 38px;
-            font-size: 16px;
-            font-weight: 800;
-            color: #2ed573;
-            background: rgba(46, 213, 115, 0.16);
-            border-left: 4px solid #2ed573;
-            padding: 8px 14px;
-            border-radius: 6px;
-            box-shadow: 0 0 12px rgba(46, 213, 115, 0.25);
-            animation: answerPopInSlow 0.45s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            width: 100%;
+            max-width: 96%;
+            border-radius: 16px;
+            padding: 16px 20px;
+            flex-direction: column;
+            gap: 6px;
+            animation: answerWindowPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        .q-viewport.single-mode .ans-revealed-box {
-            margin-left: 48px;
-            font-size: 21px;
-            padding: 12px 16px;
+        .separate-ans-label {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #4ade80;
+            font-family: 'Poppins', sans-serif;
+        }
+        .separate-ans-text {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.35;
         }
 
         /* FOREGROUND TRANSITION LAYER */
@@ -712,7 +741,7 @@ Ans: कोलकाता"></textarea>
     </div>
 
     <script>
-        const STORAGE_KEY = "QA_STUDIO_ULTIMATE_V6";
+        const STORAGE_KEY = "QA_STUDIO_ULTIMATE_V7";
         let qaList = [];
         let viewMode = "overview"; // "overview" or "single"
         let currentIndex = 0;
@@ -754,30 +783,37 @@ Ans: कोलकाता"></textarea>
             bannerTimer = setTimeout(() => banner.classList.remove('show-banner'), 2400);
         }
 
-        // STRIP LEADING NUMBERS LIKE "31.", "31)", "Q31:", "प्र. 31"
+        // INVISIBLE CHARACTERS & LEADING NUMBERS (LIKE "31.", "31)", "**31.**", "Q31:") HATAANE KE LIYE
         function stripQuestionNumber(line) {
-            return line.replace(/^\s*(?:Q\.?\s*|प्र\.?\s*|प्रश्न\s*)?\d+\s*[\.\)\:\-–]\s*/i, '').trim();
+            if (!line) return "";
+            let clean = String(line).replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim();
+            clean = clean.replace(/^[\*\#\-\•\s]*(?:Q\.?\s*|प्र\.?\s*|प्रश्न\s*)?\d+\s*[\.\)\:\-–—।]+\s*[\*\#\s]*/i, '').trim();
+            clean = clean.replace(/^\d+[\.\)\:\-\s]+\s*/, '').trim();
+            return clean;
         }
 
         // CHECK IF LINE IS AN ANSWER LINE
         function isAnswerLine(line) {
-            return /^(?:Ans|Answer|उत्तर|उ\.?)\s*[\:\-–]/i.test(line.trim());
+            if (!line) return false;
+            const clean = String(line).replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim();
+            return /^(?:Ans|Answer|उत्तर|उ\.?)\s*[\:\-–—]/i.test(clean);
         }
 
         // STRIP "Ans:" / "उत्तर:" PREFIX
         function stripAnswerPrefix(line) {
-            return line.replace(/^(?:Ans|Answer|उत्तर|उ\.?)\s*[\:\-–]\s*/i, '').trim();
+            if (!line) return "";
+            const clean = String(line).replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim();
+            return clean.replace(/^(?:Ans|Answer|उत्तर|उ\.?)\s*[\:\-–—]\s*/i, '').trim();
         }
 
         // PARSE RAW TEXT INTO { title, items }
         function parseFormattedInput(rawText) {
-            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+            const lines = rawText.split(/\r?\n/).map(l => l.replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim()).filter(l => l.length > 0);
             if (lines.length === 0) return { title: "", items: [] };
 
             let title = "";
             let startIdx = 0;
 
-            // First line is Heading/Title if it doesn't look like an answer and either starts with non-number or there's more content
             const firstLine = lines[0];
             if (!isAnswerLine(firstLine) && !/^\d+[\.\)\:]/.test(firstLine) && lines.length > 1) {
                 title = firstLine;
@@ -787,7 +823,7 @@ Ans: कोलकाता"></textarea>
             const items = [];
             for (let i = startIdx; i < lines.length; i++) {
                 const qLine = lines[i];
-                if (isAnswerLine(qLine)) continue; // orphan answer line skipped
+                if (isAnswerLine(qLine)) continue;
 
                 const cleanQ = stripQuestionNumber(qLine);
                 let cleanA = "उत्तर उपलब्ध नहीं है";
@@ -796,10 +832,10 @@ Ans: कोलकाता"></textarea>
                     const nextLine = lines[i + 1];
                     if (isAnswerLine(nextLine)) {
                         cleanA = stripAnswerPrefix(nextLine);
-                        i++; // consume answer line
+                        i++;
                     } else if (!/^\d+[\.\)\:]/.test(nextLine)) {
                         cleanA = nextLine.trim();
-                        i++; // consume plain next line as answer
+                        i++;
                     }
                 }
 
@@ -841,8 +877,8 @@ Ans: कोलकाता"></textarea>
             if (finalTitle) formattedLines.push(finalTitle, "");
 
             parsed.items.forEach((item, idx) => {
-                formattedLines.push(`${idx + 1}. ${item.q}`);
-                formattedLines.push(`Ans: ${item.a}`);
+                formattedLines.push(`${idx + 1}. ${stripQuestionNumber(item.q)}`);
+                formattedLines.push(`Ans: ${stripAnswerPrefix(item.a)}`);
                 formattedLines.push("");
             });
 
@@ -868,7 +904,12 @@ Ans: कोलकाता"></textarea>
                 document.getElementById('cfg-title').value = parsed.title;
             }
 
-            parsed.items.forEach(item => qaList.push(item));
+            parsed.items.forEach(item => {
+                qaList.push({
+                    q: stripQuestionNumber(item.q),
+                    a: stripAnswerPrefix(item.a)
+                });
+            });
             document.getElementById('cfg-raw-data').value = "";
             autoSaveToStorage();
             renderManageList();
@@ -911,7 +952,12 @@ Ans: कोलकाता"></textarea>
                     if (parsed.soundMode) document.getElementById('cfg-sound-mode').value = parsed.soundMode;
                     if (parsed.fxType) document.getElementById('fx-type-select').value = parsed.fxType;
                     if (parsed.fxActive) toggleOverlayEffects(true);
-                    if (Array.isArray(parsed.savedQaList)) qaList = parsed.savedQaList;
+                    if (Array.isArray(parsed.savedQaList)) {
+                        qaList = parsed.savedQaList.map(item => ({
+                            q: stripQuestionNumber(item.q),
+                            a: stripAnswerPrefix(item.a)
+                        }));
+                    }
                 } catch(e) {}
             }
 
@@ -956,7 +1002,12 @@ Ans: कोलकाता"></textarea>
                         if (parsed.font) document.getElementById('cfg-font').value = parsed.font;
                         if (parsed.soundMode) document.getElementById('cfg-sound-mode').value = parsed.soundMode;
                         if (parsed.fxType) document.getElementById('fx-type-select').value = parsed.fxType;
-                        if (Array.isArray(parsed.savedQaList)) qaList = parsed.savedQaList;
+                        if (Array.isArray(parsed.savedQaList)) {
+                            qaList = parsed.savedQaList.map(item => ({
+                                q: stripQuestionNumber(item.q),
+                                a: stripAnswerPrefix(item.a)
+                            }));
+                        }
                         autoSaveToStorage();
                         renderManageList();
                         alert("✅ बैकअप लोड हो गया!");
@@ -982,8 +1033,8 @@ Ans: कोलकाता"></textarea>
             listContainer.innerHTML = qaList.map((item, idx) => `
                 <div class="manage-item-row">
                     <div class="manage-item-text">
-                        <span class="q-prev">${idx + 1}. ${escapeHtml(item.q)}</span><br>
-                        <span class="a-prev">Ans: ${escapeHtml(item.a)}</span>
+                        <span class="q-prev">${idx + 1}. ${escapeHtml(stripQuestionNumber(item.q))}</span><br>
+                        <span class="a-prev">Ans: ${escapeHtml(stripAnswerPrefix(item.a))}</span>
                     </div>
                     <div class="manage-item-actions">
                         <button class="btn-mng btn-mng-edit" onclick="editQuestionItem(${idx})">✏️</button>
@@ -1056,12 +1107,11 @@ Ans: कोलकाता"></textarea>
                 card.innerHTML = `
                     <div class="q-title-row">
                         <div class="q-badge-num">${i + 1}</div>
-                        <div class="q-text-string">${escapeHtml(qaList[i].q)}</div>
+                        <div class="q-text-string">${escapeHtml(stripQuestionNumber(qaList[i].q))}</div>
                     </div>
                 `;
                 holder.appendChild(card);
 
-                // Stop adding cards if screen height is full
                 if (card.getBoundingClientRect().bottom > holderBottomLimit && i > 0) {
                     card.remove();
                     break;
@@ -1069,7 +1119,7 @@ Ans: कोलकाता"></textarea>
             }
         }
 
-        // SINGLE QUESTION MODE
+        // SINGLE QUESTION MODE WITH SEPARATE ANSWER WINDOW
         function startSingleQuestionMode(idx) {
             viewMode = "single";
             currentIndex = idx;
@@ -1092,22 +1142,26 @@ Ans: कोलकाता"></textarea>
             document.getElementById('out-subtitle').innerText = `प्रश्न ${currentIndex + 1} / ${qaList.length}`;
             const holder = document.getElementById('questions-holder');
             holder.innerHTML = `
+                <!-- QUESTION WINDOW -->
                 <div class="q-card-item active-highlight">
                     <div class="q-title-row">
                         <div class="q-badge-num">${currentIndex + 1}</div>
-                        <div class="q-text-string">${escapeHtml(item.q)}</div>
+                        <div class="q-text-string">${escapeHtml(stripQuestionNumber(item.q))}</div>
                     </div>
-                    <div class="ans-revealed-box" id="single-ans-box">
-                        उत्तर: ${escapeHtml(item.a)}
-                    </div>
+                </div>
+
+                <!-- SEPARATE ANSWER WINDOW -->
+                <div class="separate-ans-card" id="single-ans-window">
+                    <div class="separate-ans-label">✅ सही उत्तर</div>
+                    <div class="separate-ans-text">${escapeHtml(stripAnswerPrefix(item.a))}</div>
                 </div>
             `;
         }
 
         function revealCurrentAnswer() {
-            const ansBox = document.getElementById('single-ans-box');
-            if (ansBox) {
-                ansBox.style.display = 'block';
+            const ansWin = document.getElementById('single-ans-window');
+            if (ansWin) {
+                ansWin.style.display = 'flex';
                 maybeAutoSound();
             }
         }
