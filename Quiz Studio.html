@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Viral Quiz Studio Pro - Quiz Time Theme & Borderless Options</title>
+<title>Viral Quiz Studio Pro - Quiz Time Theme & Manual Reel Mode</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@600;700&family=Kalam:wght@700&family=Poppins:wght@700;800;900&family=Rozha+One&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,13 +49,14 @@ canvas{width:100%;height:auto;display:block}
 .hi{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:9px;display:flex;flex-direction:column;gap:5px}
 .cbtn{padding:4px 8px;font-size:11px;font-weight:700;border:none;border-radius:5px;cursor:pointer;color:#fff}
 
-/* FULL-SCREEN 9:16 VERTICAL VIDEO PLAYER OVERLAY (STRICT 9:16 STAGE ABOVE BOTTOM BAR) */
+/* FULL-SCREEN 9:16 VERTICAL VIDEO PLAYER OVERLAY */
 #reel-overlay{
  display:none;position:fixed;inset:0;background:#000;z-index:9999;
  flex-direction:column;align-items:center;justify-content:space-between;
 }
 .reel-stage-wrap{
  flex:1;width:100%;height:calc(100dvh - 54px);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;background:#000;
+ cursor:pointer;
 }
 #reelCanvas{
  aspect-ratio:9/16;
@@ -102,10 +103,17 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 </div>
 </div>
 
-<!-- 9:16 VIDEO PLAYER, VOICE SPEED & HUMAN VOICE CONTROLS -->
+<!-- 9:16 VIDEO PLAYER, MANUAL/AUTO VOICE & SPEED CONTROLS -->
 <div class="sub" style="border-color:#f43f5e">
-<div class="sub-t" style="color:#fda4af"><span>🎬 9:16 Reel Video & Voice Speed Settings:</span></div>
+<div class="sub-t" style="color:#fda4af"><span>🎬 9:16 Reel Video & Voice Settings:</span></div>
 <div class="row">
+<div>
+<label>🎙️ Recording Mode:</label>
+<select id="cfg-rmode" onchange="savePrefs()">
+<option value="manual" selected>👆 Manual Voice (Tap Control)</option>
+<option value="auto">🤖 Auto Voice (AI TTS)</option>
+</select>
+</div>
 <div>
 <label>⏱️ Countdown Timer:</label>
 <select id="cfg-timer" onchange="savePrefs()">
@@ -116,6 +124,8 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 <option value="0">No Timer (Direct)</option>
 </select>
 </div>
+</div>
+<div class="row">
 <div>
 <label>🎯 Ending Mode:</label>
 <select id="cfg-vmode" onchange="savePrefs()">
@@ -124,7 +134,7 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 </select>
 </div>
 <div>
-<label>🎙️ Voice Tone:</label>
+<label>🎙️ AI Voice Tone:</label>
 <select id="cfg-vtone" onchange="savePrefs()">
 <option value="warm" selected>🧑 Warm Teacher</option>
 <option value="soft">👩 Soft Tone</option>
@@ -134,7 +144,7 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 </div>
 <div class="row">
 <div>
-<label>⚡ बोलने की स्पीड (Voice Speed): <span id="vspd-lbl">0.95</span>x</label>
+<label>⚡ AI बोलने की स्पीड: <span id="vspd-lbl">0.95</span>x</label>
 <input type="range" id="cfg-vspeed" min="0.70" max="1.30" step="0.05" value="0.95" oninput="document.getElementById('vspd-lbl').innerText=parseFloat(this.value).toFixed(2);savePrefs();">
 </div>
 </div>
@@ -213,10 +223,10 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 <input type="checkbox" id="chk-ans" class="chk" onclick="event.stopPropagation();ansMode=this.checked;savePrefs();draw()">
 </div>
 
+<!-- SHIFTED DIRECT SHARE & DOWNLOAD HD HERE -->
 <div class="g2">
-<button class="btn btn-s" onclick="exportJson()">📤 Export JSON</button>
-<button class="btn btn-s" onclick="document.getElementById('imp-f').click()">📥 Import JSON</button>
-<input type="file" id="imp-f" accept=".json" style="display:none" onchange="importJson(event)">
+<button class="btn btn-b" onclick="shareImg()">📲 Direct Share Single</button>
+<button class="btn btn-g" onclick="dlImg()">📥 Download HD Single</button>
 </div>
 </div>
 
@@ -227,7 +237,7 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 
 <!-- SUBJECT CUTOUT PHOTO PANEL -->
 <div class="img-box">
-<div class="sub-t"><span style="font-size:12px;color:#38bdf8">🖼️ Subject Photo (Exact Position • Paper Blend • Fade):</span><span id="img-st" style="color:#94a3b8">No Image</span></div>
+<div class="sub-t"><span style="font-size:12px;color:#38bdf8">🖼️ Subject Photo (Flip • Exact Position • Blend • Fade):</span><span id="img-st" style="color:#94a3b8">No Image</span></div>
 <div class="img-btns">
 <button class="ibtn" onclick="document.getElementById('img-in').click()">📁 Upload</button>
 <button class="ibtn" onclick="pasteSubImg()">📋 Paste Img</button>
@@ -238,6 +248,10 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 
 <div id="img-opts" style="display:none;flex-direction:column;gap:8px">
 <div class="sub">
+<div class="tog" style="border-color:#ec4899;padding:6px 9px" onclick="const c=document.getElementById('chk-flip');c.checked=!c.checked;savePrefs();draw()">
+<span style="color:#f472b6;font-size:12px">↔️ Flip Photo (Left ↔ Right Mirror / पलटें)</span>
+<input type="checkbox" id="chk-flip" style="width:17px;height:17px;accent-color:#ec4899" onclick="event.stopPropagation();savePrefs();draw()">
+</div>
 <div class="tog" style="border-color:#f59e0b;padding:6px 9px" onclick="const c=document.getElementById('chk-mult');c.checked=!c.checked;savePrefs();draw()">
 <span style="color:#fbbf24;font-size:12px">🎨 Paper Blend (Multiply - सफ़ेद रंग कागज़ में घोलें)</span>
 <input type="checkbox" id="chk-mult" style="width:17px;height:17px;accent-color:#f59e0b" onclick="event.stopPropagation();savePrefs();draw()">
@@ -291,17 +305,13 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 </div>
 </div>
 
-<!-- SHARE & DOWNLOAD -->
-<div class="g2">
-<button class="btn btn-b" onclick="shareImg()">📲 Direct Share Single</button>
-<button class="btn btn-g" onclick="dlImg()">📥 Download HD Single</button>
-<button class="btn btn-s" style="grid-column:span 2" onclick="openHist()">📚 प्रश्न बैंक प्रबंधन (Add, Edit, Delete) [<span id="h-cnt">0</span>]</button>
-</div>
+<!-- QUESTION BANK BUTTON -->
+<button class="btn btn-s" style="width:100%" onclick="openHist()">📚 प्रश्न बैंक प्रबंधन (Add, Edit, Delete) [<span id="h-cnt">0</span>]</button>
 </div>
 
-<!-- FULL-SCREEN 9:16 VERTICAL VIDEO PLAYER (STRICT 9:16 ABOVE BOTTOM BUTTONS) -->
+<!-- FULL-SCREEN 9:16 VERTICAL VIDEO PLAYER -->
 <div id="reel-overlay">
- <div class="reel-stage-wrap">
+ <div class="reel-stage-wrap" onclick="handleReelStageTap()">
   <canvas id="reelCanvas" width="1080" height="1920"></canvas>
  </div>
  <div class="reel-bar">
@@ -334,6 +344,7 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 <div class="row"><div><label>Option A:</label><input type="text" id="eq-a"></div><div><label>Option B:</label><input type="text" id="eq-b"></div></div>
 <div class="row"><div><label>Option C:</label><input type="text" id="eq-c"></div><div><label>Option D:</label><input type="text" id="eq-d"></div></div>
 <div><label>Correct Answer:</label><select id="eq-ans"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+<div><label>Hook Line:</label><input type="text" id="eq-hk"></div>
 <div><label>Explanation:</label><textarea id="eq-exp" style="min-height:60px"></textarea></div>
 <button class="btn" onclick="saveEdit()">💾 सुरक्षित करें</button>
 </div>
@@ -343,7 +354,7 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 <script>
 const cvs=document.getElementById('qCanvas'),ctx=cvs.getContext('2d');
 const rCvs=document.getElementById('reelCanvas'),rCtx=rCvs.getContext('2d');
-const P_KEY="QUIZ_PRO_PREFS_V25",H_KEY="QUIZ_PRO_HIST_V25";
+const P_KEY="QUIZ_PRO_PREFS_V26",H_KEY="QUIZ_PRO_HIST_V26";
 let ansMode=false,optBoxMode=false,rawSub=null,procSub=null,bgImg=null,patCache={},wordSeed=0;
 let qData={
  id:"def_1",title:"Quiz Time",qPrefix:"Q.",
@@ -381,7 +392,6 @@ function getCap(){
 function onThemeChange(){
  const th = document.getElementById('cfg-theme').value;
  document.getElementById('paper-col-box').style.display = th === "paper_classic" ? "flex" : "none";
- // Automatically switch off option boxes for clean look when 'quiz_time_grid' is selected, or keep user's choice
  if(th === "quiz_time_grid"){
   optBoxMode = false;
   document.getElementById('chk-obox').checked = false;
@@ -531,10 +541,12 @@ function clearSubImg(){rawSub=null;procSub=null;document.getElementById('img-st'
 async function pasteAndRun(){
  try{let t=await navigator.clipboard.readText();if(t&&t.trim()){document.getElementById('raw-box').value=t;parseRawText();}else alert("क्लिपबोर्ड खाली है!");}catch(e){alert("कृपया बॉक्स में पेस्ट करके Generate दबाएं।");}
 }
+
+/* IMPROVED PARSER: CAPTURES ANY HINDI OR ENGLISH HOOK LINE RIGHT AFTER OPTION D */
 function parseRawText(){
  let raw=document.getElementById('raw-box').value,lines=raw.split(/\r?\n/).map(cln).filter(Boolean);
  if(lines.length<4)return alert("पूरा फ़ॉर्मेट पेस्ट करें!");
- let tit="",pre="Q.",qt="",qen="",opts={A:"",B:"",C:"",D:""},hk="👇 अपना जवाब कमेंट में लिखें!",soc="❤️ Like | ➕ Follow | 🔔 अगला सवाल",cap=[],ans="A",exp=[],st="TIT";
+ let tit="",pre="Q.",qt="",qen="",opts={A:"",B:"",C:"",D:""},hk="",soc="❤️ Like | ➕ Follow | 🔔 अगला सवाल",cap=[],ans="A",exp=[],st="TIT";
  for(let l of lines){
   if(/^(?:Answer|Ans|उत्तर|सही\s*उत्तर)\s*[:\-]/i.test(l)){st="ANS";let m=l.match(/[:\-]\s*([A-Da-d])/i);if(m)ans=m[1].toUpperCase();continue;}
   if(/^(?:Explanation|व्याख्या)\s*[:\-]/i.test(l)){st="EXP";let e=l.replace(/^(?:Explanation|व्याख्या)\s*[:\-]\s*/i,'').trim();if(e)exp.push(e);continue;}
@@ -543,10 +555,22 @@ function parseRawText(){
   if(st==="Q"){let m=l.match(/^(Q\.?\s*\d*[\.\:\-\)]*|\d+[\.\:\-\)]*)\s*(.*)/i);if(m&&m[1].trim()){pre=m[1].trim();qt=m[2].trim();}else qt=l;st="O_EN";continue;}
   if(st==="O_EN"){let m=l.match(/^([A-Da-d])[\)\.\-]\s*(.*)/);if(m){opts[m[1].toUpperCase()]=moveEmoji(m[2]);st="OPT";}else{qen=l.replace(/^[\-\–\•]\s*/,'').trim();st="OPT";}continue;}
   if(st==="OPT"){let m=l.match(/^([A-Da-d])[\)\.\-]\s*(.*)/);if(m){opts[m[1].toUpperCase()]=moveEmoji(m[2]);if(opts.A&&opts.B&&opts.C&&opts.D)st="FTR";continue;}}
-  if(st==="FTR"){if(l.includes("👇")||l.includes("Comment")||l.includes("कमेंट")){hk=l;continue;}if(l.includes("Like")||l.includes("Follow")){soc=l;continue;}cap.push(l);continue;}
+  if(st==="FTR"){
+   if(/(?:Like|Follow|Share|Subscribe|लाइक|फॉलो|सब्सक्राइब)/i.test(l) && l.includes("|")){
+    soc=l;
+    continue;
+   }
+   if(!hk && !l.startsWith("#")){
+    hk=l;
+    continue;
+   }
+   cap.push(l);
+   continue;
+  }
   if(st==="CAP"){cap.push(l);continue;}
   if(st==="EXP"){exp.push(l);continue;}
  }
+ if(!hk) hk = "👇 अपना जवाब कमेंट में लिखें!";
  qData={id:"q_"+Date.now(),title:tit||"Quiz Time",qPrefix:pre,questionText:qt,questionEn:qen,options:opts,hook:hk,social:soc,correctOption:ans,caption:cap.join("\n"),explanation:exp.join(" ")};
  addHist({...qData,rawText:raw});savePrefs();draw();
  navigator.clipboard.writeText(getCap()).catch(()=>{});
@@ -557,7 +581,7 @@ function toggleAns(){let c=document.getElementById('chk-ans');c.checked=!c.check
 function toggleOptBox(){let c=document.getElementById('chk-obox');c.checked=!c.checked;optBoxMode=c.checked;savePrefs();draw();}
 
 function savePrefs(){
- try{localStorage.setItem(P_KEY,JSON.stringify({font:document.getElementById('cfg-font').value,theme:document.getElementById('cfg-theme').value,pcol:document.getElementById('cfg-paper-col').value,qs:document.getElementById('cfg-qs').value,os:document.getElementById('cfg-os').value,ctay:document.getElementById('cfg-cta-y').value,ipos:document.getElementById('cfg-ipos').value,shp:document.getElementById('cfg-shape').value,fd:document.getElementById('cfg-fade').value,mlt:document.getElementById('chk-mult').checked,tmr:document.getElementById('cfg-timer').value,vmd:document.getElementById('cfg-vmode').value,vtn:document.getElementById('cfg-vtone').value,vspd:document.getElementById('cfg-vspeed').value,ans:ansMode,obox:optBoxMode,raw:document.getElementById('raw-box').value,q:qData}));}catch(e){}
+ try{localStorage.setItem(P_KEY,JSON.stringify({font:document.getElementById('cfg-font').value,theme:document.getElementById('cfg-theme').value,pcol:document.getElementById('cfg-paper-col').value,qs:document.getElementById('cfg-qs').value,os:document.getElementById('cfg-os').value,ctay:document.getElementById('cfg-cta-y').value,ipos:document.getElementById('cfg-ipos').value,shp:document.getElementById('cfg-shape').value,fd:document.getElementById('cfg-fade').value,mlt:document.getElementById('chk-mult').checked,flp:document.getElementById('chk-flip').checked,rmd:document.getElementById('cfg-rmode').value,tmr:document.getElementById('cfg-timer').value,vmd:document.getElementById('cfg-vmode').value,vtn:document.getElementById('cfg-vtone').value,vspd:document.getElementById('cfg-vspeed').value,ans:ansMode,obox:optBoxMode,raw:document.getElementById('raw-box').value,q:qData}));}catch(e){}
 }
 function loadPrefs(){
  try{
@@ -569,6 +593,8 @@ function loadPrefs(){
   if(p.shp)document.getElementById('cfg-shape').value=p.shp;
   if(p.fd!==undefined){document.getElementById('cfg-fade').value=p.fd;document.getElementById('fade-lbl').innerText=p.fd;}
   if(p.mlt!==undefined)document.getElementById('chk-mult').checked=p.mlt;
+  if(p.flp!==undefined)document.getElementById('chk-flip').checked=p.flp;
+  if(p.rmd)document.getElementById('cfg-rmode').value=p.rmd;
   if(p.tmr!==undefined)document.getElementById('cfg-timer').value=p.tmr;
   if(p.vmd)document.getElementById('cfg-vmode').value=p.vmd;
   if(p.vtn)document.getElementById('cfg-vtone').value=p.vtn;
@@ -611,24 +637,18 @@ function openEdit(id){
  document.getElementById('eq-c').value=it?.options?.C||"";
  document.getElementById('eq-d').value=it?.options?.D||"";
  document.getElementById('eq-ans').value=it?it.correctOption:"A";
+ document.getElementById('eq-hk').value=it?(it.hook||""):"";
  document.getElementById('eq-exp').value=it?(it.explanation||""):"";
  document.getElementById('e-mod').style.display='flex';
 }
 function saveEdit(){
  let id=document.getElementById('eq-id').value,qt=cln(document.getElementById('eq-txt').value),oa=cln(document.getElementById('eq-a').value),ob=cln(document.getElementById('eq-b').value);
  if(!qt||!oa||!ob)return alert("प्रश्न और विकल्प भरें!");
- let obj={qPrefix:cln(document.getElementById('eq-pre').value)||"Q.",questionText:qt,questionEn:cln(document.getElementById('eq-en').value),options:{A:oa,B:ob,C:cln(document.getElementById('eq-c').value),D:cln(document.getElementById('eq-d').value)},correctOption:document.getElementById('eq-ans').value,explanation:cln(document.getElementById('eq-exp').value)};
+ let obj={qPrefix:cln(document.getElementById('eq-pre').value)||"Q.",questionText:qt,questionEn:cln(document.getElementById('eq-en').value),options:{A:oa,B:ob,C:cln(document.getElementById('eq-c').value),D:cln(document.getElementById('eq-d').value)},correctOption:document.getElementById('eq-ans').value,hook:cln(document.getElementById('eq-hk').value)||"👇 अपना जवाब कमेंट में लिखें!",explanation:cln(document.getElementById('eq-exp').value)};
  let l=getHist();
  if(id)l=l.map(x=>x.id===id?{...x,...obj}:x);
- else l.unshift({id:"q_"+Date.now(),title:"Quiz Time",hook:"👇 अपना जवाब कमेंट में लिखें!",social:"❤️ Like | ➕ Follow | 🔔 अगला सवाल",caption:qt+"\n#ExamPreparation #GKQuiz",...obj});
+ else l.unshift({id:"q_"+Date.now(),title:"Quiz Time",social:"❤️ Like | ➕ Follow | 🔔 अगला सवाल",caption:qt+"\n#ExamPreparation #GKQuiz",...obj});
  setHist(l);document.getElementById('e-mod').style.display='none';openHist();
-}
-function exportJson(){
- let a=document.createElement('a');a.href="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify({prefs:localStorage.getItem(P_KEY),history:localStorage.getItem(H_KEY)}));a.download=`QuizBackup_${new Date().toISOString().slice(0,10)}.json`;a.click();
-}
-function importJson(e){
- let f=e.target.files[0];if(!f)return;let r=new FileReader();
- r.onload=ev=>{try{let p=JSON.parse(ev.target.result);if(p.prefs)localStorage.setItem(P_KEY,p.prefs);if(p.history)localStorage.setItem(H_KEY,p.history);loadPrefs();draw();document.getElementById('h-cnt').innerText=getHist().length;alert("✅ रिस्टोर हो गया!");}catch(err){alert("अमान्य फ़ाइल!");}};r.readAsText(f);
 }
 
 /* CANVAS HELPERS */
@@ -636,7 +656,6 @@ function rRect(c,x,y,w,h,r,fill,stk){
  c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();
  if(fill){c.fillStyle=fill;c.fill();}if(stk)c.stroke();
 }
-function trunc(c,t,mw){if(c.measureText(t).width<=mw)return t;while(c.measureText(t+"...").width>mw&&t.length>0)t=t.slice(0,-1);return t+"...";}
 function wrapL(c,t,x,y,mw,lh,cen=false){
  c.textBaseline="top";c.textAlign=cen?"center":"left";let ws=(t||"").split(' '),ln="",cy=y;
  for(let i=0;i<ws.length;i++){let tl=ln+ws[i]+" ";if(c.measureText(tl).width>mw&&i>0){c.fillText(ln.trim(),x,cy);ln=ws[i]+" ";cy+=lh;}else ln=tl;}
@@ -658,43 +677,20 @@ function drawBgPhoto(c,x,y,w,h,r){
  if(tn>0){c.fillStyle=`rgba(255,255,255,${tn})`;c.fillRect(x,y,w,h);}c.restore();return true;
 }
 
-/* BACKGROUND GENERATOR FOR 'QUIZ TIME (CLEAN GRID)' THEME */
 function drawQuizTimeBg(c, w, h){
  let g = c.createLinearGradient(0, 0, 0, h);
- g.addColorStop(0, "#eef7fb");
- g.addColorStop(0.5, "#dff1f9");
- g.addColorStop(1, "#d2ecf7");
- c.fillStyle = g;
- c.fillRect(0, 0, w, h);
-
- // Top & bottom subtle tilted grid blocks
- c.save();
- c.fillStyle = "rgba(255, 255, 255, 0.55)";
- // Top tilted grid
- c.save();
- c.translate(w/2, 80);
- c.transform(1, 0, -0.45, 0.45, 0, 0);
- for(let gx = -900; gx <= 900; gx += 120){
-  for(let gy = -220; gy <= 260; gy += 95){
-   rRect(c, gx, gy, 95, 70, 8, "rgba(255,255,255,0.6)", false);
-  }
- }
+ g.addColorStop(0, "#eef7fb");g.addColorStop(0.5, "#dff1f9");g.addColorStop(1, "#d2ecf7");
+ c.fillStyle = g;c.fillRect(0, 0, w, h);
+ c.save();c.fillStyle = "rgba(255, 255, 255, 0.55)";
+ c.save();c.translate(w/2, 80);c.transform(1, 0, -0.45, 0.45, 0, 0);
+ for(let gx = -900; gx <= 900; gx += 120){for(let gy = -220; gy <= 260; gy += 95){rRect(c, gx, gy, 95, 70, 8, "rgba(255,255,255,0.6)", false);}}
  c.restore();
-
- // Bottom tilted grid
- c.save();
- c.translate(w/2, h - 110);
- c.transform(1, 0, 0.45, 0.45, 0, 0);
- for(let gx = -900; gx <= 900; gx += 120){
-  for(let gy = -260; gy <= 240; gy += 95){
-   rRect(c, gx, gy, 95, 70, 8, "rgba(255,255,255,0.6)", false);
-  }
- }
- c.restore();
- c.restore();
+ c.save();c.translate(w/2, h - 110);c.transform(1, 0, 0.45, 0.45, 0, 0);
+ for(let gx = -900; gx <= 900; gx += 120){for(let gy = -260; gy <= 240; gy += 95){rRect(c, gx, gy, 95, 70, 8, "rgba(255,255,255,0.6)", false);}}
+ c.restore();c.restore();
 }
 
-/* EXACT POSITION SUBJECT IMAGE RENDERER (WITH OPTIONAL CLEAN FRAME FOR QUIZ TIME THEME) */
+/* SUBJECT IMAGE RENDERER WITH LEFT-TO-RIGHT FLIP SUPPORT */
 function drawSubImg(c,bx,by,bw,bh,framed=false){
  if(!procSub)return;
  let sc=(parseInt(document.getElementById('sc').value)||100)/100;
@@ -702,6 +698,7 @@ function drawSubImg(c,bx,by,bw,bh,framed=false){
  let oy=parseInt(document.getElementById('oy').value)||0;
  let rm=document.getElementById('chk-bg').checked;
  let mult=document.getElementById('chk-mult').checked;
+ let flip=document.getElementById('chk-flip').checked;
 
  c.save();
  let ir=procSub.width/procSub.height,br=bw/bh,dw,dh;
@@ -709,13 +706,17 @@ function drawSubImg(c,bx,by,bw,bh,framed=false){
  let dx=bx+(bw-dw)/2+ox;
  let dy=by+(bh-dh)/2+oy;
 
+ if(flip){
+  c.translate(dx + dw/2, dy + dh/2);
+  c.scale(-1, 1);
+  dx = -dw/2;
+  dy = -dh/2;
+ }
+
  if(framed && !rm && !mult){
-  c.fillStyle="#ffffff";
-  c.fillRect(dx-6, dy-6, dw+12, dh+12);
+  c.fillStyle="#ffffff";c.fillRect(dx-6, dy-6, dw+12, dh+12);
   c.drawImage(procSub,dx,dy,dw,dh);
-  c.strokeStyle="#475569";
-  c.lineWidth=4;
-  c.strokeRect(dx-6, dy-6, dw+12, dh+12);
+  c.strokeStyle="#475569";c.lineWidth=4;c.strokeRect(dx-6, dy-6, dw+12, dh+12);
  }else{
   if(mult) c.globalCompositeOperation="multiply";
   if(rm && !mult){c.shadowColor="rgba(0,0,0,.22)";c.shadowBlur=12;c.shadowOffsetX=2;c.shadowOffsetY=5;}
@@ -743,10 +744,7 @@ function drawCenteredColorQ(c,pre,txt,centerX,y,mw,fs,ff,defCol,pal,preCol){
  c.textBaseline="top";c.textAlign="left";
  let sw=new Set(["के","की","का","को","में","से","पर","और","या","है","हैं","था","थे","थी","हूँ","हो","जाता","जाती","कहा","लिए","द्वारा","तथा","एवं","इस","उस","एक"]);
  let tokens=[];
- if(pre){
-  c.font=`900 ${fs+4}px 'Poppins',sans-serif`;
-  tokens.push({t:pre+" ",col:preCol,font:`900 ${fs+4}px 'Poppins',sans-serif`,w:c.measureText(pre+" ").width});
- }
+ if(pre){c.font=`900 ${fs+4}px 'Poppins',sans-serif`;tokens.push({t:pre+" ",col:preCol,font:`900 ${fs+4}px 'Poppins',sans-serif`,w:c.measureText(pre+" ").width});}
  c.font=`900 ${fs}px ${ff}`;
  let ws=(txt||"").split(' '),inq=false,qc=pal[0],ci=wordSeed;
  ws.forEach((w,i)=>{
@@ -758,37 +756,28 @@ function drawCenteredColorQ(c,pre,txt,centerX,y,mw,fs,ff,defCol,pal,preCol){
   tokens.push({t:w+" ",col:col,font:`900 ${fs}px ${ff}`,w:c.measureText(w+" ").width});
  });
  let lines=[],curLine=[],curW=0;
- tokens.forEach(tk=>{
-  if(curW+tk.w>mw && curLine.length>0){lines.push({items:curLine,width:curW});curLine=[tk];curW=tk.w;}
-  else{curLine.push(tk);curW+=tk.w;}
- });
+ tokens.forEach(tk=>{if(curW+tk.w>mw && curLine.length>0){lines.push({items:curLine,width:curW});curLine=[tk];curW=tk.w;}else{curLine.push(tk);curW+=tk.w;}});
  if(curLine.length>0) lines.push({items:curLine,width:curW});
  let cy=y,lh=Math.round(fs*1.38);
- lines.forEach(ln=>{
-  let sx=centerX - (ln.width/2);
-  ln.items.forEach(tk=>{c.font=tk.font;c.fillStyle=tk.col;c.fillText(tk.t,sx,cy);sx+=tk.w;});
-  cy+=lh;
- });
+ lines.forEach(ln=>{let sx=centerX - (ln.width/2);ln.items.forEach(tk=>{c.font=tk.font;c.fillStyle=tk.col;c.fillText(tk.t,sx,cy);sx+=tk.w;});cy+=lh;});
  return cy;
 }
 
-/* ==================== 4:5 IMAGE CARD DRAW ENGINE ==================== */
+/* ==================== 4:5 IMAGE CARD DRAW ENGINE (NO "..." TRUNCATION) ==================== */
 function draw(){
  const th=document.getElementById('cfg-theme').value,ff=document.getElementById('cfg-font').value,qs=parseInt(document.getElementById('cfg-qs').value)||44,bos=parseInt(document.getElementById('cfg-os').value)||36,ctaOffY=parseInt(document.getElementById('cfg-cta-y').value)||0,ipos=document.getElementById('cfg-ipos').value,hasI=Boolean(procSub),pal=["#dc2626","#1d4ed8","#047857","#7e22ce","#be123c","#b45309"];
  ctx.clearRect(0,0,1080,1350);
 
- /* THEME 0: QUIZ TIME (CLEAN GRID - EXACT REFERENCE STYLE) */
+ /* THEME 0: QUIZ TIME (CLEAN GRID) */
  if(th==="quiz_time_grid"){
   if(!drawBgPhoto(ctx,0,0,1080,1350,0)) drawQuizTimeBg(ctx,1080,1350);
 
-  // Top Header "Quiz Time" + Thin Dark Underline
   ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#1e242b";ctx.font="900 66px 'Poppins',sans-serif";
   let titTxt = qData.title || "Quiz Time";
   ctx.fillText(titTxt, 540, 108);
   let tw = Math.max(360, ctx.measureText(titTxt).width + 40);
   ctx.strokeStyle="#1e242b";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(540 - tw/2, 152);ctx.lineTo(540 + tw/2, 152);ctx.stroke();
 
-  // Top-right subtle badge
   ctx.save();
   ctx.beginPath();ctx.arc(980, 92, 42, 0, Math.PI*2);ctx.fillStyle="#e2e8f0";ctx.fill();
   ctx.strokeStyle="#64748b";ctx.lineWidth=2.5;ctx.stroke();
@@ -796,7 +785,6 @@ function draw(){
   ctx.fillStyle="#0f172a";ctx.font="800 13px 'Poppins',sans-serif";ctx.fillText("PREP", 980, 104);
   ctx.restore();
 
-  // Question with cursive/bold Q. prefix
   ctx.textAlign="left";ctx.textBaseline="top";
   ctx.fillStyle="#111827";ctx.font="italic 900 54px 'Georgia',serif";
   let qPre = qData.qPrefix || "Q.";
@@ -809,16 +797,13 @@ function draw(){
    qe = wrapL(ctx, qData.questionEn, 68 + preW, qe + 6, 940 - preW, 36, false);
   }
 
-  // Options on Left + Framed Image on Right
   let oy = qe + 55, ox = 72, ow = (hasI && ipos === "right") ? 410 : 920, oh = 82, og = 104, os = bos + 2;
   if(hasI){
-   if(ipos === "right"){
-    drawSubImg(ctx, 470, oy - 10, 550, 440, true);
-   }else{
-    drawSubImg(ctx, 240, oy + 60, 600, 360, true);
-   }
+   if(ipos === "right") drawSubImg(ctx, 470, oy - 10, 550, 440, true);
+   else drawSubImg(ctx, 240, oy + 60, 600, 360, true);
   }
 
+  // Options drawn AFTER image so full text stays cleanly on top with NO "..."
   ["A","B","C","D"].forEach((k,i)=>{
    let cy = oy + i*og, ic = qData.correctOption === k;
    if(optBoxMode){
@@ -842,10 +827,9 @@ function draw(){
    ctx.textAlign = "left";
    ctx.fillStyle = (ansMode&&ic) ? "#14532d" : "#111827";
    ctx.font = `800 ${os}px ${ff}`;
-   ctx.fillText(trunc(ctx, qData.options[k]||"", ow - 95), ox + 86, mid + 2);
+   ctx.fillText(qData.options[k]||"", ox + 86, mid + 2);
   });
 
-  // Bottom Big '?' + Watermark (or Explanation in Answer Mode)
   let fy = oy + 4*og + 20 + ctaOffY;
   if(ansMode){
    rRect(ctx, 72, fy, 936, 175, 18, "rgba(255,255,255,0.92)", false);
@@ -861,7 +845,6 @@ function draw(){
    ctx.fillText("?", 195, Math.min(1195, fy + 75));
   }
 
-  // Subtle Bottom-Right Watermark
   ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
   ctx.fillStyle = "rgba(100, 116, 139, 0.55)";
   ctx.font = "italic 800 40px 'Georgia',serif";
@@ -891,7 +874,7 @@ function draw(){
    }
    let cx=ox+54,mid=cy+oh/2;ctx.beginPath();ctx.arc(cx,mid,26,0,Math.PI*2);ctx.fillStyle=(ansMode&&ic)?"#16a34a":"#27303f";ctx.fill();
    ctx.fillStyle="#fff";ctx.font="800 26px 'Poppins',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((ansMode&&ic)?"✔":k,cx,mid+1);
-   ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#14532d":"#111827";ctx.font=`700 ${os}px ${ff}`;ctx.fillText(trunc(ctx,qData.options[k]||"",ow-125),ox+106,mid+2);
+   ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#14532d":"#111827";ctx.font=`700 ${os}px ${ff}`;ctx.fillText(qData.options[k]||"",ox+106,mid+2);
   });
   let fy=oy+3*og+oh+34+ctaOffY;
   if(ansMode){
@@ -933,7 +916,7 @@ function draw(){
    }
    let cr=(oh-22)/2,cx=ox+14+cr,mid=cy+oh/2;ctx.beginPath();ctx.arc(cx,mid,cr,0,Math.PI*2);ctx.fillStyle=(ansMode&&ic)?"#facc15":s.c;ctx.fill();
    ctx.fillStyle=(ansMode&&ic)?"#0f172a":"#fff";ctx.font="900 30px 'Poppins',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((ansMode&&ic)?"✔":s.k,cx,mid+1);
-   ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#fff":"#0f172a";ctx.font=`800 ${os}px ${ff}`;ctx.fillText(trunc(ctx,qData.options[s.k]||"",ow-(cr*2+42)),cx+cr+18,mid+2);
+   ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#fff":"#0f172a";ctx.font=`800 ${os}px ${ff}`;ctx.fillText(qData.options[s.k]||"",cx+cr+18,mid+2);
   });
   let fy=oy+3*og+oh+34+ctaOffY;
   if(ansMode){
@@ -977,7 +960,7 @@ function draw(){
    }
    let cx=ox+25,mid=cy+22;ctx.beginPath();ctx.arc(cx,mid,25,0,Math.PI*2);ctx.fillStyle=(ansMode&&ic)?"#16a34a":cols[i];ctx.fill();
    ctx.fillStyle="#fff";ctx.font="900 27px 'Poppins',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((ansMode&&ic)?"✔":k,cx,mid+1);
-   ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#14532d":"#2e1065";ctx.font=`800 ${os}px ${ff}`;ctx.fillText(trunc(ctx,qData.options[k]||"",hasI&&ipos==="right"?355:830),ox+68,mid+2);
+   ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#14532d":"#2e1065";ctx.font=`800 ${os}px ${ff}`;ctx.fillText(qData.options[k]||"",ox+68,mid+2);
   });
   let fy=Math.max(oy+4*og+18,ansMode?1030:1125)+ctaOffY;
   if(ansMode){
@@ -1021,7 +1004,7 @@ function draw(){
   }
   let bs=Math.min(58,oh-22),bo=(oh-bs)/2;rRect(ctx,ox+14,cy+bo,bs,bs,14,(ansMode&&ic)?"#facc15":s.bd,false);
   ctx.fillStyle=(ansMode&&ic)?"#0f172a":"#fff";ctx.font="900 26px 'Poppins',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((ansMode&&ic)?"✔":s.k,ox+14+bs/2,cy+oh/2);
-  ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#fff":"#0f172a";ctx.font=`800 ${os}px ${ff}`;ctx.fillText(trunc(ctx,qData.options[s.k]||"",ow-bs-36),ox+bs+26,cy+oh/2);
+  ctx.textAlign="left";ctx.fillStyle=(ansMode&&ic)?"#fff":"#0f172a";ctx.font=`800 ${os}px ${ff}`;ctx.fillText(qData.options[s.k]||"",ox+bs+26,cy+oh/2);
  });
  let fy=oy+3*og+oh+34+ctaOffY;
  if(ansMode){
@@ -1036,12 +1019,14 @@ function draw(){
  }
 }
 
-/* ==================== 9:16 VERTICAL VIDEO PLAYER & HUMAN-LIKE TTS ENGINE ==================== */
+/* ==================== 9:16 VERTICAL VIDEO PLAYER (MANUAL TAP + AUTO TTS) ==================== */
 let reelState = "IDLE";
-let reelStep = 0;
+let reelStep = 0; // Manual: 0=Q only, 1=Q+Reading Bar, 2=All Options + Timer, 3=Answer/Reveal
 let reelTimerVal = 0;
 let reelTimerInterval = null;
 let reelAudioCtx = null;
+let readBarProgress = 0;
+let readBarRAF = null;
 
 function playTickSound(freq=880, dur=0.06){
  try{
@@ -1067,70 +1052,61 @@ function getBestHindiVoice(){
 }
 
 function speakHumanPhrases(phrases, onAllDone){
- if(!window.speechSynthesis || !phrases || phrases.length === 0){
-  setTimeout(onAllDone, 1200);
-  return;
- }
+ if(!window.speechSynthesis || !phrases || phrases.length === 0){setTimeout(onAllDone, 1200);return;}
  window.speechSynthesis.cancel();
-
  const tone = document.getElementById('cfg-vtone').value || "warm";
  const userSpeed = parseFloat(document.getElementById('cfg-vspeed').value) || 0.95;
-
- let basePitch = 0.98;
- if(tone === "soft") basePitch = 1.06;
- else if(tone === "energetic") basePitch = 1.03;
-
+ let basePitch = tone === "soft" ? 1.06 : (tone === "energetic" ? 1.03 : 0.98);
  const hv = getBestHindiVoice();
  let idx = 0;
 
  function speakNextChunk(){
   if(reelState !== "PLAYING") return;
-  if(idx >= phrases.length){
-   onAllDone();
-   return;
-  }
-
+  if(idx >= phrases.length){onAllDone();return;}
   const item = phrases[idx++];
   const cleanTxt = prepareSpokenHindi(item.text);
-  if(!cleanTxt){
-   speakNextChunk();
-   return;
-  }
-
+  if(!cleanTxt){speakNextChunk();return;}
   const utter = new SpeechSynthesisUtterance(cleanTxt);
   utter.lang = 'hi-IN';
   if(hv) utter.voice = hv;
   utter.rate = Math.max(0.65, Math.min(1.45, userSpeed + (item.rateMod || 0)));
   utter.pitch = Math.max(0.85, Math.min(1.2, basePitch + (item.pitchMod || 0)));
-
   let doneChunk = false;
-  const proceed = () => {
-   if(doneChunk) return;
-   doneChunk = true;
-   if(reelState === "PLAYING"){
-    setTimeout(speakNextChunk, item.pauseAfter || 180);
-   }
-  };
-
-  utter.onend = proceed;
-  utter.onerror = proceed;
+  const proceed = () => {if(doneChunk) return;doneChunk = true;if(reelState === "PLAYING") setTimeout(speakNextChunk, item.pauseAfter || 180);};
+  utter.onend = proceed;utter.onerror = proceed;
   window.speechSynthesis.speak(utter);
-
   const estMs = Math.max(1400, (cleanTxt.length * 90) / userSpeed);
-  setTimeout(() => {
-   if(!doneChunk && reelState === "PLAYING" && !window.speechSynthesis.speaking){
-    proceed();
-   }
-  }, estMs + 1200);
+  setTimeout(() => {if(!doneChunk && reelState === "PLAYING" && !window.speechSynthesis.speaking) proceed();}, estMs + 1200);
  }
-
  speakNextChunk();
+}
+
+function stopReadBarAnim(){
+ if(readBarRAF){ cancelAnimationFrame(readBarRAF); readBarRAF = null; }
+}
+
+function startReadBarAnim(){
+ stopReadBarAnim();
+ readBarProgress = 0;
+ const startTime = performance.now();
+ const duration = 3800; // smooth 3.8s reading bar sweep
+ function step(now){
+  const rMode = document.getElementById('cfg-rmode').value;
+  if(rMode !== "manual" || reelStep !== 1) return;
+  readBarProgress = Math.min(1, (now - startTime) / duration);
+  renderReelFrame();
+  if(readBarProgress < 1){
+   readBarRAF = requestAnimationFrame(step);
+  }
+ }
+ readBarRAF = requestAnimationFrame(step);
 }
 
 function openReelPlayer(){
  stopAllReelProcesses();
  reelState = "IDLE";
  reelStep = 0;
+ readBarProgress = 0;
  reelTimerVal = parseInt(document.getElementById('cfg-timer').value) || 5;
  document.getElementById('btn-r-play').innerText = "▶️ Play";
  document.getElementById('reel-overlay').style.display = "flex";
@@ -1146,6 +1122,47 @@ function closeReelToHome(){
 function stopAllReelProcesses(){
  if(window.speechSynthesis) window.speechSynthesis.cancel();
  if(reelTimerInterval){ clearInterval(reelTimerInterval); reelTimerInterval = null; }
+ stopReadBarAnim();
+}
+
+function handleReelStageTap(){
+ const rMode = document.getElementById('cfg-rmode').value;
+ if(rMode !== "manual") return;
+
+ if(reelStep === 0){
+  // 1st Tap: Start color reading bar on question
+  reelStep = 1;
+  reelState = "MANUAL";
+  startReadBarAnim();
+ }else if(reelStep === 1){
+  // 2nd Tap: Show all options A-D and immediately start countdown timer
+  stopReadBarAnim();
+  reelStep = 2;
+  reelState = "PLAYING";
+  const maxT = parseInt(document.getElementById('cfg-timer').value) || 0;
+  if(maxT > 0){
+   reelTimerVal = maxT;
+   renderReelFrame();
+   runCountdownLoop(true);
+  }else{
+   reelStep = 3;
+   reelState = "DONE";
+   renderReelFrame();
+  }
+ }else if(reelStep === 2){
+  // Manual skip timer to reveal immediately if tapped again
+  if(reelTimerInterval){ clearInterval(reelTimerInterval); reelTimerInterval = null; }
+  reelStep = 3;
+  reelState = "DONE";
+  playTickSound(1120, 0.2);
+  renderReelFrame();
+ }else if(reelStep === 3){
+  // Reset to question
+  reelStep = 0;
+  reelState = "IDLE";
+  readBarProgress = 0;
+  renderReelFrame();
+ }
 }
 
 function pauseReel(){
@@ -1153,27 +1170,27 @@ function pauseReel(){
  reelState = "PAUSED";
  if(window.speechSynthesis) window.speechSynthesis.pause();
  if(reelTimerInterval){ clearInterval(reelTimerInterval); reelTimerInterval = null; }
+ stopReadBarAnim();
  document.getElementById('btn-r-play').innerText = "▶️ Resume";
  renderReelFrame();
 }
 
 function startOrResumeReel(){
- if(reelState === "PLAYING") return;
-
- if(reelState === "PAUSED"){
-  reelState = "PLAYING";
-  document.getElementById('btn-r-play').innerText = "▶️ Play";
-  if(window.speechSynthesis && window.speechSynthesis.paused){
-   window.speechSynthesis.resume();
-  }
-  if(reelStep === 6){
-   runCountdownLoop();
-  }else{
-   executeReelStep(reelStep);
-  }
+ const rMode = document.getElementById('cfg-rmode').value;
+ if(rMode === "manual"){
+  handleReelStageTap();
   return;
  }
 
+ if(reelState === "PLAYING") return;
+ if(reelState === "PAUSED"){
+  reelState = "PLAYING";
+  document.getElementById('btn-r-play').innerText = "▶️ Play";
+  if(window.speechSynthesis && window.speechSynthesis.paused) window.speechSynthesis.resume();
+  if(reelStep === 6) runCountdownLoop(false);
+  else executeReelStep(reelStep);
+  return;
+ }
  stopAllReelProcesses();
  reelState = "PLAYING";
  reelStep = 1;
@@ -1185,88 +1202,67 @@ function executeReelStep(step){
  if(reelState !== "PLAYING") return;
  reelStep = step;
  renderReelFrame();
-
  const optKeys = ["A", "B", "C", "D"];
- const humanOptLead = {
-  A: "पहला ऑप्शन ए,",
-  B: "दूसरा ऑप्शन बी,",
-  C: "तीसरा ऑप्शन सी,",
-  D: "और चौथा ऑप्शन डी,"
- };
+ const humanOptLead = {A:"पहला ऑप्शन ए,",B:"दूसरा ऑप्शन बी,",C:"तीसरा ऑप्शन सी,",D:"और चौथा ऑप्शन डी,"};
 
  if(step === 1){
   const qClean = stripEmojis(qData.questionText).replace(/^Q\.?\s*\d*[\.\:\-\)]*/i, '').replace(/^\d+[\.\:\-\)]*/, '').trim();
   speakHumanPhrases([
    { text: "दोस्तों, आज का सवाल है...", rateMod: 0.02, pitchMod: 0.03, pauseAfter: 220 },
    { text: qClean, rateMod: -0.02, pitchMod: -0.01, pauseAfter: 300 }
-  ], () => {
-   executeReelStep(2);
-  });
+  ], () => executeReelStep(2));
  }else if(step >= 2 && step <= 5){
   const k = optKeys[step - 2];
-  const optVal = qData.options[k] || "";
   speakHumanPhrases([
    { text: humanOptLead[k], rateMod: 0.02, pitchMod: 0.02, pauseAfter: 110 },
-   { text: optVal, rateMod: -0.02, pitchMod: 0.0, pauseAfter: 200 }
-  ], () => {
-   executeReelStep(step + 1);
-  });
+   { text: qData.options[k] || "", rateMod: -0.02, pitchMod: 0.0, pauseAfter: 200 }
+  ], () => executeReelStep(step + 1));
  }else if(step === 6){
   const maxT = parseInt(document.getElementById('cfg-timer').value) || 0;
-  if(maxT <= 0){
-   executeReelStep(7);
-   return;
-  }
+  if(maxT <= 0){ executeReelStep(7); return; }
   reelTimerVal = maxT;
   renderReelFrame();
-  speakHumanPhrases([
-   { text: "सोचिए, और अपना जवाब बताइए...", rateMod: -0.02, pitchMod: 0.02, pauseAfter: 100 }
-  ], () => {});
-  runCountdownLoop();
+  speakHumanPhrases([{ text: "सोचिए, और अपना जवाब बताइए...", rateMod: -0.02, pitchMod: 0.02, pauseAfter: 100 }], () => {});
+  runCountdownLoop(false);
  }else if(step === 7){
   const vMode = document.getElementById('cfg-vmode').value;
   renderReelFrame();
   if(vMode === "reveal"){
    playTickSound(1120, 0.25);
    const corrKey = qData.correctOption || "A";
-   const corrTxt = qData.options[corrKey] || "";
    speakHumanPhrases([
     { text: "दोस्तों, इसका बिल्कुल सही जवाब है...", rateMod: 0.0, pitchMod: 0.03, pauseAfter: 180 },
-    { text: `ऑप्शन ${corrKey}, ${corrTxt}.`, rateMod: -0.02, pitchMod: 0.01, pauseAfter: 280 },
+    { text: `ऑप्शन ${corrKey}, ${qData.options[corrKey] || ""}.`, rateMod: -0.02, pitchMod: 0.01, pauseAfter: 280 },
     { text: "वीडियो पसंद आया हो, तो लाइक और फॉलो ज़रूर करें!", rateMod: 0.02, pitchMod: 0.02, pauseAfter: 100 }
-   ], () => {
-    reelState = "DONE";
-    document.getElementById('btn-r-play').innerText = "🔄 Replay";
-    renderReelFrame();
-   });
+   ], () => { reelState = "DONE"; document.getElementById('btn-r-play').innerText = "🔄 Replay"; renderReelFrame(); });
   }else{
    playTickSound(980, 0.2);
    speakHumanPhrases([
     { text: "तो दोस्तों, इसका सही जवाब क्या होगा?", rateMod: 0.0, pitchMod: 0.03, pauseAfter: 180 },
     { text: "नीचे कमेंट बॉक्स में ज़रूर लिखें, और पेज को फॉलो कर लें!", rateMod: 0.01, pitchMod: 0.01, pauseAfter: 100 }
-   ], () => {
-    reelState = "DONE";
-    document.getElementById('btn-r-play').innerText = "🔄 Replay";
-    renderReelFrame();
-   });
+   ], () => { reelState = "DONE"; document.getElementById('btn-r-play').innerText = "🔄 Replay"; renderReelFrame(); });
   }
  }
 }
 
-function runCountdownLoop(){
+function runCountdownLoop(isManual){
  if(reelTimerInterval) clearInterval(reelTimerInterval);
  reelTimerInterval = setInterval(() => {
-  if(reelState !== "PLAYING"){
-   clearInterval(reelTimerInterval);
-   return;
-  }
+  if(reelState !== "PLAYING"){ clearInterval(reelTimerInterval); return; }
   playTickSound(reelTimerVal <= 2 ? 1050 : 780, 0.07);
   reelTimerVal--;
   renderReelFrame();
   if(reelTimerVal <= 0){
    clearInterval(reelTimerInterval);
    reelTimerInterval = null;
-   setTimeout(() => executeReelStep(7), 250);
+   if(isManual){
+    playTickSound(1120, 0.25);
+    reelStep = 3;
+    reelState = "DONE";
+    renderReelFrame();
+   }else{
+    setTimeout(() => executeReelStep(7), 250);
+   }
   }
  }, 1000);
 }
@@ -1280,8 +1276,11 @@ function renderReelFrame(){
  const ctaOffY = parseInt(document.getElementById('cfg-cta-y').value) || 0;
  const ipos = document.getElementById('cfg-ipos').value;
  const hasI = Boolean(procSub);
+ const rMode = document.getElementById('cfg-rmode').value;
  const vMode = document.getElementById('cfg-vmode').value;
- const isRevealed = (reelStep === 7 && vMode === "reveal");
+ const isManual = (rMode === "manual");
+ const isRevealed = isManual ? (reelStep === 3 && vMode === "reveal") : (reelStep === 7 && vMode === "reveal");
+ const showTimer = isManual ? (reelStep === 2 && (parseInt(document.getElementById('cfg-timer').value) || 0) > 0) : (reelStep === 6);
  const pal = ["#dc2626","#1d4ed8","#047857","#7e22ce","#be123c","#b45309"];
 
  rCtx.clearRect(0, 0, 1080, 1920);
@@ -1296,7 +1295,6 @@ function renderReelFrame(){
   let tw = Math.max(380, rCtx.measureText(titTxt).width + 44);
   rCtx.strokeStyle="#1e242b";rCtx.lineWidth=4.5;rCtx.beginPath();rCtx.moveTo(540 - tw/2, 198);rCtx.lineTo(540 + tw/2, 198);rCtx.stroke();
 
-  // Top-right badge
   rCtx.save();
   rCtx.beginPath();rCtx.arc(975, 130, 44, 0, Math.PI*2);rCtx.fillStyle="#e2e8f0";rCtx.fill();
   rCtx.strokeStyle="#64748b";rCtx.lineWidth=2.5;rCtx.stroke();
@@ -1317,20 +1315,26 @@ function renderReelFrame(){
    qe = wrapL(rCtx, qData.questionEn, 68 + preW, qe + 8, 940 - preW, 38, false);
   }
 
+  // Color Reading Progress Bar (Manual Mode Step 1)
+  if(isManual && reelStep === 1){
+   let barY = qe + 18;
+   rRect(rCtx, 68, barY, 940, 14, 7, "rgba(15,23,42,0.12)", false);
+   let bGrad = rCtx.createLinearGradient(68, barY, 68 + 940 * readBarProgress, barY);
+   bGrad.addColorStop(0, "#f59e0b"); bGrad.addColorStop(1, "#ef4444");
+   if(readBarProgress > 0.01) rRect(rCtx, 68, barY, Math.max(18, 940 * readBarProgress), 14, 7, bGrad, false);
+  }
+
   let curY = qe + 70, optX = 68, optW = (hasI && ipos === "right") ? 420 : 940, optH = 96, optGap = 122, os = bos + 4;
   if(hasI){
-   if(ipos === "right"){
-    drawSubImg(rCtx, 480, curY - 10, 540, 480, true);
-   }else{
-    drawSubImg(rCtx, 240, curY + 80, 600, 380, true);
-   }
+   if(ipos === "right") drawSubImg(rCtx, 480, curY - 10, 540, 480, true);
+   else drawSubImg(rCtx, 240, curY + 80, 600, 380, true);
   }
 
   ["A","B","C","D"].forEach((k, idx) => {
-   const isVisible = (reelStep === 0 || reelStep >= idx + 2);
+   const isVisible = isManual ? (reelStep >= 2) : (reelStep === 0 || reelStep >= idx + 2);
    if(!isVisible) return;
    const oy = curY + idx * optGap;
-   const isSpeakingThis = (reelState === "PLAYING" && reelStep === idx + 2);
+   const isSpeakingThis = (!isManual && reelState === "PLAYING" && reelStep === idx + 2);
    const isCorrect = (qData.correctOption === k);
 
    if(optBoxMode || (isRevealed && isCorrect) || isSpeakingThis){
@@ -1353,11 +1357,11 @@ function renderReelFrame(){
    rCtx.textAlign = "left";
    rCtx.fillStyle = (isRevealed && isCorrect) ? "#ffffff" : "#111827";
    rCtx.font = `800 ${os}px ${ff}`;
-   rCtx.fillText(trunc(rCtx, qData.options[k] || "", optW - 100), optX + 90, mid + 2);
+   rCtx.fillText(qData.options[k] || "", optX + 90, mid + 2);
   });
 
   const bottomY = curY + 4 * optGap + 50 + ctaOffY;
-  if(reelStep === 6){
+  if(showTimer){
    const maxT = parseInt(document.getElementById('cfg-timer').value) || 5;
    const ratio = Math.max(0, reelTimerVal / maxT);
    const tCx = 540, tCy = bottomY + 95, tR = 72;
@@ -1442,54 +1446,45 @@ function renderReelFrame(){
   wrapL(rCtx, "- " + qData.questionEn, 88, qe + 4, 904, 34);
  }
 
- const optDefs = [
-  { c: "#1d4ed8", k: "A" },
-  { c: "#db2777", k: "B" },
-  { c: "#ea580c", k: "C" },
-  { c: "#16a34a", k: "D" }
- ];
+ // Color Reading Progress Bar inside/below Question Box (Manual Mode Step 1)
+ if(isManual && reelStep === 1){
+  let barY = qBoxY + qBoxH - 22;
+  rRect(rCtx, 88, barY, 904, 14, 7, "rgba(15,23,42,0.12)", false);
+  let bGrad = rCtx.createLinearGradient(88, barY, 88 + 904 * readBarProgress, barY);
+  bGrad.addColorStop(0, "#f59e0b"); bGrad.addColorStop(1, "#ef4444");
+  if(readBarProgress > 0.01) rRect(rCtx, 88, barY, Math.max(18, 904 * readBarProgress), 14, 7, bGrad, false);
+ }
+
+ const optDefs = [{c:"#1d4ed8",k:"A"},{c:"#db2777",k:"B"},{c:"#ea580c",k:"C"},{c:"#16a34a",k:"D"}];
  const curY = qBoxY + qBoxH + 54;
- const optX = 56;
- const optW = (hasI && ipos === "right") ? 535 : 968;
- const optH = 112;
- const optGap = 136;
+ const optX = 56, optW = (hasI && ipos === "right") ? 535 : 968, optH = 112, optGap = 136;
 
  if(hasI){
-  if(ipos === "right"){
-   drawSubImg(rCtx, 602, curY - 10, 430, 4 * optGap);
-  }else{
-   drawSubImg(rCtx, 240, curY + 80, 600, 380);
-  }
+  if(ipos === "right") drawSubImg(rCtx, 602, curY - 10, 430, 4 * optGap);
+  else drawSubImg(rCtx, 240, curY + 80, 600, 380);
  }
 
  optDefs.forEach((s, idx) => {
-  const isVisible = (reelStep === 0 || reelStep >= idx + 2);
+  const isVisible = isManual ? (reelStep >= 2) : (reelStep === 0 || reelStep >= idx + 2);
   if(!isVisible) return;
 
   const oy = curY + idx * optGap;
-  const isSpeakingThis = (reelState === "PLAYING" && reelStep === idx + 2);
+  const isSpeakingThis = (!isManual && reelState === "PLAYING" && reelStep === idx + 2);
   const isCorrect = (qData.correctOption === s.k);
 
   if(optBoxMode || (isRevealed && isCorrect) || isSpeakingThis){
-   let boxFill = "rgba(255,255,255,0.93)";
-   let boxStroke = s.c;
-   let strokeW = 3;
+   let boxFill = "rgba(255,255,255,0.93)", boxStroke = s.c, strokeW = 3;
    if(isRevealed && isCorrect){ boxFill = "#16a34a"; boxStroke = "#facc15"; strokeW = 6; }
    else if(isSpeakingThis){ boxFill = "#fef9c3"; boxStroke = "#f59e0b"; strokeW = 5; }
-
    rRect(rCtx, optX + 4, oy + 5, optW, optH, 24, "rgba(15,23,42,0.12)", false);
    rRect(rCtx, optX, oy, optW, optH, 24, boxFill, false);
    rCtx.strokeStyle = boxStroke; rCtx.lineWidth = strokeW;
    rRect(rCtx, optX, oy, optW, optH, 24, null, true);
   }
 
-  const cr = 34;
-  const cx = optX + 52;
-  const mid = oy + optH / 2;
+  const cr = 34, cx = optX + 52, mid = oy + optH / 2;
   rCtx.beginPath(); rCtx.arc(cx, mid, cr, 0, Math.PI * 2);
-  rCtx.fillStyle = (isRevealed && isCorrect) ? "#facc15" : s.c;
-  rCtx.fill();
-
+  rCtx.fillStyle = (isRevealed && isCorrect) ? "#facc15" : s.c; rCtx.fill();
   rCtx.fillStyle = (isRevealed && isCorrect) ? "#0f172a" : "#ffffff";
   rCtx.font = "900 32px 'Poppins', sans-serif";
   rCtx.textAlign = "center"; rCtx.textBaseline = "middle";
@@ -1498,25 +1493,22 @@ function renderReelFrame(){
   rCtx.textAlign = "left";
   rCtx.fillStyle = (isRevealed && isCorrect) ? "#ffffff" : "#0f172a";
   rCtx.font = `800 ${bos + 2}px ${ff}`;
-  rCtx.fillText(trunc(rCtx, qData.options[s.k] || "", optW - 125), optX + 104, mid + 2);
+  rCtx.fillText(qData.options[s.k] || "", optX + 104, mid + 2);
  });
 
  const bottomY = curY + 4 * optGap + 44 + ctaOffY;
 
- if(reelStep === 6){
+ if(showTimer){
   const maxT = parseInt(document.getElementById('cfg-timer').value) || 5;
   const ratio = Math.max(0, reelTimerVal / maxT);
   const tCx = 540, tCy = bottomY + 85, tR = 68;
-
   rCtx.beginPath(); rCtx.arc(tCx, tCy, tR + 8, 0, Math.PI * 2);
   rCtx.fillStyle = "#ffffff"; rCtx.fill();
   rCtx.strokeStyle = "#cbd5e1"; rCtx.lineWidth = 10; rCtx.stroke();
-
   rCtx.beginPath();
   rCtx.arc(tCx, tCy, tR + 8, -Math.PI / 2, -Math.PI / 2 + ratio * Math.PI * 2);
   rCtx.strokeStyle = (reelTimerVal <= 2) ? "#dc2626" : "#f59e0b";
   rCtx.lineWidth = 10; rCtx.lineCap = "round"; rCtx.stroke();
-
   rCtx.fillStyle = (reelTimerVal <= 2) ? "#dc2626" : "#0f172a";
   rCtx.font = "900 56px 'Poppins', sans-serif";
   rCtx.textAlign = "center"; rCtx.textBaseline = "middle";
@@ -1525,11 +1517,9 @@ function renderReelFrame(){
   rRect(rCtx, 60, bottomY, 956, 195, 22, "#ffffff", false);
   rCtx.strokeStyle = "#16a34a"; rCtx.lineWidth = 4;
   rRect(rCtx, 60, bottomY, 956, 195, 22, null, true);
-
   rCtx.fillStyle = "#15803d"; rCtx.font = `800 28px ${ff}`;
   rCtx.textAlign = "left"; rCtx.textBaseline = "top";
   rCtx.fillText(`💡 सही उत्तर: [${qData.correctOption}] ${qData.options[qData.correctOption] || ""}`, 88, bottomY + 18);
-
   rCtx.fillStyle = "#1e293b"; rCtx.font = `600 24px ${ff}`;
   wrapL(rCtx, qData.explanation, 88, bottomY + 60, 900, 32);
  }else{
