@@ -354,7 +354,7 @@ Explanation: ऐतिहासिक समुद्री व्यापा�
 <script>
 const cvs=document.getElementById('qCanvas'),ctx=cvs.getContext('2d');
 const rCvs=document.getElementById('reelCanvas'),rCtx=rCvs.getContext('2d');
-const P_KEY="QUIZ_PRO_PREFS_V26",H_KEY="QUIZ_PRO_HIST_V26";
+const P_KEY="QUIZ_PRO_PREFS_V27",H_KEY="QUIZ_PRO_HIST_V27";
 let ansMode=false,optBoxMode=false,rawSub=null,procSub=null,bgImg=null,patCache={},wordSeed=0;
 let qData={
  id:"def_1",title:"Quiz Time",qPrefix:"Q.",
@@ -803,7 +803,6 @@ function draw(){
    else drawSubImg(ctx, 240, oy + 60, 600, 360, true);
   }
 
-  // Options drawn AFTER image so full text stays cleanly on top with NO "..."
   ["A","B","C","D"].forEach((k,i)=>{
    let cy = oy + i*og, ic = qData.correctOption === k;
    if(optBoxMode){
@@ -1019,14 +1018,16 @@ function draw(){
  }
 }
 
-/* ==================== 9:16 VERTICAL VIDEO PLAYER (MANUAL TAP + AUTO TTS) ==================== */
+/* ==================== 9:16 VERTICAL VIDEO PLAYER (HIGHLIGHT SWEEP + OPTION ANIMATION) ==================== */
 let reelState = "IDLE";
-let reelStep = 0; // Manual: 0=Q only, 1=Q+Reading Bar, 2=All Options + Timer, 3=Answer/Reveal
+let reelStep = 0; // Manual: 0=Q only, 1=Q+Yellow Sweep Highlight, 2=Options Slide-in + Timer, 3=Answer/Reveal
 let reelTimerVal = 0;
 let reelTimerInterval = null;
 let reelAudioCtx = null;
 let readBarProgress = 0;
 let readBarRAF = null;
+let optsAnimProgress = 0;
+let optsAnimRAF = null;
 
 function playTickSound(freq=880, dur=0.06){
  try{
@@ -1084,12 +1085,15 @@ function speakHumanPhrases(phrases, onAllDone){
 function stopReadBarAnim(){
  if(readBarRAF){ cancelAnimationFrame(readBarRAF); readBarRAF = null; }
 }
+function stopOptsAnim(){
+ if(optsAnimRAF){ cancelAnimationFrame(optsAnimRAF); optsAnimRAF = null; }
+}
 
 function startReadBarAnim(){
  stopReadBarAnim();
  readBarProgress = 0;
  const startTime = performance.now();
- const duration = 3800; // smooth 3.8s reading bar sweep
+ const duration = 3600;
  function step(now){
   const rMode = document.getElementById('cfg-rmode').value;
   if(rMode !== "manual" || reelStep !== 1) return;
@@ -1102,11 +1106,29 @@ function startReadBarAnim(){
  readBarRAF = requestAnimationFrame(step);
 }
 
+function startOptsEntranceAnim(onComplete){
+ stopOptsAnim();
+ optsAnimProgress = 0;
+ const startTime = performance.now();
+ const duration = 950; // smooth staggered slide-in for A,B,C,D
+ function step(now){
+  optsAnimProgress = Math.min(1, (now - startTime) / duration);
+  renderReelFrame();
+  if(optsAnimProgress < 1){
+   optsAnimRAF = requestAnimationFrame(step);
+  }else{
+   if(onComplete) onComplete();
+  }
+ }
+ optsAnimRAF = requestAnimationFrame(step);
+}
+
 function openReelPlayer(){
  stopAllReelProcesses();
  reelState = "IDLE";
  reelStep = 0;
  readBarProgress = 0;
+ optsAnimProgress = 0;
  reelTimerVal = parseInt(document.getElementById('cfg-timer').value) || 5;
  document.getElementById('btn-r-play').innerText = "▶️ Play";
  document.getElementById('reel-overlay').style.display = "flex";
@@ -1123,6 +1145,7 @@ function stopAllReelProcesses(){
  if(window.speechSynthesis) window.speechSynthesis.cancel();
  if(reelTimerInterval){ clearInterval(reelTimerInterval); reelTimerInterval = null; }
  stopReadBarAnim();
+ stopOptsAnim();
 }
 
 function handleReelStageTap(){
@@ -1130,37 +1153,42 @@ function handleReelStageTap(){
  if(rMode !== "manual") return;
 
  if(reelStep === 0){
-  // 1st Tap: Start color reading bar on question
+  // 1st Tap: Full question card glowing yellow sweep highlight
   reelStep = 1;
   reelState = "MANUAL";
   startReadBarAnim();
  }else if(reelStep === 1){
-  // 2nd Tap: Show all options A-D and immediately start countdown timer
+  // 2nd Tap: Options slide-in with animation, then countdown timer starts automatically
   stopReadBarAnim();
   reelStep = 2;
   reelState = "PLAYING";
   const maxT = parseInt(document.getElementById('cfg-timer').value) || 0;
-  if(maxT > 0){
-   reelTimerVal = maxT;
-   renderReelFrame();
-   runCountdownLoop(true);
-  }else{
-   reelStep = 3;
-   reelState = "DONE";
-   renderReelFrame();
-  }
+  reelTimerVal = maxT;
+  startOptsEntranceAnim(() => {
+   if(reelState !== "PLAYING" || reelStep !== 2) return;
+   if(maxT > 0){
+    runCountdownLoop(true);
+   }else{
+    reelStep = 3;
+    reelState = "DONE";
+    renderReelFrame();
+   }
+  });
  }else if(reelStep === 2){
-  // Manual skip timer to reveal immediately if tapped again
+  // Skip timer to reveal immediately
+  stopOptsAnim();
+  optsAnimProgress = 1;
   if(reelTimerInterval){ clearInterval(reelTimerInterval); reelTimerInterval = null; }
   reelStep = 3;
   reelState = "DONE";
   playTickSound(1120, 0.2);
   renderReelFrame();
  }else if(reelStep === 3){
-  // Reset to question
+  // Reset back to question
   reelStep = 0;
   reelState = "IDLE";
   readBarProgress = 0;
+  optsAnimProgress = 0;
   renderReelFrame();
  }
 }
@@ -1171,6 +1199,7 @@ function pauseReel(){
  if(window.speechSynthesis) window.speechSynthesis.pause();
  if(reelTimerInterval){ clearInterval(reelTimerInterval); reelTimerInterval = null; }
  stopReadBarAnim();
+ stopOptsAnim();
  document.getElementById('btn-r-play').innerText = "▶️ Resume";
  renderReelFrame();
 }
@@ -1194,6 +1223,7 @@ function startOrResumeReel(){
  stopAllReelProcesses();
  reelState = "PLAYING";
  reelStep = 1;
+ optsAnimProgress = 1;
  document.getElementById('btn-r-play').innerText = "▶️ Play";
  executeReelStep(1);
 }
@@ -1280,10 +1310,36 @@ function renderReelFrame(){
  const vMode = document.getElementById('cfg-vmode').value;
  const isManual = (rMode === "manual");
  const isRevealed = isManual ? (reelStep === 3 && vMode === "reveal") : (reelStep === 7 && vMode === "reveal");
- const showTimer = isManual ? (reelStep === 2 && (parseInt(document.getElementById('cfg-timer').value) || 0) > 0) : (reelStep === 6);
+ const showTimer = isManual ? (reelStep === 2 && optsAnimProgress >= 1 && (parseInt(document.getElementById('cfg-timer').value) || 0) > 0) : (reelStep === 6);
  const pal = ["#dc2626","#1d4ed8","#047857","#7e22ce","#be123c","#b45309"];
 
  rCtx.clearRect(0, 0, 1080, 1920);
+
+ /* Helper for staggered option entrance (0 -> 1) */
+ const getOptAnim = (idx) => {
+  if(!isManual || reelStep > 2) return { alpha: 1, dx: 0 };
+  const start = idx * 0.18;
+  const end = start + 0.42;
+  const raw = Math.max(0, Math.min(1, (optsAnimProgress - start) / (end - start)));
+  const ease = 1 - Math.pow(1 - raw, 3);
+  return { alpha: ease, dx: (1 - ease) * -120 };
+ };
+
+ /* Helper for Video-Style Glowing Yellow Question Sweep */
+ const drawQuestionSweep = (x, y, w, h, rad) => {
+  if(!(isManual && reelStep === 1)) return;
+  rCtx.save();
+  rRect(rCtx, x, y, w, h, rad, null, false);
+  rCtx.clip();
+  const sweepW = w * Math.max(0.02, readBarProgress);
+  const grad = rCtx.createLinearGradient(x, y, x + sweepW, y);
+  grad.addColorStop(0, "rgba(250, 204, 21, 0.38)");
+  grad.addColorStop(0.75, "rgba(250, 204, 21, 0.62)");
+  grad.addColorStop(1, "rgba(245, 158, 11, 0.85)");
+  rCtx.fillStyle = grad;
+  rCtx.fillRect(x, y, sweepW, h);
+  rCtx.restore();
+ };
 
  /* 9:16 RENDER FOR 'QUIZ TIME (CLEAN GRID)' THEME */
  if(th === "quiz_time_grid"){
@@ -1302,26 +1358,31 @@ function renderReelFrame(){
   rCtx.fillStyle="#0f172a";rCtx.font="800 13px 'Poppins',sans-serif";rCtx.fillText("PREP", 975, 142);
   rCtx.restore();
 
-  // Question
+  // Measure Question Box for full sweep highlight
   rCtx.textAlign="left";rCtx.textBaseline="top";
-  rCtx.fillStyle="#111827";rCtx.font="italic 900 58px 'Georgia',serif";
+  rCtx.font="italic 900 58px 'Georgia',serif";
   let qPre = qData.qPrefix || "Q.";
-  rCtx.fillText(qPre, 68, 290);
   let preW = rCtx.measureText(qPre + " ").width;
+  rCtx.font=`800 ${qs+6}px ${ff}`;
+  let tempQe = wrapL(rCtx, qData.questionText, 68 + preW, 294, 940 - preW, Math.round((qs+6)*1.36), false);
+  if(cln(qData.questionEn)){
+   rCtx.font="700 30px 'Hind',sans-serif";
+   tempQe = wrapL(rCtx, qData.questionEn, 68 + preW, tempQe + 8, 940 - preW, 38, false);
+  }
+  const qCardX = 50, qCardY = 272, qCardW = 980, qCardH = Math.max(120, tempQe - qCardY + 22);
+  if(isManual && reelStep === 1){
+   rRect(rCtx, qCardX, qCardY, qCardW, qCardH, 20, "rgba(255,255,255,0.45)", false);
+   drawQuestionSweep(qCardX, qCardY, qCardW, qCardH, 20);
+  }
+
+  // Draw Question Text ON TOP of Highlight
+  rCtx.fillStyle="#111827";rCtx.font="italic 900 58px 'Georgia',serif";
+  rCtx.fillText(qPre, 68, 290);
   rCtx.font=`800 ${qs+6}px ${ff}`;
   let qe = wrapL(rCtx, qData.questionText, 68 + preW, 294, 940 - preW, Math.round((qs+6)*1.36), false);
   if(cln(qData.questionEn)){
    rCtx.fillStyle="#15803d";rCtx.font="700 30px 'Hind',sans-serif";
    qe = wrapL(rCtx, qData.questionEn, 68 + preW, qe + 8, 940 - preW, 38, false);
-  }
-
-  // Color Reading Progress Bar (Manual Mode Step 1)
-  if(isManual && reelStep === 1){
-   let barY = qe + 18;
-   rRect(rCtx, 68, barY, 940, 14, 7, "rgba(15,23,42,0.12)", false);
-   let bGrad = rCtx.createLinearGradient(68, barY, 68 + 940 * readBarProgress, barY);
-   bGrad.addColorStop(0, "#f59e0b"); bGrad.addColorStop(1, "#ef4444");
-   if(readBarProgress > 0.01) rRect(rCtx, 68, barY, Math.max(18, 940 * readBarProgress), 14, 7, bGrad, false);
   }
 
   let curY = qe + 70, optX = 68, optW = (hasI && ipos === "right") ? 420 : 940, optH = 96, optGap = 122, os = bos + 4;
@@ -1333,9 +1394,16 @@ function renderReelFrame(){
   ["A","B","C","D"].forEach((k, idx) => {
    const isVisible = isManual ? (reelStep >= 2) : (reelStep === 0 || reelStep >= idx + 2);
    if(!isVisible) return;
+   const anim = getOptAnim(idx);
+   if(anim.alpha <= 0.01) return;
+
    const oy = curY + idx * optGap;
    const isSpeakingThis = (!isManual && reelState === "PLAYING" && reelStep === idx + 2);
    const isCorrect = (qData.correctOption === k);
+
+   rCtx.save();
+   rCtx.globalAlpha = anim.alpha;
+   rCtx.translate(anim.dx, 0);
 
    if(optBoxMode || (isRevealed && isCorrect) || isSpeakingThis){
     let fillC = (isRevealed && isCorrect) ? "#16a34a" : (isSpeakingThis ? "#fef9c3" : "rgba(255,255,255,0.88)");
@@ -1358,6 +1426,7 @@ function renderReelFrame(){
    rCtx.fillStyle = (isRevealed && isCorrect) ? "#ffffff" : "#111827";
    rCtx.font = `800 ${os}px ${ff}`;
    rCtx.fillText(qData.options[k] || "", optX + 90, mid + 2);
+   rCtx.restore();
   });
 
   const bottomY = curY + 4 * optGap + 50 + ctaOffY;
@@ -1436,23 +1505,18 @@ function renderReelFrame(){
  const qBoxH = hasE ? 295 : 235;
  rRect(rCtx, 58, qBoxY + 6, 972, qBoxH, 28, "rgba(15,23,42,0.12)", false);
  rRect(rCtx, 54, qBoxY, 972, qBoxH, 28, "#ffffff", false);
- rCtx.strokeStyle = (th === "world_capsule") ? "#1e3a8a" : "#cbd5e1";
- rCtx.lineWidth = 3.5;
+
+ // Glowing Yellow Sweep Highlight inside Question Card (Manual Mode Step 1)
+ drawQuestionSweep(54, qBoxY, 972, qBoxH, 28);
+
+ rCtx.strokeStyle = (th === "world_capsule") ? "#1e3a8a" : (isManual && reelStep === 1 ? "#f59e0b" : "#cbd5e1");
+ rCtx.lineWidth = (isManual && reelStep === 1) ? 5 : 3.5;
  rRect(rCtx, 54, qBoxY, 972, qBoxH, 28, null, true);
 
  let qe = drawColorQ(rCtx, qData.qPrefix || "Q.1", qData.questionText, 88, qBoxY + 26, 904, qs + 4, ff, "#0f172a", pal, "#1d4ed8");
  if(hasE){
   rCtx.fillStyle = "#15803d"; rCtx.font = "700 27px 'Hind', sans-serif";
   wrapL(rCtx, "- " + qData.questionEn, 88, qe + 4, 904, 34);
- }
-
- // Color Reading Progress Bar inside/below Question Box (Manual Mode Step 1)
- if(isManual && reelStep === 1){
-  let barY = qBoxY + qBoxH - 22;
-  rRect(rCtx, 88, barY, 904, 14, 7, "rgba(15,23,42,0.12)", false);
-  let bGrad = rCtx.createLinearGradient(88, barY, 88 + 904 * readBarProgress, barY);
-  bGrad.addColorStop(0, "#f59e0b"); bGrad.addColorStop(1, "#ef4444");
-  if(readBarProgress > 0.01) rRect(rCtx, 88, barY, Math.max(18, 904 * readBarProgress), 14, 7, bGrad, false);
  }
 
  const optDefs = [{c:"#1d4ed8",k:"A"},{c:"#db2777",k:"B"},{c:"#ea580c",k:"C"},{c:"#16a34a",k:"D"}];
@@ -1467,10 +1531,16 @@ function renderReelFrame(){
  optDefs.forEach((s, idx) => {
   const isVisible = isManual ? (reelStep >= 2) : (reelStep === 0 || reelStep >= idx + 2);
   if(!isVisible) return;
+  const anim = getOptAnim(idx);
+  if(anim.alpha <= 0.01) return;
 
   const oy = curY + idx * optGap;
   const isSpeakingThis = (!isManual && reelState === "PLAYING" && reelStep === idx + 2);
   const isCorrect = (qData.correctOption === s.k);
+
+  rCtx.save();
+  rCtx.globalAlpha = anim.alpha;
+  rCtx.translate(anim.dx, 0);
 
   if(optBoxMode || (isRevealed && isCorrect) || isSpeakingThis){
    let boxFill = "rgba(255,255,255,0.93)", boxStroke = s.c, strokeW = 3;
@@ -1494,6 +1564,7 @@ function renderReelFrame(){
   rCtx.fillStyle = (isRevealed && isCorrect) ? "#ffffff" : "#0f172a";
   rCtx.font = `800 ${bos + 2}px ${ff}`;
   rCtx.fillText(qData.options[s.k] || "", optX + 104, mid + 2);
+  rCtx.restore();
  });
 
  const bottomY = curY + 4 * optGap + 44 + ctaOffY;
