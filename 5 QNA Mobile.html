@@ -245,7 +245,7 @@
         #like-banner {
             display: none;
             position: absolute;
-            top: 45%;
+            top: 42%;
             left: 50%;
             transform: translate(-50%, -50%) scale(0.85);
             background: linear-gradient(135deg, rgba(239, 68, 68, 0.95), rgba(219, 39, 119, 0.95));
@@ -281,7 +281,7 @@
                 box-shadow: 0 0 18px rgba(0, 242, 254, 0.6), inset 0 0 10px rgba(0, 242, 254, 0.2);
             }
             50% {
-                opacity: 0.82;
+                opacity: 0.85;
                 transform: scale(0.99);
                 box-shadow: 0 0 8px rgba(0, 242, 254, 0.25), inset 0 0 4px rgba(0, 242, 254, 0.1);
             }
@@ -312,6 +312,7 @@
         #play-screen.theme-purple { background: linear-gradient(135deg, #0f0728, #1e0842); color: #ffffff; }
         #play-screen.theme-purple .play-neon-header { border: 3px solid #f59e0b; }
         #play-screen.theme-purple .neon-title { color: #fde68a; }
+        #play-screen.theme-purple .neon-subtitle { color: #f59e0b; }
         #play-screen.theme-purple .q-card-item { background: rgba(30, 8, 66, 0.8); border: 1px solid #4c1d95; }
         #play-screen.theme-purple .q-card-item.active-highlight { border: 2px solid #f59e0b; background: rgba(88, 28, 135, 0.78); }
         #play-screen.theme-purple .separate-ans-card {
@@ -324,6 +325,7 @@
         #play-screen.theme-light { background: #f1f5f9; color: #0f172a; }
         #play-screen.theme-light .play-neon-header { border: 3px solid #0284c7; background: #ffffff; }
         #play-screen.theme-light .neon-title { color: #0f172a; }
+        #play-screen.theme-light .neon-subtitle { color: #0284c7; }
         #play-screen.theme-light .q-text-string { color: #0f172a; }
         #play-screen.theme-light .q-card-item { background: #ffffff; border: 1px solid #cbd5e1; }
         #play-screen.theme-light .q-card-item.active-highlight { border: 2px solid #0284c7; background: #e0f2fe; }
@@ -333,6 +335,12 @@
             color: #14532d;
             box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
         }
+        #play-screen.theme-light .brand-footer-banner {
+            background: rgba(255, 255, 255, 0.94);
+            border-top: 1px solid #cbd5e1;
+            color: #0f172a;
+        }
+        #play-screen.theme-light .brand-name { color: #0f172a; }
 
         #play-screen.theme-yellow { background: #facc15; color: #000000; }
         #play-screen.theme-yellow .play-neon-header { border: 3px solid #92400e; background: #fef08a; box-shadow: 0 0 12px rgba(146, 64, 14, 0.35); }
@@ -349,13 +357,17 @@
             box-shadow: 0 6px 18px rgba(153, 27, 27, 0.4) !important;
         }
         #play-screen.theme-yellow .separate-ans-label { color: #fde68a !important; }
+        #play-screen.theme-yellow .brand-footer-banner {
+            background: rgba(120, 53, 15, 0.95);
+            border-top: 1px solid #92400e;
+        }
 
-        /* PERMANENT HEADER */
+        /* PERMANENT HEADER WITH MORE TOP SPACE */
         .play-header-container {
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 16px 14px 10px 14px;
+            padding: 38px 14px 12px 14px;
             width: 100%;
             z-index: 10;
             flex-shrink: 0;
@@ -364,7 +376,7 @@
             text-align: center;
             background: transparent;
             border-radius: 16px;
-            padding: 8px 22px;
+            padding: 10px 24px;
             display: inline-flex;
             flex-direction: column;
             justify-content: center;
@@ -385,10 +397,10 @@
             color: #38bdf8;
         }
 
-        /* QUESTIONS VIEWPORT */
+        /* QUESTIONS VIEWPORT (SPACE RESERVED FOR BRAND BANNER + BOTTOM BAR) */
         .q-viewport {
             flex: 1;
-            padding: 8px 18px 80px 18px;
+            padding: 8px 18px 144px 18px;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
@@ -397,11 +409,10 @@
             overflow: hidden;
             z-index: 5;
         }
-        /* SINGLE MODE: TOP-ALIGNED RIGHT BELOW HEADING (NO HUGE GAP) */
         .q-viewport.single-mode {
             justify-content: flex-start;
             align-items: center;
-            padding-top: 22px;
+            padding-top: 18px;
             gap: 18px;
         }
 
@@ -489,6 +500,63 @@
             line-height: 1.35;
         }
 
+        /* ================= EP | EXAM PREPARATION | SUBSCRIBE BANNER ================= */
+        .brand-footer-banner {
+            position: absolute;
+            bottom: 62px;
+            left: 0;
+            width: 100%;
+            height: 68px;
+            padding: 0 18px;
+            background: linear-gradient(90deg, rgba(6, 20, 26, 0.96), rgba(8, 32, 28, 0.96));
+            border-top: 1px solid rgba(46, 213, 115, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 95;
+            font-family: 'Poppins', sans-serif;
+        }
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-logo-ep {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #facc15, #ca8a04);
+            border: 2px solid #fef08a;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+            flex-shrink: 0;
+        }
+        .brand-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+        .brand-sub-btn {
+            background: #e11d48;
+            color: #ffffff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.45);
+            cursor: pointer;
+        }
+
         /* FOREGROUND TRANSITION LAYER */
         #fx-overlay-layer {
             position: absolute;
@@ -563,7 +631,7 @@
             overflow-x: auto;
         }
         .btn-ctrl {
-            padding: 9px 11px;
+            padding: 9px 10px;
             border: none;
             border-radius: 6px;
             font-size: 13px;
@@ -580,11 +648,12 @@
         .btn-ctrl-home { background: #dc2626; color: white; }
         .btn-ctrl-like { background: linear-gradient(135deg, #ec4899, #f43f5e); color: white; }
         .btn-ctrl-sound { background: #6366f1; color: white; }
+        .btn-ctrl-theme { background: #0ea5e9; color: white; }
         .btn-ctrl-prev { background: #475569; color: white; }
         .btn-ctrl-overview { background: #0f766e; color: white; }
-        .btn-ctrl-answer { background: #10b981; color: white; font-weight: 800; padding: 9px 14px; }
+        .btn-ctrl-answer { background: #10b981; color: white; font-weight: 800; padding: 9px 13px; }
         .btn-ctrl-play { background: #f59e0b; color: #000000; font-weight: 800; padding: 9px 14px; }
-        .btn-ctrl-next { background: #0084ff; color: white; font-weight: 800; padding: 9px 14px; }
+        .btn-ctrl-next { background: #0084ff; color: white; font-weight: 800; padding: 9px 13px; }
     </style>
 </head>
 <body>
@@ -631,7 +700,7 @@
             </div>
         </div>
 
-        <!-- HEADING DISPLAY (AUTO-EXTRACTED OR MANUAL) -->
+        <!-- HEADING DISPLAY -->
         <div class="card">
             <label>Heading / Title (Play स्क्रीन पर Permanent दिखेगी):</label>
             <div class="input-row">
@@ -682,11 +751,21 @@ Ans: कोलकाता"></textarea>
         <!-- QUESTIONS CONTAINER -->
         <div class="q-viewport" id="questions-holder"></div>
 
+        <!-- EP | EXAM PREPARATION | SUBSCRIBE BANNER -->
+        <div class="brand-footer-banner">
+            <div class="brand-left">
+                <div class="brand-logo-ep">EP</div>
+                <div class="brand-name">Exam Preparation</div>
+            </div>
+            <button class="brand-sub-btn" onclick="triggerLikeBanner()">🔔 Subscribe</button>
+        </div>
+
         <!-- BOTTOM CONTROLS -->
         <div class="bottom-controls">
             <button class="btn-ctrl btn-ctrl-home" onclick="returnToCreator()" title="Home">🏠</button>
             <button class="btn-ctrl btn-ctrl-like" onclick="triggerLikeBanner()" title="Like & Share">👍</button>
             <button class="btn-ctrl btn-ctrl-sound" onclick="playChimeSound()" title="Manual Sound">🔊</button>
+            <button class="btn-ctrl btn-ctrl-theme" onclick="cyclePlayTheme()" title="Change Background">🎨</button>
             <button class="btn-ctrl btn-ctrl-overview" id="btn-mode-toggle" onclick="showOverviewMode()" style="display:none;">📋 All</button>
             <button class="btn-ctrl btn-ctrl-prev" id="btn-prev" onclick="handlePrevAction()" style="display:none;">⬅️</button>
             <button class="btn-ctrl btn-ctrl-play" id="btn-play-single" onclick="startSingleQuestionMode(0)">▶️ Play</button>
@@ -696,7 +775,8 @@ Ans: कोलकाता"></textarea>
     </div>
 
     <script>
-        const STORAGE_KEY = "QA_STUDIO_ULTIMATE_V8";
+        const STORAGE_KEY = "QA_STUDIO_ULTIMATE_V9";
+        const THEME_LIST = ["theme-dark", "theme-purple", "theme-yellow", "theme-light"];
         let qaList = [];
         let viewMode = "overview";
         let currentIndex = 0;
@@ -729,6 +809,16 @@ Ans: कोलकाता"></textarea>
             }
         }
 
+        function cyclePlayTheme() {
+            const playScreen = document.getElementById('play-screen');
+            const currentTheme = document.getElementById('cfg-theme').value;
+            const nextIdx = (THEME_LIST.indexOf(currentTheme) + 1) % THEME_LIST.length;
+            const nextTheme = THEME_LIST[nextIdx];
+            playScreen.className = nextTheme;
+            document.getElementById('cfg-theme').value = nextTheme;
+            autoSaveToStorage();
+        }
+
         function triggerLikeBanner() {
             const banner = document.getElementById('like-banner');
             banner.classList.remove('show-banner');
@@ -738,7 +828,6 @@ Ans: कोलकाता"></textarea>
             bannerTimer = setTimeout(() => banner.classList.remove('show-banner'), 2400);
         }
 
-        // CLEAN INVISIBLE CHARS & LEADING NUMBERS
         function stripQuestionNumber(line) {
             if (!line) return "";
             let clean = String(line).replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ').trim();
@@ -765,7 +854,6 @@ Ans: कोलकाता"></textarea>
 
             let title = "";
             let startIdx = 0;
-
             const firstLine = lines[0];
             if (!isAnswerLine(firstLine) && !/^\d+[\.\)\:]/.test(firstLine) && lines.length > 1) {
                 title = firstLine;
@@ -790,10 +878,7 @@ Ans: कोलकाता"></textarea>
                         i++;
                     }
                 }
-
-                if (cleanQ) {
-                    items.push({ q: cleanQ, a: cleanA });
-                }
+                if (cleanQ) items.push({ q: cleanQ, a: cleanA });
             }
             return { title, items };
         }
@@ -820,9 +905,7 @@ Ans: कोलकाता"></textarea>
             }
 
             const parsed = parseFormattedInput(raw);
-            if (parsed.title) {
-                document.getElementById('cfg-title').value = parsed.title;
-            }
+            if (parsed.title) document.getElementById('cfg-title').value = parsed.title;
 
             let formattedLines = [];
             const finalTitle = parsed.title || document.getElementById('cfg-title').value.trim();
@@ -852,9 +935,7 @@ Ans: कोलकाता"></textarea>
                 return;
             }
 
-            if (parsed.title) {
-                document.getElementById('cfg-title').value = parsed.title;
-            }
+            if (parsed.title) document.getElementById('cfg-title').value = parsed.title;
 
             parsed.items.forEach(item => {
                 qaList.push({
@@ -991,7 +1072,6 @@ Ans: कोलकाता"></textarea>
             showOverviewMode();
         }
 
-        // OVERVIEW MODE: ONLY SHOWS CARDS THAT FIT COMPLETELY WITHOUT CUTTING
         function showOverviewMode() {
             viewMode = "overview";
             const holder = document.getElementById('questions-holder');
@@ -1005,8 +1085,8 @@ Ans: कोलकाता"></textarea>
             document.getElementById('btn-next').style.display = 'none';
             document.getElementById('btn-play-single').style.display = 'flex';
 
-            const controlsTop = document.querySelector('.bottom-controls').getBoundingClientRect().top;
-            const holderBottomLimit = controlsTop - 16;
+            const bannerTop = document.querySelector('.brand-footer-banner').getBoundingClientRect().top;
+            const holderBottomLimit = bannerTop - 12;
 
             for (let i = 0; i < qaList.length; i++) {
                 const card = document.createElement('div');
@@ -1026,7 +1106,6 @@ Ans: कोलकाता"></textarea>
             }
         }
 
-        // SINGLE QUESTION MODE WITH SEPARATE ANSWER WINDOW
         function startSingleQuestionMode(idx) {
             viewMode = "single";
             currentIndex = idx;
